@@ -4,7 +4,7 @@
 
 - **Truy cập Dashboard trực tuyến:** https://hoand-cloud.github.io/bao-cao-noi-dung-4women/
 - **Cửa sổ dữ liệu hiện có:** `2026-10-12` → `2026-12-10` (**60 ngày gần nhất**)
-- **Lần cập nhật gần nhất:** 14:53 11/12/2026 (GMT+7)
+- **Lần cập nhật gần nhất:** 15:31 11/12/2026 (GMT+7)
 
 ## Các chế độ xem hỗ trợ trực tiếp trên Dashboard
 - **Hôm qua** (1 ngày gần nhất)
