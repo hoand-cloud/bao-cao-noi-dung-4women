@@ -1,0 +1,203 @@
+{
+  "brand": {
+    "name": "PK 4women Clinic",
+    "report_title": "Báo Cáo Hiệu Quả Chuyển Đổi Nội Dung Fanpage",
+    "audience_badge": "Dành riêng cho Team Nội dung & Marketing",
+    "subtitle": "Hệ thống Phòng khám Chuyên khoa Sản Phụ khoa • 24 Ngõ 168 Hào Nam, Hà Nội",
+    "logo_path": "logo_thumb.png",
+    "colors": {
+      "primary": "#057079",
+      "primary_dark": "#034E55",
+      "primary_light": "#E4F3F4",
+      "cream": "#F0E0CA",
+      "gold": "#B5844C",
+      "accent": "#0E9488",
+      "accent_light": "#CCFBF1",
+      "bg": "#F5FAFA",
+      "surface": "#FFFFFF",
+      "border": "#CBE2E5",
+      "text": "#0E2A2E",
+      "muted": "#4A6A6E"
+    }
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "attribution_window_days": 7,
+  "pages": [
+    {
+      "page_id": "115437756834868",
+      "label": "Dr4women - Bs Phan Chí Thành",
+      "short_label": "Dr4women (BS Thành)",
+      "target_posts_per_week": 14,
+      "enabled": true
+    },
+    {
+      "page_id": "106787724377545",
+      "label": "4Women Clinic",
+      "short_label": "4Women Clinic",
+      "target_posts_per_week": 14,
+      "enabled": true
+    },
+    {
+      "page_id": "115642078300742",
+      "label": "4WomenAcademy - Viện NC SK Phụ nữ",
+      "short_label": "4WomenAcademy",
+      "target_posts_per_week": 14,
+      "enabled": true
+    },
+    {
+      "page_id": "1004134092784941",
+      "label": "Sexual-Wellness Academy",
+      "short_label": "Sexual-Wellness",
+      "target_posts_per_week": 10,
+      "enabled": true
+    }
+  ],
+  "time_slots": [
+    {"id": "sang", "label": "Sáng (06h–11h)", "start_hour": 6, "end_hour": 11},
+    {"id": "trua", "label": "Trưa (11h–14h)", "start_hour": 11, "end_hour": 14},
+    {"id": "chieu", "label": "Chiều (14h–18h)", "start_hour": 14, "end_hour": 18},
+    {"id": "toi", "label": "Tối vàng (18h–21h)", "start_hour": 18, "end_hour": 21},
+    {"id": "khuya", "label": "Khuya (21h–06h)", "start_hour": 21, "end_hour": 30}
+  ],
+  "doctors": [
+    {
+      "id": "bs_thanh",
+      "name": "BS. Phan Chí Thành",
+      "aliases": ["bs thành", "bsi thành", "bác sĩ thành", "phan chí thành", "bs. thành", "dr thành", "bác thành", "dr4women"]
+    },
+    {
+      "id": "bs_hang",
+      "name": "BS. Hằng",
+      "aliases": ["bs hằng", "bsi hằng", "bác sĩ hằng", "bs. hằng", "thu hằng", "cô hằng", "bác hằng"]
+    },
+    {
+      "id": "bs_thiep",
+      "name": "BS. Thiệp",
+      "aliases": ["bs thiệp", "bsi thiệp", "bác sĩ thiệp", "bs. thiệp", "bác thiệp"]
+    },
+    {
+      "id": "bs_nam",
+      "name": "BS. Nam",
+      "aliases": ["bs nam", "bsi nam", "bác sĩ nam", "bs. nam", "bác nam"]
+    },
+    {
+      "id": "bs_quyet",
+      "name": "BS. Quyết",
+      "aliases": ["bs quyết", "bsi quyết", "bác sĩ quyết", "bs. quyết", "bác quyết"]
+    },
+    {
+      "id": "bs_dung",
+      "name": "BS. Dũng",
+      "aliases": ["bs dũng", "bsi dũng", "bác sĩ dũng", "bs. dũng", "bác dũng"]
+    }
+  ],
+  "service_categories": [
+    {
+      "id": "phu_khoa",
+      "name": "Phụ khoa / Viêm nhiễm",
+      "keywords": ["phụ khoa", "nấm", "ngứa", "rát", "khí hư", "viêm lộ tuyến", "đặt thuốc", "viêm âm đạo", "âm đạo", "viêm cổ tử cung", "khám nấm", "mùi hôi", "polyp", "u xơ", "u nang", "lộ tuyến", "vùng kín", "cô bé", "cửa mình", "viêm nhiễm"]
+    },
+    {
+      "id": "thai_san",
+      "name": "Thai sản / Siêu âm thai",
+      "keywords": ["khám thai", "siêu âm thai", "siêu âm 5d", "siêu âm 4d", "siêu âm đầu dò", "bầu", "thai kỳ", "5d", "4d", "độ mờ da gáy", "ra máu nâu", "tuần thai", "thai sớm", "dọa sảy", "sắt", "canxi", "tim thai", "mẹ bầu", "sau sinh", "mang thai", "sản khoa", "đẻ", "sinh thường", "sinh mổ"]
+    },
+    {
+      "id": "noi_tiet",
+      "name": "Nội tiết / Tiền mãn kinh",
+      "keywords": ["nội tiết", "nội tiết tmk", "rối loạn kinh nguyệt", "tiền mãn kinh", "mãn kinh", "khô hạn", "teo khô", "khô âm đạo", "tuyến giáp", "bốc hỏa", "suy giảm nội tiết", "kinh nguyệt", "chu kỳ kinh", "đến tháng", "đau bụng kinh", "chậm kinh", "rong kinh", "mất kinh", "estrogen", "progesterone", "loãng xương", "mất ngủ", "không ngủ được", "u35", "u40", "u50", "tuổi dậy thì"]
+    },
+    {
+      "id": "hiem_muon",
+      "name": "Hiếm muộn / Canh trứng",
+      "keywords": ["hiếm muộn", "ivf", "iui", "thả lâu", "chưa có bé", "canh trứng", "vô sinh", "kích trứng", "buồng trứng đa nang", "pcos", "tinh dịch đồ", "thụ thai", "trứng yếu"]
+    },
+    {
+      "id": "nam_khoa",
+      "name": "Nam khoa / SK Tình dục",
+      "keywords": ["nam khoa", "nam học", "xuất tinh sớm", "rối loạn cương", "sinh lý nam", "yếu sinh lý", "tình dục", "cực khoái", "giảm ham muốn", "bao quy đầu", "hss", "chuyện ấy", "vợ chồng", "quan hệ", "hạnh phúc", "cảm xúc", "ham muốn", "thủ dâm", "gần gũi", "đời sống tình dục"]
+    },
+    {
+      "id": "xet_nghiem",
+      "name": "Xét nghiệm / Tầm soát",
+      "keywords": ["xét nghiệm", "hpv", "tầm soát", "tiền hôn nhân", "pap", "ung thư cổ tử cung", "ung thư vú", "kết quả xét nghiệm", "siêu âm vú", "lấy máu", "chụp nhũ ảnh", "sàng lọc", "hiv", "phơi nhiễm", "bệnh xã hội", "lây truyền"]
+    },
+    {
+      "id": "khac",
+      "name": "Chủ đề chung / Khác",
+      "keywords": []
+    }
+  ],
+  "content_angles": [
+    {
+      "id": "cta_uu_dai",
+      "name": "Ưu đãi / Bảng giá / Đặt lịch",
+      "keywords": ["ưu đãi", "khuyến mãi", "miễn phí", "giảm giá", "đặt lịch", "inbox ngay", "nhắn tin ngay", "bảng giá", "trọn gói", "đăng ký ngay", "quà tặng", "voucher"]
+    },
+    {
+      "id": "case_feedback",
+      "name": "Ca thực tế / Feedback KH",
+      "keywords": ["ca bệnh", "ca cấp cứu", "bệnh nhân", "câu chuyện", "feedback", "cảm ơn bác sĩ", "chị khách", "chị em nhắn tin", "một chị", "hành trình", "điều trị thành công", "chia sẻ từ", "biết anh sớm"]
+    },
+    {
+      "id": "kien_thuc",
+      "name": "Kiến thức / Giải đáp BS",
+      "keywords": ["dấu hiệu", "nguyên nhân", "cách phòng", "cảnh báo", "tại sao", "vì sao", "sai lầm", "lưu ý", "giải đáp", "hỏi đáp", "bí quyết", "nên hay không", "sự thật", "nguy hiểm", "triệu chứng", "kiến thức", "khi nào cần", "quan trọng", "ảnh hưởng", "nguy cơ", "đáng lo ngại", "mới tốt", "không có triệu chứng", "tiến triển âm thầm"]
+    },
+    {
+      "id": "thuong_hieu",
+      "name": "Thương hiệu / Đời sống",
+      "keywords": []
+    }
+  ],
+  "keywords": {
+    "booking_intent": [
+      "đặt lịch", "lịch khám", "khám thai", "khám phụ khoa", "khám nam khoa",
+      "siêu âm", "bác sĩ thành", "bs thành", "bs hằng", "bs thiệp", "bs nam",
+      "bs quyết", "bs dũng", "mấy giờ", "địa chỉ", "hào nam", "bảng giá",
+      "chi phí khám", "đăng ký khám", "tái khám", "khám lại", "đổi lịch",
+      "muốn qua khám", "qua khám", "lấy số", "stt khám", "đến khám", "đi khám"
+    ],
+    "medicine_only_exclude": [
+      "ship thuốc", "gửi thuốc", "mua thêm thuốc", "hết thuốc", "đơn ship", "chuyển phát thuốc", "nhận được thuốc chưa"
+    ],
+    "booking_confirmed": [
+      "đặt lịch thành công", "đặt lịch hẹn thành công", "đã đặt lịch thành công",
+      "xác nhận lịch khám", "xác nhận lịch tái khám", "đã lên lịch khám"
+    ],
+    "returning_visit": [
+      "tái khám", "khám lại", "lấy kết quả", "kết quả xét nghiệm",
+      "hôm trước khám", "tuần trước khám", "tháng trước khám", "lần trước",
+      "đã từng khám", "đã khám bên mình", "đã khám ở phòng khám",
+      "vừa khám hôm qua", "325 kim ngưu", "hồ sơ cũ", "đơn thuốc cũ", "đổi lịch khám"
+    ],
+    "first_visit": [
+      "lần đầu", "khám mới", "chưa khám bao giờ", "địa chỉ phòng khám",
+      "bảng giá", "chi phí khám", "xem video", "xem clip", "thấy bài", "tiktok"
+    ],
+    "auto_reply_markers": [
+      "tin nhắn tự động",
+      "cảm ơn bạn đã nhắn tin cho",
+      "hệ thống đã tiếp nhận",
+      "bạn đang phản hồi bình luận của người dùng về bài viết trên trang của mình"
+    ]
+  },
+  "tags": {
+    "booking_confirmed": ["Đặt lịch", "Đã đặt lịch", "Đặt lịch thành công", "Đã chốt lịch", "STT"],
+    "booking_intent": ["Hỏi lịch khám", "Quan tâm khám", "Chờ chốt lịch", "Chờ lịch tsau", "Chưa đặt lịch", "Cmt Hỏi địa chỉ"],
+    "returning_visit": ["Tái khám", "Hậu mãi", "Khách cũ", "Lấy kết quả", "Hẹn ship thuốc", "Chờ thuốc về"],
+    "first_visit": ["Khách mới", "Khám mới", "Lần đầu"]
+  },
+  "publishing": {
+    "github_repo": "hoand-cloud/bao-cao-noi-dung-4women",
+    "local_repo_dir": "/home/antigravity/hoand-cloud/bao-cao-noi-dung-4women",
+    "public_base_url": "https://hoand-cloud.github.io/bao-cao-noi-dung-4women",
+    "branch": "main"
+  },
+  "zalo_notification": {
+    "enabled": false,
+    "page_id": "pzl_2224452884718313145",
+    "conversation_id": "",
+    "group_name": "Team Nội dung 4women (chưa gắn ID nhóm)"
+  }
+}
