@@ -152,7 +152,7 @@ def publish_to_repo(
     push: bool = True,
 ) -> Tuple[str, str]:
     pub = config.get("publishing") or {}
-    repo_dir = Path(pub.get("local_repo_dir") or str(REPO_DIR))
+    repo_dir = REPO_DIR
     base_url = str(pub.get("public_base_url") or "").rstrip("/")
     branch = str(pub.get("branch") or "main")
 

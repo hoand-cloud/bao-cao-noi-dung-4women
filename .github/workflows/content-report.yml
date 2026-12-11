@@ -1,0 +1,74 @@
+name: Weekly & Monthly Content Report — Team Nội dung (08:00 VN)
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 AM GMT+7 every Monday (Weekly Report: Mon-Sun previous week)
+    - cron: '0 1 * * 1'
+    # 01:00 UTC = 08:00 AM GMT+7 on the 1st of every month (Monthly Report: previous month)
+    - cron: '0 1 1 * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Loại báo cáo (weekly / monthly)'
+        type: choice
+        options:
+          - weekly
+          - monthly
+        default: weekly
+      start_date:
+        description: 'Ngày bắt đầu tùy chọn (YYYY-MM-DD, để trống = tự động)'
+        required: false
+        default: ''
+      end_date:
+        description: 'Ngày kết thúc tùy chọn (YYYY-MM-DD, để trống = tự động)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-4women-report
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify API secrets
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          PANCAKE_ACCESS_TOKEN: ${{ secrets.PANCAKE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$META_ACCESS_TOKEN" ] || [ -z "$PANCAKE_ACCESS_TOKEN" ]; then
+            echo "::error::Cần cấu hình 2 GitHub Secrets: META_ACCESS_TOKEN và PANCAKE_ACCESS_TOKEN trong Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Generate & publish content report
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          PANCAKE_ACCESS_TOKEN: ${{ secrets.PANCAKE_ACCESS_TOKEN }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_START: ${{ github.event.inputs.start_date }}
+          INPUT_END: ${{ github.event.inputs.end_date }}
+        run: |
+          if [ -n "$INPUT_START" ] && [ -n "$INPUT_END" ]; then
+            MODE="${INPUT_MODE:-weekly}"
+            python3 scripts/generate_content_report.py --mode "$MODE" --start "$INPUT_START" --end "$INPUT_END" --publish --notify-zalo
+          elif [ "$EVENT_SCHEDULE" = "0 1 1 * *" ] || [ "$INPUT_MODE" = "monthly" ]; then
+            python3 scripts/generate_content_report.py --mode monthly --publish --notify-zalo
+          else
+            python3 scripts/generate_content_report.py --mode weekly --last-full-week --publish --notify-zalo
+          fi
