@@ -190,14 +190,7 @@
   },
   "publishing": {
     "github_repo": "hoand-cloud/bao-cao-noi-dung-4women",
-    "local_repo_dir": "/home/antigravity/hoand-cloud/bao-cao-noi-dung-4women",
     "public_base_url": "https://hoand-cloud.github.io/bao-cao-noi-dung-4women",
     "branch": "main"
-  },
-  "zalo_notification": {
-    "enabled": false,
-    "page_id": "pzl_2224452884718313145",
-    "conversation_id": "",
-    "group_name": "Team Nội dung 4women (chưa gắn ID nhóm)"
   }
 }

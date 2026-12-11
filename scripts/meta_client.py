@@ -243,6 +243,115 @@ class MetaGraphClient:
             "page_new_followers": _sum_window(new_foll_vals),
         }
 
+    def get_page_daily_insights_series(
+        self,
+        page_id: str,
+        since_utc: datetime,
+        until_utc: datetime,
+        tz: Any,
+    ) -> Dict[str, Dict[str, int]]:
+        """
+        Fetch per-day page insights keyed by local date string 'YYYY-MM-DD'.
+        Automatically chunks windows > 85 days to respect Meta's 93-day Insights API limit.
+        """
+        ptok = self._require_page_token(page_id)
+        by_day: Dict[str, Dict[str, int]] = {}
+
+        def _ensure_day(d_iso: str) -> Dict[str, int]:
+            if d_iso not in by_day:
+                by_day[d_iso] = {
+                    "views": 0,
+                    "org_views": 0,
+                    "ads_views": 0,
+                    "foll_views": 0,
+                    "nf_views": 0,
+                    "v3s": 0,
+                    "eng": 0,
+                    "new_fl": 0,
+                }
+            return by_day[d_iso]
+
+        # Build chunks <= 85 days
+        chunks: List[Tuple[datetime, datetime]] = []
+        cur = since_utc - timedelta(days=1)
+        hard_end = until_utc + timedelta(days=1)
+        while cur < hard_end:
+            nxt = min(hard_end, cur + timedelta(days=85))
+            chunks.append((cur, nxt))
+            cur = nxt
+
+        def _fetch_chunk(metric: str, c_start: datetime, c_end: datetime, breakdown: Optional[str] = None) -> List[Dict[str, Any]]:
+            params: Dict[str, Any] = {
+                "metric": metric,
+                "period": "day",
+                "since": int(c_start.timestamp()),
+                "until": int(c_end.timestamp()),
+            }
+            if breakdown:
+                params["breakdown"] = breakdown
+            resp = self._get(f"{page_id}/insights", params=params, page_token=ptok, allow_error=True)
+            if "_error" in resp:
+                return []
+            out: List[Dict[str, Any]] = []
+            for series in resp.get("data") or []:
+                for val in series.get("values") or []:
+                    out.append(val)
+            return out
+
+        def _bucket_date_iso(end_time_str: Optional[str]) -> Optional[str]:
+            et = parse_fb_iso(end_time_str)
+            if not et:
+                return None
+            # Meta daily bucket ends at 08:00 UTC (midnight PT); midpoint minus 12h maps to the local calendar day
+            mid_local = (et - timedelta(hours=12)).astimezone(tz)
+            return mid_local.date().isoformat()
+
+        seen_day_metric = set()
+        for c_start, c_end in chunks:
+            for metric, field_key in [
+                ("page_media_view", "views"),
+                ("page_video_views", "v3s"),
+                ("page_post_engagements", "eng"),
+                ("page_daily_follows_unique", "new_fl"),
+            ]:
+                for v in _fetch_chunk(metric, c_start, c_end):
+                    d_iso = _bucket_date_iso(v.get("end_time"))
+                    if not d_iso or (d_iso, field_key) in seen_day_metric:
+                        continue
+                    seen_day_metric.add((d_iso, field_key))
+                    val = v.get("value")
+                    if isinstance(val, (int, float)):
+                        _ensure_day(d_iso)[field_key] = int(val)
+
+            for v in _fetch_chunk("page_media_view", c_start, c_end, "is_from_ads"):
+                d_iso = _bucket_date_iso(v.get("end_time"))
+                flag = str(v.get("is_from_ads"))
+                fk = "ads_views" if flag == "1" else ("org_views" if flag == "0" else "")
+                if not d_iso or not fk or (d_iso, fk) in seen_day_metric:
+                    continue
+                seen_day_metric.add((d_iso, fk))
+                val = v.get("value")
+                if isinstance(val, (int, float)):
+                    _ensure_day(d_iso)[fk] = int(val)
+
+            for v in _fetch_chunk("page_media_view", c_start, c_end, "is_from_followers"):
+                d_iso = _bucket_date_iso(v.get("end_time"))
+                flag = str(v.get("is_from_followers"))
+                fk = "foll_views" if flag == "1" else ("nf_views" if flag == "0" else "")
+                if not d_iso or not fk or (d_iso, fk) in seen_day_metric:
+                    continue
+                seen_day_metric.add((d_iso, fk))
+                val = v.get("value")
+                if isinstance(val, (int, float)):
+                    _ensure_day(d_iso)[fk] = int(val)
+
+        # Fallback: if org_views + ads_views == 0 while views > 0, attribute to organic
+        for row in by_day.values():
+            if row["org_views"] == 0 and row["ads_views"] == 0 and row["views"] > 0:
+                row["org_views"] = row["views"]
+
+        return by_day
+
     def get_video_reels(
         self,
         page_id: str,

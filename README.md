@@ -1,11 +1,13 @@
 # Báo Cáo Hiệu Quả Chuyển Đổi Nội Dung Fanpage — PK 4women Clinic
 
-> **Dành riêng cho Team Nội dung & Marketing** (tách biệt hoàn toàn với báo cáo CSKH).
+> **Dành riêng cho Team Nội dung & Marketing** (tách biệt hoàn toàn với báo cáo CSKH, tự động cập nhật dữ liệu hằng ngày lúc 08:00 sáng).
 
-- **Báo cáo mới nhất (tự động cập nhật sáng Thứ 2 hằng tuần & mùng 1 hằng tháng):** https://hoand-cloud.github.io/bao-cao-noi-dung-4women/
+- **Truy cập Dashboard trực tuyến:** https://hoand-cloud.github.io/bao-cao-noi-dung-4women/
+- **Cửa sổ dữ liệu hiện có:** `2026-10-12` → `2026-12-10` (**60 ngày gần nhất**)
+- **Lần cập nhật gần nhất:** 14:53 11/12/2026 (GMT+7)
 
-## Lịch sử các kỳ báo cáo
-
-| Kỳ báo cáo | Link chi tiết | Bài đăng | Tổng Views (Meta) | Inbox Fanpage | Đặt lịch (Chốt/Nhu cầu) |
-|---|---|---:|---:|---:|---:|
-| Báo Cáo Tuần 50/2026 (04/12 – 10/12/2026) | [https://hoand-cloud.github.io/bao-cao-noi-dung-4women/0412-1012/](https://hoand-cloud.github.io/bao-cao-noi-dung-4women/0412-1012/) | 58 | 4.867.639 | 1640 | 172/576 |
+## Các chế độ xem hỗ trợ trực tiếp trên Dashboard
+- **Hôm qua** (1 ngày gần nhất)
+- **7 ngày qua**
+- **30 ngày qua**
+- **60 ngày qua** hoặc **Tùy chọn khoảng thời gian bất kỳ trong 60 ngày gần nhất**

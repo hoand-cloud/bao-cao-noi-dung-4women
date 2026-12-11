@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Cáo Tuần 50/2026 (04/12 – 10/12/2026) — PK 4women Clinic</title>
+  <title>Báo Cáo Hiệu Quả Chuyển Đổi Nội Dung Fanpage — PK 4women Clinic</title>
   <style>
     :root {
       --primary: #057079;
@@ -27,66 +27,117 @@
       line-height: 1.5;
       font-size: 14px;
     }
-    .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 48px; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 18px 48px; }
 
     /* Header */
     .hero {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #0a858e 100%);
       color: #fff;
       border-radius: 18px;
-      padding: 22px 26px;
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       box-shadow: 0 10px 30px rgba(3, 78, 85, 0.16);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
-    .hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-left { display: flex; align-items: center; gap: 15px; }
     .brand-logo-img {
-      width: 58px; height: 58px; border-radius: 14px; object-fit: cover;
+      width: 56px; height: 56px; border-radius: 14px; object-fit: cover;
       background: #fff; padding: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
     }
     .brand-logo-fallback {
-      width: 58px; height: 58px; border-radius: 14px; background: var(--cream);
+      width: 56px; height: 56px; border-radius: 14px; background: var(--cream);
       color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; font-size: 20px;
     }
     .audience-pill {
       display: inline-block; background: rgba(240, 224, 202, 0.22); border: 1px solid rgba(240, 224, 202, 0.5);
       color: var(--cream); padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 600;
-      letter-spacing: 0.3px; margin-bottom: 6px;
+      letter-spacing: 0.3px; margin-bottom: 5px;
     }
-    .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.2px; }
-    .hero-sub { opacity: 0.88; font-size: 13px; margin-top: 3px; }
-    .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .hero h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.2px; }
+    .hero-sub { opacity: 0.9; font-size: 13px; margin-top: 3px; }
+    .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
     .period-badge {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
     }
-    .archive-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-    .archive-select {
-      background: #fff; color: var(--text); border: none; border-radius: 8px;
-      padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    .update-meta { font-size: 11.5px; opacity: 0.85; }
+
+    /* Sticky Date Range Bar */
+    .range-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(5, 112, 121, 0.08);
     }
+    .preset-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .preset-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(5, 112, 121, 0.25);
+    }
+    .custom-range {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted);
+    }
+    .custom-range input[type="date"] {
+      border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px;
+      font-size: 13px; color: var(--text); background: #fff; font-family: inherit;
+    }
+    .apply-btn {
+      border: none; background: var(--primary-dark); color: #fff; padding: 7px 14px;
+      border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .apply-btn:hover { background: var(--primary); }
+    .range-error { color: #DC2626; font-size: 12px; font-weight: 600; display: none; }
+
+    /* Loading & Error States */
+    .loading-panel {
+      text-align: center; padding: 56px 20px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; color: var(--muted);
+    }
+    .spinner {
+      width: 34px; height: 34px; border: 3px solid var(--primary-light);
+      border-top-color: var(--primary); border-radius: 50%; margin: 0 auto 12px;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* KPI Grid */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px;
     }
     @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 17px;
-      box-shadow: 0 2px 8px rgba(5, 112, 121, 0.04);
-      position: relative;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px 17px; box-shadow: 0 2px 8px rgba(5, 112, 121, 0.04);
     }
     .kpi-card.highlight {
       background: linear-gradient(180deg, #ffffff 0%, #f0fafa 100%);
@@ -103,12 +154,8 @@
 
     /* Sections */
     .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(5, 112, 121, 0.04);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(5, 112, 121, 0.04);
     }
     .sec-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
@@ -154,42 +201,34 @@
     .b-info { background: #E0F2FE; color: #075985; }
 
     /* Funnel */
-    .funnel-grid {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px;
-    }
+    .funnel-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
     @media (max-width: 900px) { .funnel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .funnel-step {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 13px 14px; text-align: center;
-    }
+    .funnel-step { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; text-align: center; }
     .funnel-step.final { background: var(--primary-light); border-color: var(--primary); }
     .f-stage { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .f-num { font-size: 22px; font-weight: 800; color: var(--primary-dark); margin: 4px 0 2px; }
     .f-sub { font-size: 11.5px; color: var(--muted); }
 
-    /* Two-column layouts */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
-    .sub-card {
-      background: #FAFEFE; border: 1px solid #DFEEEE; border-radius: 12px; padding: 14px 16px;
-    }
+    .sub-card { background: #FAFEFE; border: 1px solid #DFEEEE; border-radius: 12px; padding: 14px 16px; }
     .sub-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
     .sub-card-head h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--primary-dark); }
 
     /* Daily Cadence Chart */
+    .cadence-scroll { overflow-x: auto; padding-bottom: 4px; }
     .cadence-chart {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
-      height: 175px; padding: 12px 6px 4px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 4px;
+      height: 175px; padding: 12px 4px 4px; border-bottom: 1px solid var(--border);
     }
-    .day-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
-    .day-val { font-size: 11.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .day-col { flex: 1; min-width: 14px; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .day-val { font-size: 10.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 3px; min-height: 15px; }
     .day-stack {
-      width: 100%; max-width: 34px; height: 110px; display: flex; flex-direction: column-reverse;
-      gap: 2px; border-radius: 6px; overflow: hidden; background: #EDF6F6;
+      width: 100%; max-width: 30px; height: 110px; display: flex; flex-direction: column-reverse;
+      gap: 1.5px; border-radius: 5px; overflow: hidden; background: #EDF6F6;
     }
-    .bar-seg { width: 100%; border-radius: 2px; transition: opacity 0.15s; }
-    .day-lbl { font-size: 11px; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.2; }
-    .day-lbl span { font-size: 10px; opacity: 0.85; }
+    .bar-seg { width: 100%; border-radius: 1px; }
+    .day-lbl { font-size: 10px; color: var(--muted); text-align: center; margin-top: 5px; line-height: 1.15; white-space: nowrap; }
     .legend-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .legend-item i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
@@ -235,9 +274,7 @@
     .empty-box { padding: 20px; text-align: center; color: var(--muted); background: var(--bg); border-radius: 10px; }
 
     /* Filters for All Posts */
-    .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
     .filter-bar select, .filter-bar input {
       padding: 7px 11px; border: 1px solid var(--border); border-radius: 9px;
       font-size: 13px; background: #fff; color: var(--text);
@@ -278,1405 +315,1032 @@
       <div>
         <div class="audience-pill">🎯 Dành riêng cho Team Nội dung &amp; Marketing</div>
         <h1>Báo Cáo Hiệu Quả Chuyển Đổi Nội Dung Fanpage</h1>
-        <div class="hero-sub">Báo Cáo Tuần 50/2026 (04/12 – 10/12/2026) • So sánh kỳ trước (27/11/2026 – 03/12/2026)</div>
+        <div class="hero-sub" id="heroSub">Đang tải dữ liệu 60 ngày gần nhất...</div>
       </div>
     </div>
     <div class="hero-right">
-      <div class="period-badge">📅 04/12/2026 – 10/12/2026 (7 ngày)</div>
-      <div class="archive-row no-print">
-        <span style="opacity:0.85">Lịch sử kỳ báo cáo:</span>
-        <select id="archiveSelect" class="archive-select" aria-label="Chọn kỳ báo cáo">
-          <option value="">Báo Cáo Tuần 50/2026 (04/12 – 10/12/2026)</option>
-        </select>
-      </div>
+      <div class="period-badge" id="periodBadge">📅 Đang tải...</div>
+      <div class="update-meta" id="updateMeta">Tự động cập nhật hằng ngày • Meta Graph API + Pancake API</div>
     </div>
   </header>
 
-  <!-- EXECUTIVE KPI STRIP -->
-  <section class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label"><span>📝 Tổng bài đăng (4 trang)</span><span class="delta delta-up">▲ +13,7%</span></div>
-      <div class="kpi-val">58 <span style="font-size:14px;font-weight:600;color:var(--muted)">bài</span></div>
-      <div class="kpi-sub">Tần suất: <strong>58,0 bài/tuần</strong> (8,3/ngày)</div>
+  <!-- INTERACTIVE TIMEFRAME BAR -->
+  <div class="range-bar no-print">
+    <div class="preset-group">
+      <button class="preset-btn" data-preset="1d">Hôm qua</button>
+      <button class="preset-btn active" data-preset="7d">7 ngày qua</button>
+      <button class="preset-btn" data-preset="30d">30 ngày qua</button>
+      <button class="preset-btn" data-preset="60d">60 ngày qua</button>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>👁 Tổng Views toàn trang</span><span class="delta delta-up">▲ +4,6%</span></div>
-      <div class="kpi-val">4.867.639</div>
-      <div class="kpi-sub">Organic: <strong>100,0%</strong> • Ads: 0,0%</div>
+    <div class="custom-range">
+      <span>Tùy chọn (trong 60 ngày):</span>
+      <input type="date" id="dateFrom" aria-label="Từ ngày" />
+      <span>→</span>
+      <input type="date" id="dateTo" aria-label="Đến ngày" />
+      <button class="apply-btn" id="applyRangeBtn">Xem báo cáo</button>
+      <span id="rangeError" class="range-error"></span>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>🚀 Views TB / bài & Khám phá mới</span></div>
-      <div class="kpi-val">34.652</div>
-      <div class="kpi-sub">Từ <strong>Ngoài Follower: 77,9%</strong></div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>🎬 Video ≥ 3s & Giữ chân TB</span></div>
-      <div class="kpi-val">2.415.398</div>
-      <div class="kpi-sub">Thời gian xem TB: <strong>15,7 giây/video</strong></div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>➕ Followers mới</span><span class="delta delta-up">▲ +17,3%</span></div>
-      <div class="kpi-val">+6.166</div>
-      <div class="kpi-sub">Tổng hiện tại: <strong>477.786</strong> followers</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>💬 Tương tác & Inbox Fanpage</span></div>
-      <div class="kpi-val">1.640 <span style="font-size:14px;font-weight:600;color:var(--muted)">inbox</span></div>
-      <div class="kpi-sub">Meta Eng: <strong>133.519</strong> • Cmt Pancake: 1.577</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>🩺 Nhu cầu đặt lịch (Khách mới)</span></div>
-      <div class="kpi-val">576 <span style="font-size:14px;font-weight:600;color:var(--muted)">ca</span></div>
-      <div class="kpi-sub">Khám mới: <strong>548 (95,1%)</strong> • Tái khám: 28</div>
-    </div>
-    <div class="kpi-card highlight">
-      <div class="kpi-label"><span>✅ Lịch chốt thành công (STT)</span></div>
-      <div class="kpi-val">172 <span style="font-size:15px;font-weight:700">lịch</span></div>
-      <div class="kpi-sub">Chốt/Nhu cầu: <strong>29,9%</strong> • <strong>2,97 lịch/bài</strong></div>
-    </div>
-  </section>
+  </div>
 
-  <!-- SECTION 1: 4 FANPAGES COMPARISON -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>1. So sánh hiệu quả nội dung theo từng Fanpage</h2>
-      <span class="sec-desc">Kết hợp Meta Graph API (Views, Organic/Ads, Non-follower, Watch time) + Pancake API (Comment, Inbox, Chốt lịch STT)</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Fanpage</th>
-            <th class="num">Bài đăng & Tần suất</th>
-            <th class="num">Views toàn trang</th>
-            <th class="num">Views TB / bài</th>
-            <th class="num">Xem TB / Định dạng</th>
-            <th class="num">Tương tác Meta</th>
-            <th class="num">Inbox & Cmt</th>
-            <th class="num">Nhu cầu đặt lịch</th>
-            <th class="num">Chốt lịch (STT)</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td>
-            <div class="page-cell">
-              <span class="page-dot" style="background:#057079"></span>
-              <div>
-                <div class="fw-600">Dr4women (BS Thành)</div>
-                <div class="sub-text">224.626 followers • 2.645 mới</div>
-              </div>
-            </div>
-          </td>
-          <td class="num">
-            <div class="fw-600">15 bài</div>
-            <div class="sub-text">15,0/tuần • 7/7 ngày</div>
-            <div class="mini-bar"><span class="fill-ok" style="width:100%"></span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">2.032.876</div>
-            <div class="sub-text"><span class="delta delta-up">▲ +13,0%</span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">41.640</div>
-            <div class="sub-text">Ngoài FL: 77,6%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">14,8s</div>
-            <div class="sub-text">14 Reels / 0 Vid</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">48.235</div>
-            <div class="sub-text">Organic: 100,0%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">1.020</div>
-            <div class="sub-text">758 cmt • 451 gắn bài</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">398</div>
-            <div class="sub-text">Mới: 376 • Tái: 22</div>
-          </td>
-          <td class="num">
-            <div class="fw-700 text-primary">119</div>
-            <div class="sub-text">Chốt: 29,9% • 7,93/bài</div>
-          </td>
-        </tr>
-        
-        <tr>
-          <td>
-            <div class="page-cell">
-              <span class="page-dot" style="background:#0E9488"></span>
-              <div>
-                <div class="fw-600">4Women Clinic</div>
-                <div class="sub-text">120.697 followers • 1.354 mới</div>
-              </div>
-            </div>
-          </td>
-          <td class="num">
-            <div class="fw-600">14 bài</div>
-            <div class="sub-text">14,0/tuần • 7/7 ngày</div>
-            <div class="mini-bar"><span class="fill-ok" style="width:100%"></span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">1.155.513</div>
-            <div class="sub-text"><span class="delta delta-down">▼ -28,6%</span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">32.438</div>
-            <div class="sub-text">Ngoài FL: 85,3%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">14,3s</div>
-            <div class="sub-text">13 Reels / 0 Vid</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">42.424</div>
-            <div class="sub-text">Organic: 100,0%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">65</div>
-            <div class="sub-text">362 cmt • 13 gắn bài</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">35</div>
-            <div class="sub-text">Mới: 32 • Tái: 3</div>
-          </td>
-          <td class="num">
-            <div class="fw-700 text-primary">13</div>
-            <div class="sub-text">Chốt: 37,1% • 0,93/bài</div>
-          </td>
-        </tr>
-        
-        <tr>
-          <td>
-            <div class="page-cell">
-              <span class="page-dot" style="background:#B5844C"></span>
-              <div>
-                <div class="fw-600">4WomenAcademy</div>
-                <div class="sub-text">118.661 followers • 1.587 mới</div>
-              </div>
-            </div>
-          </td>
-          <td class="num">
-            <div class="fw-600">14 bài</div>
-            <div class="sub-text">14,0/tuần • 7/7 ngày</div>
-            <div class="mini-bar"><span class="fill-ok" style="width:100%"></span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">1.277.999</div>
-            <div class="sub-text"><span class="delta delta-up">▲ +12,3%</span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">39.895</div>
-            <div class="sub-text">Ngoài FL: 84,8%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">12,0s</div>
-            <div class="sub-text">13 Reels / 0 Vid</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">33.506</div>
-            <div class="sub-text">Organic: 100,0%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">478</div>
-            <div class="sub-text">360 cmt • 239 gắn bài</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">125</div>
-            <div class="sub-text">Mới: 122 • Tái: 3</div>
-          </td>
-          <td class="num">
-            <div class="fw-700 text-primary">36</div>
-            <div class="sub-text">Chốt: 28,8% • 2,57/bài</div>
-          </td>
-        </tr>
-        
-        <tr>
-          <td>
-            <div class="page-cell">
-              <span class="page-dot" style="background:#4F6D9A"></span>
-              <div>
-                <div class="fw-600">Sexual-Wellness</div>
-                <div class="sub-text">13.802 followers • 580 mới</div>
-              </div>
-            </div>
-          </td>
-          <td class="num">
-            <div class="fw-600">15 bài</div>
-            <div class="sub-text">15,0/tuần • 7/7 ngày</div>
-            <div class="mini-bar"><span class="fill-ok" style="width:100%"></span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">401.251</div>
-            <div class="sub-text"><span class="delta delta-up">▲ +306,3%</span></div>
-          </td>
-          <td class="num">
-            <div class="fw-600">24.839</div>
-            <div class="sub-text">Ngoài FL: 93,8%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">21,9s</div>
-            <div class="sub-text">13 Reels / 0 Vid</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">9.354</div>
-            <div class="sub-text">Organic: 100,0%</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">77</div>
-            <div class="sub-text">97 cmt • 41 gắn bài</div>
-          </td>
-          <td class="num">
-            <div class="fw-600">18</div>
-            <div class="sub-text">Mới: 18 • Tái: 0</div>
-          </td>
-          <td class="num">
-            <div class="fw-700 text-primary">4</div>
-            <div class="sub-text">Chốt: 22,2% • 0,27/bài</div>
-          </td>
-        </tr>
-        
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <!-- LOADING PANEL -->
+  <div id="loadingPanel" class="loading-panel">
+    <div class="spinner"></div>
+    <div class="fw-600">Đang tải bộ dữ liệu 60 ngày (Meta Graph API + Pancake)...</div>
+  </div>
 
-  <!-- SECTION 2: CONVERSION FUNNEL & ATTRIBUTION -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>2. Phễu chuyển đổi Nội dung & Phân bổ nguồn Attribution</h2>
-      <span class="sec-desc">Xác minh trực tiếp từ nội dung hội thoại Pancake (loại bỏ đơn chỉ mua/ship thuốc & tin nhắn tự động)</span>
-    </div>
-    <div class="funnel-grid">
-      <div class="funnel-step">
-        <div class="f-stage">1. Phân phối (Views)</div>
-        <div class="f-num">4.867.639</div>
-        <div class="f-sub">Organic 100,0%</div>
-      </div>
-      <div class="funnel-step">
-        <div class="f-stage">2. Tương tác bài viết</div>
-        <div class="f-num">133.519</div>
-        <div class="f-sub">1.577 luồng bình luận</div>
-      </div>
-      <div class="funnel-step">
-        <div class="f-stage">3. Kết nối Inbox</div>
-        <div class="f-num">1.640</div>
-        <div class="f-sub">1.211 hội thoại 2 chiều</div>
-      </div>
-      <div class="funnel-step">
-        <div class="f-stage">4. Nhu cầu đặt lịch</div>
-        <div class="f-num">576</div>
-        <div class="f-sub">35,1% trên Inbox • 548 mới</div>
-      </div>
-      <div class="funnel-step final">
-        <div class="f-stage">5. Chốt lịch (STT)</div>
-        <div class="f-num">172</div>
-        <div class="f-sub">29,9% chốt/nhu cầu • 172 mới</div>
-      </div>
-    </div>
+  <!-- MAIN CONTENT (DYNAMICALLY RENDERED) -->
+  <main id="dashboardRoot" style="display:none">
+    <section class="kpi-grid" id="kpiGrid"></section>
 
-    <div class="sub-card">
-      <div class="sub-card-head">
-        <h4>Nguồn phát sinh Inbox & Chuyển đổi đặt lịch</h4>
-        <span class="sub-text">Cửa sổ ghép nối Comment → Inbox: 7 ngày</span>
+    <section class="section">
+      <div class="sec-head">
+        <h2>1. So sánh hiệu quả nội dung theo từng Fanpage</h2>
+        <span class="sec-desc">Kết hợp Meta Graph API (Views, Organic/Ads, Non-follower, Watch time) + Pancake API (Comment, Inbox, Chốt lịch STT)</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Nguồn Attribution</th>
-              <th class="num">Inbox phát sinh</th>
-              <th class="num">Hội thoại 2 chiều</th>
+              <th>Fanpage</th>
+              <th class="num">Bài đăng & Tần suất</th>
+              <th class="num">Views toàn trang</th>
+              <th class="num">Views TB / bài</th>
+              <th class="num">Xem TB / Định dạng</th>
+              <th class="num">Tương tác Meta</th>
+              <th class="num">Inbox & Cmt</th>
               <th class="num">Nhu cầu đặt lịch</th>
-              <th class="num">Chốt lịch STT</th>
-              <th class="num">Tỷ lệ chốt / Nhu cầu</th>
+              <th class="num">Chốt lịch (STT)</th>
             </tr>
           </thead>
-          <tbody>
-        <tr>
-          <td class="fw-600">Gắn trực tiếp bài đăng trong kỳ</td>
-          <td class="num">213 <span class="sub-inline">(13,0%)</span></td>
-          <td class="num">95</td>
-          <td class="num">43 <span class="sub-inline">(Mới: 41)</span></td>
-          <td class="num fw-700 text-primary">4</td>
-          <td class="num">9,3%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Bài đăng kỳ trước (Evergreen)</td>
-          <td class="num">531 <span class="sub-inline">(32,4%)</span></td>
-          <td class="num">225</td>
-          <td class="num">75 <span class="sub-inline">(Mới: 73)</span></td>
-          <td class="num fw-700 text-primary">5</td>
-          <td class="num">6,7%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Quảng cáo Click-to-Messenger</td>
-          <td class="num">0 <span class="sub-inline">(0,0%)</span></td>
-          <td class="num">0</td>
-          <td class="num">0 <span class="sub-inline">(Mới: 0)</span></td>
-          <td class="num fw-700 text-primary">0</td>
-          <td class="num">0,0%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Inbox tự nhiên (xem trang/Reels)</td>
-          <td class="num">896 <span class="sub-inline">(54,6%)</span></td>
-          <td class="num">891</td>
-          <td class="num">458 <span class="sub-inline">(Mới: 434)</span></td>
-          <td class="num fw-700 text-primary">163</td>
-          <td class="num">35,6%</td>
-        </tr>
-        </tbody>
+          <tbody id="pagesBody"></tbody>
         </table>
       </div>
-    </div>
-    
-        <div class="sub-card" style="margin-top:16px">
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>2. Phễu chuyển đổi Nội dung & Phân bổ nguồn Attribution</h2>
+        <span class="sec-desc">Xác minh từ nội dung hội thoại Pancake (loại bỏ đơn chỉ mua/ship thuốc & tin nhắn tự động)</span>
+      </div>
+      <div class="funnel-grid" id="funnelGrid"></div>
+      <div class="sub-card">
+        <div class="sub-card-head">
+          <h4>Nguồn phát sinh Inbox & Chuyển đổi đặt lịch</h4>
+          <span class="sub-text" id="attrNote">Cửa sổ ghép nối Comment → Inbox: 7 ngày</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nguồn Attribution</th>
+                <th class="num">Inbox phát sinh</th>
+                <th class="num">Hội thoại 2 chiều</th>
+                <th class="num">Nhu cầu đặt lịch</th>
+                <th class="num">Chốt lịch STT</th>
+                <th class="num">Tỷ lệ chốt / Nhu cầu</th>
+              </tr>
+            </thead>
+            <tbody id="attrBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="evergreenWrap"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>3. Nhịp đăng bài hằng ngày & Khung giờ vàng</h2>
+        <span class="sec-desc">Tối ưu lịch lên bài theo ngày và khung giờ có Views TB & Chuyển đổi cao nhất</span>
+      </div>
+      <div class="grid-2">
+        <div class="sub-card">
           <div class="sub-card-head">
-            <h4>🌱 Bài đăng kỳ trước (Evergreen) tiếp tục sinh chuyển đổi trong kỳ</h4>
-            <span class="sub-text">Các bài đăng trước 2026-12-04 vẫn nhận comment/inbox và tạo lịch hẹn</span>
+            <h4>Số bài đăng theo ngày (tách 4 Fanpage)</h4>
+            <span class="sub-text" id="cadenceMeta"></span>
+          </div>
+          <div class="cadence-scroll">
+            <div class="cadence-chart" id="cadenceChart"></div>
+          </div>
+          <div class="legend-bar" id="cadenceLegend"></div>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h4>Hiệu quả theo khung giờ đăng</h4>
+            <span class="sub-text">Giờ Việt Nam (GMT+7)</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Fanpage</th><th>Chủ đề hỏi</th><th class="num">Cmt kỳ này</th><th class="num">Inbox</th><th class="num">Nhu cầu</th><th class="num">Chốt lịch</th><th class="num">Link</th></tr>
+                <tr><th>Khung giờ</th><th class="num">Số bài</th><th class="num">Views TB/bài</th><th class="num">Tương tác TB</th><th class="num">Inbox gắn bài</th><th class="num">Chốt lịch</th></tr>
               </thead>
-              <tbody>
-            <tr>
-              <td class="fw-600">4WomenAcademy</td>
-              <td>Chủ đề chung / Khác</td>
-              <td class="num">42</td>
-              <td class="num">36</td>
-              <td class="num">2</td>
-              <td class="num fw-700 text-primary">1</td>
-              <td class="num"><a href="https://www.facebook.com/115642078300742_122318867864021630" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td>
-            </tr>
-            
-            <tr>
-              <td class="fw-600">Dr4women (BS Thành)</td>
-              <td>Chủ đề chung / Khác</td>
-              <td class="num">15</td>
-              <td class="num">5</td>
-              <td class="num">2</td>
-              <td class="num fw-700 text-primary">1</td>
-              <td class="num"><a href="https://www.facebook.com/115437756834868_944201521340030" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td>
-            </tr>
-            
-            <tr>
-              <td class="fw-600">Dr4women (BS Thành)</td>
-              <td>Nội tiết / Tiền mãn kinh</td>
-              <td class="num">6</td>
-              <td class="num">4</td>
-              <td class="num">2</td>
-              <td class="num fw-700 text-primary">1</td>
-              <td class="num"><a href="https://www.facebook.com/115437756834868_661136692979849" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td>
-            </tr>
-            
-            <tr>
-              <td class="fw-600">Dr4women (BS Thành)</td>
-              <td>Chủ đề chung / Khác</td>
-              <td class="num">13</td>
-              <td class="num">2</td>
-              <td class="num">2</td>
-              <td class="num fw-700 text-primary">1</td>
-              <td class="num"><a href="https://www.facebook.com/115437756834868_1152274750532705" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td>
-            </tr>
-            
-            <tr>
-              <td class="fw-600">Dr4women (BS Thành)</td>
-              <td>Nội tiết / Tiền mãn kinh</td>
-              <td class="num">1</td>
-              <td class="num">1</td>
-              <td class="num">1</td>
-              <td class="num fw-700 text-primary">1</td>
-              <td class="num"><a href="https://www.facebook.com/115437756834868_951634247263424" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td>
-            </tr>
-            
-            <tr>
-              <td class="fw-600">Dr4women (BS Thành)</td>
-              <td>Chủ đề chung / Khác</td>
-              <td class="num">107</td>
-              <td class="num">80</td>
-              <td class="num">8</td>
-              <td class="num fw-700 text-primary">0</td>
-              <td class="num"><a href="https://www.facebook.com/115437756834868_1152299993863514" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td>
-            </tr>
-            </tbody>
+              <tbody id="slotBody"></tbody>
             </table>
           </div>
         </div>
-        
-  </section>
-
-  <!-- SECTION 3: POSTING FREQUENCY & GOLDEN HOURS -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>3. Nhịp đăng bài hằng ngày & Khung giờ vàng</h2>
-      <span class="sec-desc">Giúp team Nội dung tối ưu lịch lên bài theo ngày trong tuần và khung giờ có Views TB cao nhất</span>
-    </div>
-    <div class="grid-2">
-      <div class="sub-card">
-        <div class="sub-card-head">
-          <h4>Số bài đăng theo ngày (tách 4 Fanpage)</h4>
-          <span class="sub-text">Tổng: 58 bài / 7 ngày</span>
-        </div>
-        <div class="cadence-chart">
-        <div class="day-col">
-          <div class="day-val">8</div>
-          <div class="day-stack"><div class="bar-seg" style="height:18.2%;background:#057079" title="Dr4women (BS Thành): 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#0E9488" title="4Women Clinic: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#B5844C" title="4WomenAcademy: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#4F6D9A" title="Sexual-Wellness: 2 bài"></div></div>
-          <div class="day-lbl">04/12<br/><span>Thứ 6</span></div>
-        </div>
-        
-        <div class="day-col">
-          <div class="day-val">8</div>
-          <div class="day-stack"><div class="bar-seg" style="height:18.2%;background:#057079" title="Dr4women (BS Thành): 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#0E9488" title="4Women Clinic: 2 bài"></div><div class="bar-seg" style="height:9.1%;background:#B5844C" title="4WomenAcademy: 1 bài"></div><div class="bar-seg" style="height:27.3%;background:#4F6D9A" title="Sexual-Wellness: 3 bài"></div></div>
-          <div class="day-lbl">05/12<br/><span>Thứ 7</span></div>
-        </div>
-        
-        <div class="day-col">
-          <div class="day-val">9</div>
-          <div class="day-stack"><div class="bar-seg" style="height:18.2%;background:#057079" title="Dr4women (BS Thành): 2 bài"></div><div class="bar-seg" style="height:27.3%;background:#0E9488" title="4Women Clinic: 3 bài"></div><div class="bar-seg" style="height:18.2%;background:#B5844C" title="4WomenAcademy: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#4F6D9A" title="Sexual-Wellness: 2 bài"></div></div>
-          <div class="day-lbl">06/12<br/><span>CN</span></div>
-        </div>
-        
-        <div class="day-col">
-          <div class="day-val">8</div>
-          <div class="day-stack"><div class="bar-seg" style="height:18.2%;background:#057079" title="Dr4women (BS Thành): 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#0E9488" title="4Women Clinic: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#B5844C" title="4WomenAcademy: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#4F6D9A" title="Sexual-Wellness: 2 bài"></div></div>
-          <div class="day-lbl">07/12<br/><span>Thứ 2</span></div>
-        </div>
-        
-        <div class="day-col">
-          <div class="day-val">6</div>
-          <div class="day-stack"><div class="bar-seg" style="height:18.2%;background:#057079" title="Dr4women (BS Thành): 2 bài"></div><div class="bar-seg" style="height:9.1%;background:#0E9488" title="4Women Clinic: 1 bài"></div><div class="bar-seg" style="height:18.2%;background:#B5844C" title="4WomenAcademy: 2 bài"></div><div class="bar-seg" style="height:9.1%;background:#4F6D9A" title="Sexual-Wellness: 1 bài"></div></div>
-          <div class="day-lbl">08/12<br/><span>Thứ 3</span></div>
-        </div>
-        
-        <div class="day-col">
-          <div class="day-val">11</div>
-          <div class="day-stack"><div class="bar-seg" style="height:27.3%;background:#057079" title="Dr4women (BS Thành): 3 bài"></div><div class="bar-seg" style="height:18.2%;background:#0E9488" title="4Women Clinic: 2 bài"></div><div class="bar-seg" style="height:27.3%;background:#B5844C" title="4WomenAcademy: 3 bài"></div><div class="bar-seg" style="height:27.3%;background:#4F6D9A" title="Sexual-Wellness: 3 bài"></div></div>
-          <div class="day-lbl">09/12<br/><span>Thứ 4</span></div>
-        </div>
-        
-        <div class="day-col">
-          <div class="day-val">8</div>
-          <div class="day-stack"><div class="bar-seg" style="height:18.2%;background:#057079" title="Dr4women (BS Thành): 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#0E9488" title="4Women Clinic: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#B5844C" title="4WomenAcademy: 2 bài"></div><div class="bar-seg" style="height:18.2%;background:#4F6D9A" title="Sexual-Wellness: 2 bài"></div></div>
-          <div class="day-lbl">10/12<br/><span>Thứ 5</span></div>
-        </div>
-        </div>
-        <div class="legend-bar"><span class="legend-item"><i style="background:#057079"></i>Dr4women (BS Thành)</span><span class="legend-item"><i style="background:#0E9488"></i>4Women Clinic</span><span class="legend-item"><i style="background:#B5844C"></i>4WomenAcademy</span><span class="legend-item"><i style="background:#4F6D9A"></i>Sexual-Wellness</span></div>
       </div>
-      <div class="sub-card">
+      <div class="sub-card" style="margin-top:16px">
         <div class="sub-card-head">
-          <h4>Hiệu quả theo khung giờ đăng</h4>
-          <span class="sub-text">Giờ Việt Nam (GMT+7)</span>
+          <h4>Heatmap Thứ × Khung giờ đăng (Views TB/bài & Số bài)</h4>
+          <span class="sub-text">Ô càng đậm = Views trung bình mỗi bài càng cao</span>
+        </div>
+        <div class="table-wrap">
+          <table class="hm-table">
+            <thead><tr id="hmHeader"></tr></thead>
+            <tbody id="hmBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>4. Phân tích theo Chủ đề Dịch vụ, Định dạng, Góc tiếp cận & Bác sĩ</h2>
+        <span class="sec-desc">Đối chiếu "Nguồn cung nội dung" (số bài đăng) với "Nhu cầu thực tế" (khách inbox & chốt lịch)</span>
+      </div>
+      <div class="sub-card" style="margin-bottom:16px">
+        <div class="sub-card-head">
+          <h4>📊 Ma trận Cung – Cầu theo Chủ đề Chuyên môn / Dịch vụ</h4>
+          <span class="sub-text">Nhận diện ngay nhóm dịch vụ khách hỏi đặt lịch nhiều nhưng bài đăng còn ít</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Khung giờ</th><th class="num">Số bài</th><th class="num">Views TB/bài</th><th class="num">Tương tác TB</th><th class="num">Inbox gắn bài</th><th class="num">Chốt lịch</th></tr>
+              <tr>
+                <th>Chủ đề / Nhóm dịch vụ</th>
+                <th class="num">Bài đăng (Cung)</th>
+                <th class="num">Views TB/bài</th>
+                <th class="num">Inbox hỏi (Cầu)</th>
+                <th class="num">Nhu cầu đặt lịch</th>
+                <th class="num">Chốt lịch STT</th>
+                <th class="num">Tỷ lệ chốt</th>
+                <th>Đánh giá Cung–Cầu</th>
+              </tr>
             </thead>
-            <tbody>
-        <tr>
-          <td class="fw-600">Sáng (06h–11h)</td>
-          <td class="num">23 <span class="sub-inline">(39,7%)</span></td>
-          <td class="num fw-600">43.981</td>
-          <td class="num">343,8</td>
-          <td class="num">96</td>
-          <td class="num fw-700 text-primary">3</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Trưa (11h–14h)</td>
-          <td class="num">0 <span class="sub-inline">(0,0%)</span></td>
-          <td class="num fw-600">0</td>
-          <td class="num">0,0</td>
-          <td class="num">0</td>
-          <td class="num fw-700 text-primary">0</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Chiều (14h–18h)</td>
-          <td class="num">0 <span class="sub-inline">(0,0%)</span></td>
-          <td class="num fw-600">0</td>
-          <td class="num">0,0</td>
-          <td class="num">0</td>
-          <td class="num fw-700 text-primary">0</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Tối vàng (18h–21h)</td>
-          <td class="num">0 <span class="sub-inline">(0,0%)</span></td>
-          <td class="num fw-600">0</td>
-          <td class="num">0,0</td>
-          <td class="num">0</td>
-          <td class="num fw-700 text-primary">0</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Khuya (21h–06h)</td>
-          <td class="num">35 <span class="sub-inline">(60,3%)</span></td>
-          <td class="num fw-600">28.522</td>
-          <td class="num">244,8</td>
-          <td class="num">117</td>
-          <td class="num fw-700 text-primary">1</td>
-        </tr>
-        </tbody>
+            <tbody id="topicBody"></tbody>
           </table>
         </div>
       </div>
-    </div>
 
-    <div class="sub-card" style="margin-top:16px">
-      <div class="sub-card-head">
-        <h4>Heatmap Thứ × Khung giờ đăng (Views TB/bài & Số bài)</h4>
-        <span class="sub-text">Ô càng đậm = Views trung bình mỗi bài càng cao</span>
+      <div class="grid-2">
+        <div class="sub-card">
+          <div class="sub-card-head"><h4>🎬 Hiệu quả theo Định dạng nội dung</h4></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Định dạng</th><th class="num">Số bài</th><th class="num">Views TB</th><th class="num">Ngoài FL</th><th class="num">Xem TB</th><th class="num">ER%</th><th class="num">Cmt</th><th class="num">Ib / Lịch</th></tr>
+              </thead>
+              <tbody id="fmtBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-head"><h4>💡 Hiệu quả theo Góc tiếp cận nội dung</h4></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Góc tiếp cận</th><th class="num">Số bài</th><th class="num">Views TB</th><th class="num">ER%</th><th class="num">Cmt</th><th class="num">Ib / Lịch</th></tr>
+              </thead>
+              <tbody id="angleBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
-      <div class="table-wrap">
-        <table class="hm-table">
-          <thead><tr><th>Thứ</th><th>Sáng (06h–11h)</th><th>Trưa (11h–14h)</th><th>Chiều (14h–18h)</th><th>Tối vàng (18h–21h)</th><th>Khuya (21h–06h)</th></tr></thead>
-          <tbody><tr><td class="fw-600">Thứ 2</td><td class="hm-cell hm-dark" style="background:rgba(5,112,121,0.5)"><div class="hm-v">59.915</div><div class="hm-sub">3 bài • 1 lịch</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell " style="background:rgba(5,112,121,0.21)"><div class="hm-v">14.609</div><div class="hm-sub">5 bài • 9 ib</div></td></tr><tr><td class="fw-600">Thứ 3</td><td class="hm-cell " style="background:rgba(5,112,121,0.22)"><div class="hm-v">15.338</div><div class="hm-sub">2 bài</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell " style="background:rgba(5,112,121,0.29)"><div class="hm-v">26.286</div><div class="hm-sub">4 bài</div></td></tr><tr><td class="fw-600">Thứ 4</td><td class="hm-cell " style="background:rgba(5,112,121,0.29)"><div class="hm-v">27.325</div><div class="hm-sub">6 bài • 18 ib</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell " style="background:rgba(5,112,121,0.21)"><div class="hm-v">14.267</div><div class="hm-sub">5 bài • 2 ib</div></td></tr><tr><td class="fw-600">Thứ 5</td><td class="hm-cell " style="background:rgba(5,112,121,0.21)"><div class="hm-v">14.238</div><div class="hm-sub">3 bài • 1 lịch</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell " style="background:rgba(5,112,121,0.18)"><div class="hm-v">9.361</div><div class="hm-sub">5 bài</div></td></tr><tr><td class="fw-600">Thứ 6</td><td class="hm-cell " style="background:rgba(5,112,121,0.36)"><div class="hm-v">38.051</div><div class="hm-sub">3 bài • 1 lịch</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-dark" style="background:rgba(5,112,121,0.58)"><div class="hm-v">71.940</div><div class="hm-sub">5 bài • 1 lịch</div></td></tr><tr><td class="fw-600">Thứ 7</td><td class="hm-cell " style="background:rgba(5,112,121,0.48)"><div class="hm-v">56.959</div><div class="hm-sub">2 bài • 3 ib</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell " style="background:rgba(5,112,121,0.16)"><div class="hm-v">6.688</div><div class="hm-sub">6 bài</div></td></tr><tr><td class="fw-600">CN</td><td class="hm-cell hm-dark" style="background:rgba(5,112,121,0.7)"><div class="hm-v">91.605</div><div class="hm-sub">4 bài • 18 ib</div></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-dark" style="background:rgba(5,112,121,0.5)"><div class="hm-v">60.421</div><div class="hm-sub">5 bài • 1 ib</div></td></tr></tbody>
-        </table>
+
+      <div class="sub-card" style="margin-top:16px">
+        <div class="sub-card-head">
+          <h4>👨‍⚕️ Độ phủ nội dung & Nhu cầu đặt lịch theo Bác sĩ</h4>
+          <span class="sub-text">Số bài nhắc tên bác sĩ so với lượng khách chủ động hỏi & chốt lịch khám bác sĩ đó</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Bác sĩ</th><th class="num">Bài nhắc tên</th><th class="num">Views TB/bài</th><th class="num">Inbox nhắc BS</th><th class="num">Nhu cầu đặt lịch</th><th class="num">Chốt lịch STT</th><th class="num">Tỷ lệ chốt</th></tr>
+            </thead>
+            <tbody id="docBody"></tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 4: FORMAT, TOPIC (SUPPLY VS DEMAND), ANGLE & DOCTOR -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>4. Phân tích theo Chủ đề Dịch vụ, Định dạng, Góc tiếp cận & Bác sĩ</h2>
-      <span class="sec-desc">Đối chiếu "Nguồn cung nội dung" (số bài team đăng) với "Nhu cầu thực tế" (khách inbox & chốt lịch trên 4 Fanpage)</span>
-    </div>
+    <section class="section">
+      <div class="sec-head">
+        <h2>5. Nhóm bài viết nổi bật & Cơ hội tối ưu chuyển đổi</h2>
+        <span class="sec-desc">Tách riêng bài thắng chuyển đổi, bài viral mở rộng tệp mới, và bài nhiều view/comment cần tối ưu CTA</span>
+      </div>
+      <div class="tab-bar no-print">
+        <button class="tab-btn active" data-tab="tab-conv" id="btnTabConv">🏆 Top Chuyển đổi</button>
+        <button class="tab-btn" data-tab="tab-viral" id="btnTabViral">🔥 Top Lan tỏa / Views</button>
+        <button class="tab-btn" data-tab="tab-leak" id="btnTabLeak">⚠️ Nhiều View/Cmt chưa ra lịch</button>
+      </div>
+      <div id="tab-conv" class="tab-panel active"><div class="diag-grid" id="diagConv"></div></div>
+      <div id="tab-viral" class="tab-panel"><div class="diag-grid" id="diagViral"></div></div>
+      <div id="tab-leak" class="tab-panel"><div class="diag-grid" id="diagLeak"></div></div>
+    </section>
 
-    <div class="sub-card" style="margin-bottom:16px">
-      <div class="sub-card-head">
-        <h4>📊 Ma trận Cung – Cầu theo Chủ đề Chuyên môn / Dịch vụ</h4>
-        <span class="sub-text">Nhận diện ngay nhóm dịch vụ khách hỏi đặt lịch nhiều nhưng bài đăng còn ít</span>
+    <section class="section">
+      <div class="sec-head">
+        <h2>6. Khuyến nghị hành động cho Team Nội dung</h2>
+        <span class="sec-desc" id="recDesc">Tổng hợp tự động theo khoảng thời gian đang chọn</span>
+      </div>
+      <div class="rec-grid" id="recGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2 id="allPostsTitle">7. Chi tiết toàn bộ bài đăng</h2>
+        <span class="sec-desc">Lọc nhanh theo Fanpage, Định dạng, Chủ đề hoặc sắp xếp theo Views, Thời gian xem TB, Chuyển đổi</span>
+      </div>
+      <div class="filter-bar no-print">
+        <select id="fPage"></select>
+        <select id="fFmt"></select>
+        <select id="fTopic"></select>
+        <select id="fTraffic">
+          <option value="">Organic + Ads</option>
+          <option value="Organic">Chỉ Organic</option>
+          <option value="Paid Ads">Chỉ Paid Ads</option>
+        </select>
+        <select id="fSort">
+          <option value="views">Sắp xếp: Views cao nhất</option>
+          <option value="conf">Sắp xếp: Chốt lịch nhiều nhất</option>
+          <option value="intent">Sắp xếp: Nhu cầu đặt lịch</option>
+          <option value="cmt">Sắp xếp: Bình luận Pancake</option>
+          <option value="watch">Sắp xếp: Thời gian xem TB</option>
+          <option value="nf">Sắp xếp: % Ngoài Follower</option>
+          <option value="dt">Sắp xếp: Mới đăng nhất</option>
+        </select>
+        <input id="fSearch" type="search" placeholder="Tìm theo nội dung caption..." />
+        <span id="postCountChip" class="count-chip">0 bài</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Chủ đề / Nhóm dịch vụ</th>
-              <th class="num">Bài đăng (Cung)</th>
-              <th class="num">Views TB/bài</th>
-              <th class="num">Inbox hỏi (Cầu)</th>
-              <th class="num">Nhu cầu đặt lịch</th>
-              <th class="num">Chốt lịch STT</th>
-              <th class="num">Tỷ lệ chốt</th>
-              <th>Đánh giá Cung–Cầu</th>
+              <th>Ngày đăng & Trang</th>
+              <th>Nội dung & Phân loại</th>
+              <th class="num">Views</th>
+              <th class="num">Ngoài FL</th>
+              <th class="num">Video 3s / Xem TB</th>
+              <th class="num">Tương tác</th>
+              <th class="num">Cmt</th>
+              <th class="num">Inbox</th>
+              <th class="num">Nhu cầu / Chốt</th>
             </tr>
           </thead>
-          <tbody>
-        <tr>
-          <td class="fw-600">Nội tiết / Tiền mãn kinh</td>
-          <td class="num">14 <span class="sub-inline">(24,1%)</span></td>
-          <td class="num">26.690</td>
-          <td class="num">397 <span class="sub-inline">(24,2%)</span></td>
-          <td class="num">186 <span class="sub-inline">(Mới: 179)</span></td>
-          <td class="num fw-700 text-primary">65</td>
-          <td class="num">35,0%</td>
-          <td><span class="badge b-ok">Cân bằng</span></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Chủ đề chung / Khác</td>
-          <td class="num">10 <span class="sub-inline">(17,2%)</span></td>
-          <td class="num">5.292</td>
-          <td class="num">865 <span class="sub-inline">(52,7%)</span></td>
-          <td class="num">205 <span class="sub-inline">(Mới: 197)</span></td>
-          <td class="num fw-700 text-primary">40</td>
-          <td class="num">19,5%</td>
-          <td><span class="badge b-neutral">Chung</span></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Phụ khoa / Viêm nhiễm</td>
-          <td class="num">17 <span class="sub-inline">(29,3%)</span></td>
-          <td class="num">49.072</td>
-          <td class="num">242 <span class="sub-inline">(14,8%)</span></td>
-          <td class="num">107 <span class="sub-inline">(Mới: 101)</span></td>
-          <td class="num fw-700 text-primary">34</td>
-          <td class="num">31,8%</td>
-          <td><span class="badge b-info">Đăng nhiều (-14,5%)</span></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Xét nghiệm / Tầm soát</td>
-          <td class="num">4 <span class="sub-inline">(6,9%)</span></td>
-          <td class="num">110.862</td>
-          <td class="num">33 <span class="sub-inline">(2,0%)</span></td>
-          <td class="num">29 <span class="sub-inline">(Mới: 24)</span></td>
-          <td class="num fw-700 text-primary">17</td>
-          <td class="num">58,6%</td>
-          <td><span class="badge b-ok">Cân bằng</span></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Thai sản / Siêu âm thai</td>
-          <td class="num">5 <span class="sub-inline">(8,6%)</span></td>
-          <td class="num">17.563</td>
-          <td class="num">54 <span class="sub-inline">(3,3%)</span></td>
-          <td class="num">23 <span class="sub-inline">(Mới: 21)</span></td>
-          <td class="num fw-700 text-primary">8</td>
-          <td class="num">34,8%</td>
-          <td><span class="badge b-ok">Cân bằng</span></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Nam khoa / SK Tình dục</td>
-          <td class="num">8 <span class="sub-inline">(13,8%)</span></td>
-          <td class="num">27.220</td>
-          <td class="num">40 <span class="sub-inline">(2,4%)</span></td>
-          <td class="num">22 <span class="sub-inline">(Mới: 22)</span></td>
-          <td class="num fw-700 text-primary">5</td>
-          <td class="num">22,7%</td>
-          <td><span class="badge b-info">Đăng nhiều (-11,3%)</span></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Hiếm muộn / Canh trứng</td>
-          <td class="num">0 <span class="sub-inline">(0,0%)</span></td>
-          <td class="num">0</td>
-          <td class="num">9 <span class="sub-inline">(0,6%)</span></td>
-          <td class="num">4 <span class="sub-inline">(Mới: 4)</span></td>
-          <td class="num fw-700 text-primary">3</td>
-          <td class="num">75,0%</td>
-          <td><span class="badge b-ok">Cân bằng</span></td>
-        </tr>
-        </tbody>
+          <tbody id="allPostsBody"></tbody>
         </table>
       </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="sub-card">
-        <div class="sub-card-head"><h4>🎬 Hiệu quả theo Định dạng nội dung</h4></div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Định dạng</th><th class="num">Số bài</th><th class="num">Views TB</th><th class="num">Ngoài FL</th><th class="num">Xem TB</th><th class="num">ER%</th><th class="num">Cmt</th><th class="num">Ib / Lịch</th></tr>
-            </thead>
-            <tbody>
-        <tr>
-          <td><span class="badge b-reels">Reels</span></td>
-          <td class="num">53 <span class="sub-inline">(91,4%)</span></td>
-          <td class="num fw-600">36.310</td>
-          <td class="num">78,8%</td>
-          <td class="num">15,7s</td>
-          <td class="num">0,81%</td>
-          <td class="num">425</td>
-          <td class="num">199 / <strong class="text-primary">4</strong></td>
-        </tr>
-        
-        <tr>
-          <td><span class="badge b-photo">Ảnh đơn</span></td>
-          <td class="num">5 <span class="sub-inline">(8,6%)</span></td>
-          <td class="num fw-600">17.081</td>
-          <td class="num">57,3%</td>
-          <td class="num">0,0s</td>
-          <td class="num">0,98%</td>
-          <td class="num">28</td>
-          <td class="num">14 / <strong class="text-primary">0</strong></td>
-        </tr>
-        </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="sub-card">
-        <div class="sub-card-head"><h4>💡 Hiệu quả theo Góc tiếp cận nội dung</h4></div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Góc tiếp cận</th><th class="num">Số bài</th><th class="num">Views TB</th><th class="num">ER%</th><th class="num">Cmt</th><th class="num">Ib / Lịch</th></tr>
-            </thead>
-            <tbody>
-        <tr>
-          <td class="fw-600">Thương hiệu / Đời sống</td>
-          <td class="num">41 <span class="sub-inline">(70,7%)</span></td>
-          <td class="num fw-600">28.451</td>
-          <td class="num">0,74%</td>
-          <td class="num">271</td>
-          <td class="num">148 / <strong class="text-primary">1</strong></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Kiến thức / Giải đáp BS</td>
-          <td class="num">14 <span class="sub-inline">(24,1%)</span></td>
-          <td class="num fw-600">35.068</td>
-          <td class="num">0,76%</td>
-          <td class="num">92</td>
-          <td class="num">52 / <strong class="text-primary">3</strong></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Ca thực tế / Feedback KH</td>
-          <td class="num">3 <span class="sub-inline">(5,2%)</span></td>
-          <td class="num fw-600">117.464</td>
-          <td class="num">1,19%</td>
-          <td class="num">90</td>
-          <td class="num">13 / <strong class="text-primary">0</strong></td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">Ưu đãi / Bảng giá / Đặt lịch</td>
-          <td class="num">0 <span class="sub-inline">(0,0%)</span></td>
-          <td class="num fw-600">0</td>
-          <td class="num">0,00%</td>
-          <td class="num">0</td>
-          <td class="num">0 / <strong class="text-primary">0</strong></td>
-        </tr>
-        </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-card" style="margin-top:16px">
-      <div class="sub-card-head">
-        <h4>👨‍⚕️ Độ phủ nội dung & Nhu cầu đặt lịch theo Bác sĩ</h4>
-        <span class="sub-text">Số bài nhắc tên bác sĩ (từ caption) so với lượng khách chủ động hỏi & chốt lịch khám bác sĩ đó</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Bác sĩ</th><th class="num">Bài nhắc tên</th><th class="num">Views TB/bài</th><th class="num">Inbox nhắc BS</th><th class="num">Nhu cầu đặt lịch</th><th class="num">Chốt lịch STT</th><th class="num">Tỷ lệ chốt</th></tr>
-          </thead>
-          <tbody>
-        <tr>
-          <td class="fw-600">BS. Phan Chí Thành</td>
-          <td class="num">3</td>
-          <td class="num">26.526</td>
-          <td class="num">362</td>
-          <td class="num">328</td>
-          <td class="num fw-700 text-primary">164</td>
-          <td class="num">50,0%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">BS. Hằng</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">36</td>
-          <td class="num">35</td>
-          <td class="num fw-700 text-primary">23</td>
-          <td class="num">65,7%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">BS. Dũng</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">30</td>
-          <td class="num">29</td>
-          <td class="num fw-700 text-primary">22</td>
-          <td class="num">75,9%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">BS. Nam</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">5</td>
-          <td class="num">5</td>
-          <td class="num fw-700 text-primary">4</td>
-          <td class="num">80,0%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">BS. Quyết</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">1</td>
-          <td class="num">1</td>
-          <td class="num fw-700 text-primary">1</td>
-          <td class="num">100,0%</td>
-        </tr>
-        
-        <tr>
-          <td class="fw-600">BS. Thiệp</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td class="num fw-700 text-primary">0</td>
-          <td class="num">0,0%</td>
-        </tr>
-        </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: DIAGNOSTIC BUCKETS -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>5. Nhóm bài viết nổi bật & Cơ hội tối ưu chuyển đổi</h2>
-      <span class="sec-desc">Tách riêng bài thắng chuyển đổi, bài viral mở rộng tệp mới, và bài nhiều view/comment nhưng cần tối ưu CTA</span>
-    </div>
-    <div class="tab-bar no-print">
-      <button class="tab-btn active" data-tab="tab-conv">🏆 Top Chuyển đổi (8)</button>
-      <button class="tab-btn" data-tab="tab-viral">🔥 Top Lan tỏa / Views (8)</button>
-      <button class="tab-btn" data-tab="tab-leak">⚠️ Nhiều View/Cmt chưa ra lịch (8)</button>
-    </div>
-    <div id="tab-conv" class="tab-panel active">
-      <div class="diag-grid">
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#1</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 07/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nội tiết / Tiền mãn kinh</span>
-                </div>
-                <span class="pill pill-primary">1 lịch • 11 nhu cầu • 43 ib</span>
-              </div>
-              <div class="diag-caption">Dấu hiệu đầu tiên,phổ biến của tiền mãn kinh, mãn kinh</div>
-              <div class="diag-foot">
-                <span>Views: <strong>115.638</strong> (Organic) • Tương tác: <strong>813</strong> • Cmt: <strong>52</strong> • Xem TB 16,3s</span>
-                <a href="https://www.facebook.com/reel/1053509241106955/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#2</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4WomenAcademy</span>
-                  <span>• 04/12 22:24</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-primary">1 lịch • 10 nhu cầu • 105 ib</span>
-              </div>
-              <div class="diag-caption">Cứ quan hệ xong lại viêm ngứa â.m đạo</div>
-              <div class="diag-foot">
-                <span>Views: <strong>272.660</strong> (Organic) • Tương tác: <strong>1.671</strong> • Cmt: <strong>133</strong> • Xem TB 14,2s</span>
-                <a href="https://www.facebook.com/reel/1624717575533976/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#3</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 10/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nội tiết / Tiền mãn kinh</span>
-                </div>
-                <span class="pill pill-primary">1 lịch • 2 nhu cầu • 2 ib</span>
-              </div>
-              <div class="diag-caption">Giai đoạn tiền mãn kinh khi nào cần phải điều trị</div>
-              <div class="diag-foot">
-                <span>Views: <strong>31.551</strong> (Organic) • Tương tác: <strong>305</strong> • Cmt: <strong>8</strong> • Xem TB 21,6s</span>
-                <a href="https://www.facebook.com/reel/1165160753156604/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#4</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4WomenAcademy</span>
-                  <span>• 04/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nội tiết / Tiền mãn kinh</span>
-                </div>
-                <span class="pill pill-primary">1 lịch • 1 nhu cầu • 2 ib</span>
-              </div>
-              <div class="diag-caption">Giai đoạn tiền mãn kinh mãn kinh, nguy cơ trầm cảm, lo âu tăng cao</div>
-              <div class="diag-foot">
-                <span>Views: <strong>20.582</strong> (Organic) • Tương tác: <strong>217</strong> • Cmt: <strong>3</strong> • Xem TB 12,0s</span>
-                <a href="https://www.facebook.com/reel/2245695196326417/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#5</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 09/12 08:01</span>
-                  <span class="badge b-photo">Ảnh đơn</span>
-                  <span class="badge b-neutral">Nam khoa / SK Tình dục</span>
-                </div>
-                <span class="pill pill-primary">0 lịch • 9 nhu cầu • 12 ib</span>
-              </div>
-              <div class="diag-caption">Dạo gần đây, có rất nhiều chị em nhắn tin riêng cho bác Thành tâm sự: “Bác ơi, em quan hệ không được trơn tru, nội tiết…</div>
-              <div class="diag-foot">
-                <span>Views: <strong>68.170</strong> (Organic) • Tương tác: <strong>708</strong> • Cmt: <strong>21</strong></span>
-                <a href="https://www.facebook.com/1161822652911248/posts/1159253249834855" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#6</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4WomenAcademy</span>
-                  <span>• 06/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-primary">0 lịch • 5 nhu cầu • 11 ib</span>
-              </div>
-              <div class="diag-caption">Sinh năm 86 nhưng &quot;cửa mình&quot; như 76</div>
-              <div class="diag-foot">
-                <span>Views: <strong>175.585</strong> (Organic) • Tương tác: <strong>798</strong> • Cmt: <strong>17</strong> • Xem TB 17,9s</span>
-                <a href="https://www.facebook.com/reel/4691993314372935/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#7</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 06/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-primary">0 lịch • 3 nhu cầu • 4 ib</span>
-              </div>
-              <div class="diag-caption">Cơ thể phụ nữ luôn có nấm, nhưng khi nào mới cần phải điều trị</div>
-              <div class="diag-foot">
-                <span>Views: <strong>154.596</strong> (Organic) • Tương tác: <strong>1.233</strong> • Cmt: <strong>6</strong> • Xem TB 12,6s</span>
-                <a href="https://www.facebook.com/reel/1870397250961685/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#8</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 05/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Xét nghiệm / Tầm soát</span>
-                </div>
-                <span class="pill pill-primary">0 lịch • 1 nhu cầu • 2 ib</span>
-              </div>
-              <div class="diag-caption">Ung thư vú phổ biến ở nữ giới nhưng khó sàng lọc</div>
-              <div class="diag-foot">
-                <span>Views: <strong>26.732</strong> (Organic) • Tương tác: <strong>222</strong> • Cmt: <strong>4</strong> • Xem TB 20,4s</span>
-                <a href="https://www.facebook.com/reel/1468658025423876/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            </div>
-    </div>
-    <div id="tab-viral" class="tab-panel">
-      <div class="diag-grid">
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#1</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4Women Clinic</span>
-                  <span>• 06/12 22:40</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Xét nghiệm / Tầm soát</span>
-                </div>
-                <span class="pill pill-gold">278.524 views • 93,1% mới</span>
-              </div>
-              <div class="diag-caption">Bác sĩ sản khoa đối mặt nguy cơ phơi nhiễm HIV từ những ca cấp cứu bất ngờ</div>
-              <div class="diag-foot">
-                <span>Views: <strong>278.524</strong> (Organic) • Tương tác: <strong>3.368</strong> • Cmt: <strong>67</strong> • Xem TB 34,9s</span>
-                <a href="https://www.facebook.com/reel/1095610886871295/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#2</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4WomenAcademy</span>
-                  <span>• 04/12 22:24</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-gold">272.660 views • 89,0% mới</span>
-              </div>
-              <div class="diag-caption">Cứ quan hệ xong lại viêm ngứa â.m đạo</div>
-              <div class="diag-foot">
-                <span>Views: <strong>272.660</strong> (Organic) • Tương tác: <strong>1.671</strong> • Cmt: <strong>133</strong> • Xem TB 14,2s</span>
-                <a href="https://www.facebook.com/reel/1624717575533976/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#3</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4WomenAcademy</span>
-                  <span>• 06/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-gold">175.585 views • 83,7% mới</span>
-              </div>
-              <div class="diag-caption">Sinh năm 86 nhưng &quot;cửa mình&quot; như 76</div>
-              <div class="diag-foot">
-                <span>Views: <strong>175.585</strong> (Organic) • Tương tác: <strong>798</strong> • Cmt: <strong>17</strong> • Xem TB 17,9s</span>
-                <a href="https://www.facebook.com/reel/4691993314372935/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#4</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 06/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-gold">154.596 views • 74,8% mới</span>
-              </div>
-              <div class="diag-caption">Cơ thể phụ nữ luôn có nấm, nhưng khi nào mới cần phải điều trị</div>
-              <div class="diag-foot">
-                <span>Views: <strong>154.596</strong> (Organic) • Tương tác: <strong>1.233</strong> • Cmt: <strong>6</strong> • Xem TB 12,6s</span>
-                <a href="https://www.facebook.com/reel/1870397250961685/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#5</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 07/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nội tiết / Tiền mãn kinh</span>
-                </div>
-                <span class="pill pill-gold">115.638 views • 72,1% mới</span>
-              </div>
-              <div class="diag-caption">Dấu hiệu đầu tiên,phổ biến của tiền mãn kinh, mãn kinh</div>
-              <div class="diag-foot">
-                <span>Views: <strong>115.638</strong> (Organic) • Tương tác: <strong>813</strong> • Cmt: <strong>52</strong> • Xem TB 16,3s</span>
-                <a href="https://www.facebook.com/reel/1053509241106955/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#6</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 04/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Xét nghiệm / Tầm soát</span>
-                </div>
-                <span class="pill pill-gold">87.874 views • 79,3% mới</span>
-              </div>
-              <div class="diag-caption">Ung thư vú giai đoạn sớm, thường hoàn toàn không có triệu chứng</div>
-              <div class="diag-foot">
-                <span>Views: <strong>87.874</strong> (Organic) • Tương tác: <strong>838</strong> • Cmt: <strong>18</strong> • Xem TB 19,9s</span>
-                <a href="https://www.facebook.com/reel/1187114403794560/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#7</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Sexual-Wellness</span>
-                  <span>• 05/12 07:10</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-gold">87.186 views • 95,5% mới</span>
-              </div>
-              <div class="diag-caption">Â.m đạo phải nhăn nheo mới tốt</div>
-              <div class="diag-foot">
-                <span>Views: <strong>87.186</strong> (Organic) • Tương tác: <strong>529</strong> • Cmt: <strong>3</strong> • Xem TB 23,2s</span>
-                <a href="https://www.facebook.com/reel/1526620077192317/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#8</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Sexual-Wellness</span>
-                  <span>• 08/12 23:30</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nam khoa / SK Tình dục</span>
-                </div>
-                <span class="pill pill-gold">68.608 views • 95,4% mới</span>
-              </div>
-              <div class="diag-caption">Phụ nữ thủ d.âm thường xuyên có đáng lo ngại?</div>
-              <div class="diag-foot">
-                <span>Views: <strong>68.608</strong> (Organic) • Tương tác: <strong>400</strong> • Cmt: <strong>0</strong> • Xem TB 28,2s</span>
-                <a href="https://www.facebook.com/reel/1651782662536718/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            </div>
-    </div>
-    <div id="tab-leak" class="tab-panel">
-      <div class="diag-grid">
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#1</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4Women Clinic</span>
-                  <span>• 06/12 22:40</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Xét nghiệm / Tầm soát</span>
-                </div>
-                <span class="pill pill-warn">278.524 views • 67 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Bác sĩ sản khoa đối mặt nguy cơ phơi nhiễm HIV từ những ca cấp cứu bất ngờ</div>
-              <div class="diag-foot">
-                <span>Views: <strong>278.524</strong> (Organic) • Tương tác: <strong>3.368</strong> • Cmt: <strong>67</strong> • Xem TB 34,9s</span>
-                <a href="https://www.facebook.com/reel/1095610886871295/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#2</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 09/12 08:01</span>
-                  <span class="badge b-photo">Ảnh đơn</span>
-                  <span class="badge b-neutral">Nam khoa / SK Tình dục</span>
-                </div>
-                <span class="pill pill-warn">68.170 views • 21 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Dạo gần đây, có rất nhiều chị em nhắn tin riêng cho bác Thành tâm sự: “Bác ơi, em quan hệ không được trơn tru, nội tiết…</div>
-              <div class="diag-foot">
-                <span>Views: <strong>68.170</strong> (Organic) • Tương tác: <strong>708</strong> • Cmt: <strong>21</strong></span>
-                <a href="https://www.facebook.com/1161822652911248/posts/1159253249834855" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#3</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Sexual-Wellness</span>
-                  <span>• 07/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-warn">42.129 views • 20 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Thuốc đặt âm đạo điều trị viêm, gây khô rát</div>
-              <div class="diag-foot">
-                <span>Views: <strong>42.129</strong> (Organic) • Tương tác: <strong>397</strong> • Cmt: <strong>20</strong> • Xem TB 18,3s</span>
-                <a href="https://www.facebook.com/reel/2959395567762920/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#4</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 04/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Xét nghiệm / Tầm soát</span>
-                </div>
-                <span class="pill pill-warn">87.874 views • 18 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Ung thư vú giai đoạn sớm, thường hoàn toàn không có triệu chứng</div>
-              <div class="diag-foot">
-                <span>Views: <strong>87.874</strong> (Organic) • Tương tác: <strong>838</strong> • Cmt: <strong>18</strong> • Xem TB 19,9s</span>
-                <a href="https://www.facebook.com/reel/1187114403794560/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#5</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4WomenAcademy</span>
-                  <span>• 06/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Phụ khoa / Viêm nhiễm</span>
-                </div>
-                <span class="pill pill-warn">175.585 views • 17 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Sinh năm 86 nhưng &quot;cửa mình&quot; như 76</div>
-              <div class="diag-foot">
-                <span>Views: <strong>175.585</strong> (Organic) • Tương tác: <strong>798</strong> • Cmt: <strong>17</strong> • Xem TB 17,9s</span>
-                <a href="https://www.facebook.com/reel/4691993314372935/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#6</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Sexual-Wellness</span>
-                  <span>• 09/12 07:15</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nội tiết / Tiền mãn kinh</span>
-                </div>
-                <span class="pill pill-warn">66.288 views • 16 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Càng cố ngủ lại không ngủ được</div>
-              <div class="diag-foot">
-                <span>Views: <strong>66.288</strong> (Organic) • Tương tác: <strong>656</strong> • Cmt: <strong>16</strong> • Xem TB 24,0s</span>
-                <a href="https://www.facebook.com/reel/1487526080149160/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#7</div>
-                <div class="diag-meta">
-                  <span class="fw-600">4Women Clinic</span>
-                  <span>• 09/12 21:53</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Thai sản / Siêu âm thai</span>
-                </div>
-                <span class="pill pill-warn">45.722 views • 10 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Mẹ bầu mắc cúm không nên quá lo lắng nhé</div>
-              <div class="diag-foot">
-                <span>Views: <strong>45.722</strong> (Organic) • Tương tác: <strong>437</strong> • Cmt: <strong>10</strong> • Xem TB 20,3s</span>
-                <a href="https://www.facebook.com/reel/1471474344478474/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            
-            <div class="diag-card">
-              <div class="diag-top">
-                <div class="diag-rank">#8</div>
-                <div class="diag-meta">
-                  <span class="fw-600">Dr4women (BS Thành)</span>
-                  <span>• 07/12 22:08</span>
-                  <span class="badge b-reels">Reels</span>
-                  <span class="badge b-neutral">Nội tiết / Tiền mãn kinh</span>
-                </div>
-                <span class="pill pill-warn">15.382 views • 9 cmt • 0 lịch</span>
-              </div>
-              <div class="diag-caption">Bổ sung nội tiết tố cần đúng chỉ định và duy trì ổn định để đạt hiệu quả</div>
-              <div class="diag-foot">
-                <span>Views: <strong>15.382</strong> (Organic) • Tương tác: <strong>162</strong> • Cmt: <strong>9</strong> • Xem TB 16,8s</span>
-                <a href="https://www.facebook.com/reel/1150455277993212/" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
-              </div>
-            </div>
-            </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: ACTIONABLE RECOMMENDATIONS -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>6. Khuyến nghị hành động cho Team Nội dung kỳ tới</h2>
-      <span class="sec-desc">Tổng hợp tự động từ số liệu thực tế của kỳ 04/12/2026 – 10/12/2026</span>
-    </div>
-    <div class="rec-grid">
-        <div class="rec-card">
-          <div class="rec-tag">Khung giờ vàng</div>
-          <div class="rec-title">Ưu tiên đẩy bài chủ lực vào khung Sáng (06h–11h)</div>
-          <div class="rec-detail">Khung Sáng (06h–11h) đang đạt trung bình 43.981 lượt xem/bài (23 bài đăng. 343.8 tương tác TB). Nên giữ nhịp đăng đều các video/Reels chuyển đổi vào khung giờ này.</div>
-        </div>
-        
-        <div class="rec-card">
-          <div class="rec-tag">Thiếu nguồn cung nội dung</div>
-          <div class="rec-title">Tăng tỷ trọng bài viết nhóm Nội tiết / Tiền mãn kinh</div>
-          <div class="rec-detail">Nhóm Nội tiết / Tiền mãn kinh chiếm 24,2% nhu cầu Inbox (186 nhu cầu đặt lịch, 65 lịch chốt) nhưng chỉ chiếm 13,8% lượng bài đăng (8 bài), Đây là cơ hội rõ ràng để sản xuất thêm Reels giải đáp &amp; case thực tế,</div>
-        </div>
-        
-        <div class="rec-card">
-          <div class="rec-tag">Tối ưu CTA chuyển đổi</div>
-          <div class="rec-title">Gắn CTA rõ ràng &amp; bình luận ghim cho 8 bài nhiều View/Comment nhưng chưa chốt lịch</div>
-          <div class="rec-detail">Ví dụ bài trên 4Women Clinic đạt 278.524 lượt xem (67 bình luận) nhưng chưa ghi nhận lịch hẹn chốt trực tiếp. Đề xuất ghim bình luận kèm link m.me/&lt;page&gt;?ref=post_... và từ khóa nhận lịch khám/bảng giá.</div>
-        </div>
-        </div>
-  </section>
-
-  <!-- SECTION 7: INTERACTIVE ALL POSTS TABLE -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>7. Chi tiết toàn bộ bài đăng trong kỳ (58 bài)</h2>
-      <span class="sec-desc">Lọc nhanh theo Fanpage, Định dạng, Chủ đề hoặc sắp xếp theo Views, Thời gian xem TB, Chuyển đổi</span>
-    </div>
-    <div class="filter-bar no-print">
-      <select id="fPage"><option value="">Tất cả 4 Fanpage</option><option value="115437756834868">Dr4women (BS Thành)</option><option value="106787724377545">4Women Clinic</option><option value="115642078300742">4WomenAcademy</option><option value="1004134092784941">Sexual-Wellness</option></select>
-      <select id="fFmt"><option value="">Tất cả Định dạng</option><option value="Reels">Reels</option><option value="Ảnh đơn">Ảnh đơn</option></select>
-      <select id="fTopic"><option value="">Tất cả Chủ đề</option><option value="Nội tiết / Tiền mãn kinh">Nội tiết / Tiền mãn kinh</option><option value="Chủ đề chung / Khác">Chủ đề chung / Khác</option><option value="Phụ khoa / Viêm nhiễm">Phụ khoa / Viêm nhiễm</option><option value="Xét nghiệm / Tầm soát">Xét nghiệm / Tầm soát</option><option value="Thai sản / Siêu âm thai">Thai sản / Siêu âm thai</option><option value="Nam khoa / SK Tình dục">Nam khoa / SK Tình dục</option></select>
-      <select id="fTraffic">
-        <option value="">Organic + Ads</option>
-        <option value="Organic">Chỉ Organic</option>
-        <option value="Paid Ads">Chỉ Paid Ads</option>
-      </select>
-      <select id="fSort">
-        <option value="views">Sắp xếp: Views cao nhất</option>
-        <option value="conf">Sắp xếp: Chốt lịch nhiều nhất</option>
-        <option value="intent">Sắp xếp: Nhu cầu đặt lịch</option>
-        <option value="cmt">Sắp xếp: Bình luận Pancake</option>
-        <option value="watch">Sắp xếp: Thời gian xem TB</option>
-        <option value="nf">Sắp xếp: % Ngoài Follower</option>
-        <option value="dt">Sắp xếp: Mới đăng nhất</option>
-      </select>
-      <input id="fSearch" type="search" placeholder="Tìm theo nội dung caption..." />
-      <span id="postCountChip" class="count-chip">58 bài</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Ngày đăng & Trang</th>
-            <th>Nội dung & Phân loại</th>
-            <th class="num">Views</th>
-            <th class="num">Ngoài FL</th>
-            <th class="num">Video 3s / Xem TB</th>
-            <th class="num">Tương tác</th>
-            <th class="num">Cmt</th>
-            <th class="num">Inbox</th>
-            <th class="num">Nhu cầu / Chốt</th>
-          </tr>
-        </thead>
-        <tbody id="allPostsBody"></tbody>
-      </table>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <strong>PK 4women Clinic</strong> — Báo cáo Hiệu quả Chuyển đổi Nội dung (Độc lập với Báo cáo CSKH)<br/>
-    Nguồn dữ liệu: Meta Graph API v21.0 + Pancake API • Cập nhật lúc 14:09 11/12/2026 (GMT+7) • Không chứa dữ liệu định danh cá nhân (PII).
+    <span id="footerMeta">Nguồn dữ liệu: Meta Graph API v21.0 + Pancake API • Tự động cập nhật định kỳ hằng ngày • Không chứa dữ liệu định danh cá nhân (PII).</span>
   </footer>
 </div>
 
 <script>
-const POSTS = [{"id": "106787724377545_1828410365878730", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-06 22:40", "dt_vn": "06/12 22:40", "wd": "CN", "fmt": "Reels", "topic": "Xét nghiệm / Tầm soát", "angle": "Ca thực tế / Feedback KH", "traffic": "Organic", "caption": "Bác sĩ sản khoa đối mặt nguy cơ phơi nhiễm HIV từ những ca cấp cứu bất ngờ", "url": "https://www.facebook.com/reel/1095610886871295/", "views": 278524, "org_v": 277871, "ads_v": 0, "nf_pct": 93.07, "v3s": 35961, "watch": 34.9, "ret_pct": 25.13, "eng": 3368, "er": 1.21, "cmt": 67, "ib": 1, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319186602021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-04 22:24", "dt_vn": "04/12 22:24", "wd": "Thứ 6", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Cứ quan hệ xong lại viêm ngứa â.m đạo", "url": "https://www.facebook.com/reel/1624717575533976/", "views": 272660, "org_v": 271467, "ads_v": 0, "nf_pct": 89.02, "v3s": 20341, "watch": 14.2, "ret_pct": 18.86, "eng": 1671, "er": 0.61, "cmt": 133, "ib": 105, "intent": 10, "km": 10, "conf": 1}, {"id": "115642078300742_122319326876021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-06 07:15", "dt_vn": "06/12 07:15", "wd": "CN", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Sinh năm 86 nhưng \"cửa mình\" như 76", "url": "https://www.facebook.com/reel/4691993314372935/", "views": 175585, "org_v": 173605, "ads_v": 0, "nf_pct": 83.73, "v3s": 44303, "watch": 17.9, "ret_pct": 42.52, "eng": 798, "er": 0.45, "cmt": 17, "ib": 11, "intent": 5, "km": 5, "conf": 0}, {"id": "115437756834868_1155518213541692", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-06 07:15", "dt_vn": "06/12 07:15", "wd": "CN", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Cơ thể phụ nữ luôn có nấm, nhưng khi nào mới cần phải điều trị", "url": "https://www.facebook.com/reel/1870397250961685/", "views": 154596, "org_v": 154391, "ads_v": 0, "nf_pct": 74.76, "v3s": 36170, "watch": 12.6, "ret_pct": 47.73, "eng": 1233, "er": 0.8, "cmt": 6, "ib": 4, "intent": 3, "km": 3, "conf": 0}, {"id": "115437756834868_1156621936764653", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-07 07:15", "dt_vn": "07/12 07:15", "wd": "Thứ 2", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Dấu hiệu đầu tiên,phổ biến của tiền mãn kinh, mãn kinh", "url": "https://www.facebook.com/reel/1053509241106955/", "views": 115638, "org_v": 115411, "ads_v": 0, "nf_pct": 72.11, "v3s": 12207, "watch": 16.3, "ret_pct": 45.03, "eng": 813, "er": 0.7, "cmt": 52, "ib": 43, "intent": 11, "km": 11, "conf": 1}, {"id": "115437756834868_1153383550421825", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-04 07:15", "dt_vn": "04/12 07:15", "wd": "Thứ 6", "fmt": "Reels", "topic": "Xét nghiệm / Tầm soát", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Ung thư vú giai đoạn sớm, thường hoàn toàn không có triệu chứng", "url": "https://www.facebook.com/reel/1187114403794560/", "views": 87874, "org_v": 87477, "ads_v": 0, "nf_pct": 79.32, "v3s": 4597, "watch": 19.9, "ret_pct": 26.75, "eng": 838, "er": 0.95, "cmt": 18, "ib": 3, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122138716455074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-05 07:10", "dt_vn": "05/12 07:10", "wd": "Thứ 7", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Â.m đạo phải nhăn nheo mới tốt", "url": "https://www.facebook.com/reel/1526620077192317/", "views": 87186, "org_v": 85856, "ads_v": 0, "nf_pct": 95.46, "v3s": 14300, "watch": 23.2, "ret_pct": 42.41, "eng": 529, "er": 0.61, "cmt": 3, "ib": 1, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122139099459074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-08 23:30", "dt_vn": "08/12 23:30", "wd": "Thứ 3", "fmt": "Reels", "topic": "Nam khoa / SK Tình dục", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Phụ nữ thủ d.âm thường xuyên có đáng lo ngại?", "url": "https://www.facebook.com/reel/1651782662536718/", "views": 68608, "org_v": 68198, "ads_v": 0, "nf_pct": 95.42, "v3s": 0, "watch": 28.2, "ret_pct": 29.01, "eng": 400, "er": 0.58, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1159253249834855", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-09 08:01", "dt_vn": "09/12 08:01", "wd": "Thứ 4", "fmt": "Ảnh đơn", "topic": "Nam khoa / SK Tình dục", "angle": "Ca thực tế / Feedback KH", "traffic": "Organic", "caption": "Dạo gần đây, có rất nhiều chị em nhắn tin riêng cho bác Thành tâm sự: “Bác ơi, em quan hệ không được trơn tru, nội tiết…", "url": "https://www.facebook.com/1161822652911248/posts/1159253249834855", "views": 68170, "org_v": 68170, "ads_v": 0, "nf_pct": 63.84, "v3s": 0, "watch": 0.0, "ret_pct": 0.0, "eng": 708, "er": 1.04, "cmt": 21, "ib": 12, "intent": 9, "km": 8, "conf": 0}, {"id": "1004134092784941_122139099939074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-09 07:15", "dt_vn": "09/12 07:15", "wd": "Thứ 4", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Càng cố ngủ lại không ngủ được", "url": "https://www.facebook.com/reel/1487526080149160/", "views": 66288, "org_v": 66222, "ads_v": 0, "nf_pct": 95.87, "v3s": 0, "watch": 24.0, "ret_pct": 30.04, "eng": 656, "er": 0.99, "cmt": 16, "ib": 3, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1825982482788185", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-04 23:15", "dt_vn": "04/12 23:15", "wd": "Thứ 6", "fmt": "Reels", "topic": "Xét nghiệm / Tầm soát", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Thai 37 tuần bất ngờ nhận kết quả xét nghiệm nghi nhiễm HIV, mẹ bầu hoang mang", "url": "https://www.facebook.com/reel/1486052027009121/", "views": 50319, "org_v": 50154, "ads_v": 0, "nf_pct": 81.34, "v3s": 1749, "watch": 29.7, "ret_pct": 25.56, "eng": 432, "er": 0.86, "cmt": 4, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1832508112135622", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-09 21:53", "dt_vn": "09/12 21:53", "wd": "Thứ 4", "fmt": "Reels", "topic": "Thai sản / Siêu âm thai", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Mẹ bầu mắc cúm không nên quá lo lắng nhé", "url": "https://www.facebook.com/reel/1471474344478474/", "views": 45722, "org_v": 45508, "ads_v": 0, "nf_pct": 79.37, "v3s": 0, "watch": 20.3, "ret_pct": 13.42, "eng": 437, "er": 0.96, "cmt": 10, "ib": 1, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122138910243074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-07 07:15", "dt_vn": "07/12 07:15", "wd": "Thứ 2", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Thuốc đặt âm đạo điều trị viêm, gây khô rát", "url": "https://www.facebook.com/reel/2959395567762920/", "views": 42129, "org_v": 41999, "ads_v": 0, "nf_pct": 95.03, "v3s": 4686, "watch": 18.3, "ret_pct": 21.18, "eng": 397, "er": 0.94, "cmt": 20, "ib": 7, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1159983986428448", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-10 07:15", "dt_vn": "10/12 07:15", "wd": "Thứ 5", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Giai đoạn tiền mãn kinh khi nào cần phải điều trị", "url": "https://www.facebook.com/reel/1165160753156604/", "views": 31551, "org_v": 31371, "ads_v": 0, "nf_pct": 57.03, "v3s": 0, "watch": 21.6, "ret_pct": 17.9, "eng": 305, "er": 0.97, "cmt": 8, "ib": 2, "intent": 2, "km": 2, "conf": 1}, {"id": "1004134092784941_122138812845074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-06 07:20", "dt_vn": "06/12 07:20", "wd": "CN", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Nội tiết buồng trứng không hề kém nhưng quan hệ xong là bùng nấm", "url": "https://www.facebook.com/reel/1760192375083166/", "views": 30947, "org_v": 30902, "ads_v": 0, "nf_pct": 93.83, "v3s": 8062, "watch": 17.6, "ret_pct": 29.78, "eng": 266, "er": 0.86, "cmt": 8, "ib": 3, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122139001569074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-07 22:28", "dt_vn": "07/12 22:28", "wd": "Thứ 2", "fmt": "Reels", "topic": "Nam khoa / SK Tình dục", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Phụ nữ ngoài 50 tuổi vẫn ham muốn tình dục là điều hoàn toàn bình thường", "url": "https://www.facebook.com/reel/1172597288549925/", "views": 27317, "org_v": 27251, "ads_v": 0, "nf_pct": 92.13, "v3s": 0, "watch": 27.0, "ret_pct": 30.68, "eng": 352, "er": 1.29, "cmt": 5, "ib": 3, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1154462223647291", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-05 07:15", "dt_vn": "05/12 07:15", "wd": "Thứ 7", "fmt": "Reels", "topic": "Xét nghiệm / Tầm soát", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Ung thư vú phổ biến ở nữ giới nhưng khó sàng lọc", "url": "https://www.facebook.com/reel/1468658025423876/", "views": 26732, "org_v": 26645, "ads_v": 0, "nf_pct": 60.5, "v3s": 1085, "watch": 20.4, "ret_pct": 18.66, "eng": 222, "er": 0.83, "cmt": 4, "ib": 2, "intent": 1, "km": 0, "conf": 0}, {"id": "115437756834868_1157938299966350", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-08 07:15", "dt_vn": "08/12 07:15", "wd": "Thứ 3", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Phụ nữ sợ nhăn bụng nhăn mặt nhưng nhăn ở â.m đạo là đẹp", "url": "https://www.facebook.com/reel/1732985418447348/", "views": 25539, "org_v": 25453, "ads_v": 0, "nf_pct": 39.91, "v3s": 0, "watch": 17.6, "ret_pct": 30.09, "eng": 182, "er": 0.71, "cmt": 5, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1833778848675215", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-10 22:19", "dt_vn": "10/12 22:19", "wd": "Thứ 5", "fmt": "Reels", "topic": "Thai sản / Siêu âm thai", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Mang thai dễ mắc cúm, tiêm vaccine giúp bảo vệ cả mẹ và bé", "url": "https://www.facebook.com/reel/1183440270917818/", "views": 22852, "org_v": 21980, "ads_v": 0, "nf_pct": 79.9, "v3s": 0, "watch": 14.6, "ret_pct": 15.13, "eng": 127, "er": 0.56, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319476696021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-07 07:15", "dt_vn": "07/12 07:15", "wd": "Thứ 2", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Loãng xương ở phụ nữ thường tiến triển âm thầm, không có dấu hiệu rõ rệt", "url": "https://www.facebook.com/reel/1103285122722920/", "views": 21977, "org_v": 21957, "ads_v": 0, "nf_pct": 66.86, "v3s": 1545, "watch": 9.1, "ret_pct": 27.41, "eng": 198, "er": 0.9, "cmt": 2, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319048914021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-04 07:15", "dt_vn": "04/12 07:15", "wd": "Thứ 6", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Giai đoạn tiền mãn kinh mãn kinh, nguy cơ trầm cảm, lo âu tăng cao", "url": "https://www.facebook.com/reel/2245695196326417/", "views": 20582, "org_v": 20537, "ads_v": 0, "nf_pct": 66.66, "v3s": 420, "watch": 12.0, "ret_pct": 27.21, "eng": 217, "er": 1.05, "cmt": 3, "ib": 2, "intent": 1, "km": 1, "conf": 1}, {"id": "106787724377545_1829728932413540", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-07 23:21", "dt_vn": "07/12 23:21", "wd": "Thứ 2", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Bác sĩ đôi khi còn phải uống thuốc dự phòng", "url": "https://www.facebook.com/reel/1890479409038937/", "views": 20524, "org_v": 20455, "ads_v": 0, "nf_pct": 73.7, "v3s": 0, "watch": 19.6, "ret_pct": 28.36, "eng": 209, "er": 1.02, "cmt": 3, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122138715033074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-04 22:47", "dt_vn": "04/12 22:47", "wd": "Thứ 6", "fmt": "Reels", "topic": "Nam khoa / SK Tình dục", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Yêu nhau và quan hệ tì.nh dục kích thích hormone hạnh phúc oxytocin", "url": "https://www.facebook.com/reel/1455688406727274/", "views": 19204, "org_v": 19155, "ads_v": 0, "nf_pct": 89.67, "v3s": 528, "watch": 35.8, "ret_pct": 48.51, "eng": 253, "er": 1.32, "cmt": 2, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319764240021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-08 23:21", "dt_vn": "08/12 23:21", "wd": "Thứ 3", "fmt": "Reels", "topic": "Nam khoa / SK Tình dục", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Hạnh phúc vợ chồng là phải thoả mãn tất cả các lỗ", "url": "https://www.facebook.com/reel/1186330587451569/", "views": 18160, "org_v": 18017, "ads_v": 0, "nf_pct": 60.4, "v3s": 0, "watch": 18.5, "ret_pct": 31.14, "eng": 139, "er": 0.77, "cmt": 2, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1158900359870144", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-09 07:15", "dt_vn": "09/12 07:15", "wd": "Thứ 4", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Sụt giảm progesterone ảnh hưởng đến toàn bộ tâm trạng và thể chất", "url": "https://www.facebook.com/reel/1615034977056331/", "views": 15653, "org_v": 15565, "ads_v": 0, "nf_pct": 47.87, "v3s": 0, "watch": 11.5, "ret_pct": 10.57, "eng": 142, "er": 0.91, "cmt": 3, "ib": 1, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1161151582978355", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-10 23:03", "dt_vn": "10/12 23:03", "wd": "Thứ 5", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Đến tháng là con đau bụng không chịu nổi, nỗi khổ của bé gái tuổi dậy thì", "url": "https://www.facebook.com/reel/990790970486527/", "views": 15403, "org_v": 14794, "ads_v": 0, "nf_pct": 35.41, "v3s": 0, "watch": 11.1, "ret_pct": 11.88, "eng": 84, "er": 0.55, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1157727893320724", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-07 22:08", "dt_vn": "07/12 22:08", "wd": "Thứ 2", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Bổ sung nội tiết tố cần đúng chỉ định và duy trì ổn định để đạt hiệu quả", "url": "https://www.facebook.com/reel/1150455277993212/", "views": 15382, "org_v": 15327, "ads_v": 0, "nf_pct": 27.81, "v3s": 0, "watch": 16.8, "ret_pct": 20.74, "eng": 162, "er": 1.05, "cmt": 9, "ib": 5, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1158883989871781", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-08 23:19", "dt_vn": "08/12 23:19", "wd": "Thứ 3", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Bỏ quên uống thuốc nội tiết có ảnh hưởng gì không?", "url": "https://www.facebook.com/reel/1037328685323090/", "views": 15371, "org_v": 15319, "ads_v": 0, "nf_pct": 28.09, "v3s": 0, "watch": 11.8, "ret_pct": 26.22, "eng": 102, "er": 0.66, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1154427516984095", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-04 22:27", "dt_vn": "04/12 22:27", "wd": "Thứ 6", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Phụ nữ mãn kinh dễ tăng huyết áp khi nội tiết tố suy giảm", "url": "https://www.facebook.com/reel/1637063968194154/", "views": 14689, "org_v": 14631, "ads_v": 0, "nf_pct": 29.62, "v3s": 455, "watch": 18.5, "ret_pct": 29.23, "eng": 126, "er": 0.86, "cmt": 5, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1155548866871960", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-05 23:00", "dt_vn": "05/12 23:00", "wd": "Thứ 7", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Phụ nữ tuổi trung niên cần kiểm soát huyết áp trước khi sử dụng thuốc nội tiết", "url": "https://www.facebook.com/reel/1493225886070285/", "views": 14369, "org_v": 14326, "ads_v": 0, "nf_pct": 22.79, "v3s": 1710, "watch": 10.8, "ret_pct": 21.22, "eng": 93, "er": 0.65, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1156629710097209", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-06 22:12", "dt_vn": "06/12 22:12", "wd": "CN", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Mắc u xơ tử cung có thể sử dụng liệu pháp hormone để điều trị?", "url": "https://www.facebook.com/reel/1927771595051444/", "views": 12242, "org_v": 12197, "ads_v": 0, "nf_pct": 18.46, "v3s": 2209, "watch": 9.0, "ret_pct": 13.93, "eng": 66, "er": 0.54, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1827204859332614", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-05 23:25", "dt_vn": "05/12 23:25", "wd": "Thứ 7", "fmt": "Reels", "topic": "Thai sản / Siêu âm thai", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Mẹ bầu có thể dùng thuốc dự phòng lây truyền sang con từ tuần thai 28", "url": "https://www.facebook.com/reel/1844268626480390/", "views": 12011, "org_v": 11983, "ads_v": 0, "nf_pct": 70.19, "v3s": 2749, "watch": 18.5, "ret_pct": 16.39, "eng": 116, "er": 0.97, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115437756834868_1160002016426645", "page_id": "115437756834868", "page": "Dr4women (BS Thành)", "dt": "2026-12-09 22:16", "dt_vn": "09/12 22:16", "wd": "Thứ 4", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Bị huyết khối, phụ nữ nên bổ sung nội tiết tố bằng đường nào để giảm nguy cơ tái phát?", "url": "https://www.facebook.com/reel/1556585316302797/", "views": 11387, "org_v": 11324, "ads_v": 0, "nf_pct": 12.71, "v3s": 0, "watch": 8.9, "ret_pct": 16.54, "eng": 45, "er": 0.4, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319812288021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-09 08:03", "dt_vn": "09/12 08:03", "wd": "Thứ 4", "fmt": "Ảnh đơn", "topic": "Nam khoa / SK Tình dục", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "“Bác Thành ơi, em có vấn đề khó nói lắm, không biết có nên đi khám không? Em ngại gặp bác sĩ trực tiếp…” – Đây là một t…", "url": "https://www.facebook.com/122320171694021630/posts/122319812288021630", "views": 11057, "org_v": 11057, "ads_v": 0, "nf_pct": 37.49, "v3s": 0, "watch": 0.0, "ret_pct": 0.0, "eng": 109, "er": 0.99, "cmt": 5, "ib": 2, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122139186117074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-10 07:20", "dt_vn": "10/12 07:20", "wd": "Thứ 5", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Progesterone rất quan trọng trong việc điều hòa chu kỳ kinh, chi phối tâm trạng", "url": "https://www.facebook.com/reel/1502573405313454/", "views": 8368, "org_v": 8267, "ads_v": 0, "nf_pct": 88.33, "v3s": 0, "watch": 14.8, "ret_pct": 26.96, "eng": 101, "er": 1.21, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319328502021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-05 22:48", "dt_vn": "05/12 22:48", "wd": "Thứ 7", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Lạm dụng nước rửa phụ khoa có thể gây viêm nhiễm?", "url": "https://www.facebook.com/reel/1476575640677828/", "views": 7956, "org_v": 7913, "ads_v": 0, "nf_pct": 35.75, "v3s": 1454, "watch": 13.7, "ret_pct": 18.77, "eng": 50, "er": 0.63, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319475862021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-06 22:00", "dt_vn": "06/12 22:00", "wd": "CN", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Vệ sinh vùng kín bằng nước sạch vẫn giúp cân bằng hệ vi sinh", "url": "https://www.facebook.com/reel/1680796013426184/", "views": 7063, "org_v": 7001, "ads_v": 0, "nf_pct": 26.87, "v3s": 1420, "watch": 14.1, "ret_pct": 15.31, "eng": 54, "er": 0.76, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122139189237074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-09 22:42", "dt_vn": "09/12 22:42", "wd": "Thứ 4", "fmt": "Reels", "topic": "Nội tiết / Tiền mãn kinh", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Teo khô âm đạo khiến phụ nữ đau đớn, ám ảnh mỗi lần gần gũi", "url": "https://www.facebook.com/reel/1505035501819070/", "views": 7007, "org_v": 6952, "ads_v": 0, "nf_pct": 89.34, "v3s": 0, "watch": 21.0, "ret_pct": 26.75, "eng": 68, "er": 0.97, "cmt": 1, "ib": 1, "intent": 1, "km": 1, "conf": 0}, {"id": "1004134092784941_122138606817074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-04 07:15", "dt_vn": "04/12 07:15", "wd": "Thứ 6", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Ca thực tế / Feedback KH", "traffic": "Organic", "caption": "\"Em mà biết anh sớm thì em đi khám sớm\"", "url": "https://www.facebook.com/reel/1671627361676579/", "views": 5697, "org_v": 5682, "ads_v": 0, "nf_pct": 83.39, "v3s": 181, "watch": 37.7, "ret_pct": 43.99, "eng": 101, "er": 1.77, "cmt": 2, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1829701872416246", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-07 22:16", "dt_vn": "07/12 22:16", "wd": "Thứ 2", "fmt": "Reels", "topic": "Thai sản / Siêu âm thai", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Mẹ bầu bị rạn da ngực nên làm gì để hạn chế vết rạn?", "url": "https://www.facebook.com/reel/1110113195360481/", "views": 5311, "org_v": 5302, "ads_v": 0, "nf_pct": 42.42, "v3s": 0, "watch": 8.4, "ret_pct": 10.13, "eng": 23, "er": 0.43, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319891776021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-09 22:14", "dt_vn": "09/12 22:14", "wd": "Thứ 4", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Phụ nữ vất vả vô cùng vì có nhiều 'lỗ' hơn đàn ông", "url": "https://www.facebook.com/reel/2630901610747377/", "views": 5300, "org_v": 5232, "ads_v": 0, "nf_pct": 11.79, "v3s": 0, "watch": 13.9, "ret_pct": 19.31, "eng": 26, "er": 0.49, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1827213595998407", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-06 08:30", "dt_vn": "06/12 08:30", "wd": "CN", "fmt": "Ảnh đơn", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Sự hy sinh quá lớn của phụ nữ vì vậy các ông chồng hãy yêu thương vợ mình hơn nhé 🥰", "url": "https://www.facebook.com/1834551251931308/posts/1827213595998407", "views": 5293, "org_v": 5293, "ads_v": 0, "nf_pct": 17.42, "v3s": 0, "watch": 0.0, "ret_pct": 0.0, "eng": 17, "er": 0.32, "cmt": 2, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319645044021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-08 07:15", "dt_vn": "08/12 07:15", "wd": "Thứ 3", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Stress kéo dài gây ra rối loạn đa chuyển hóa", "url": "https://www.facebook.com/reel/1941303293916806/", "views": 5136, "org_v": 5106, "ads_v": 0, "nf_pct": 29.81, "v3s": 0, "watch": 11.9, "ret_pct": 13.97, "eng": 42, "er": 0.82, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122139398829074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-10 22:20", "dt_vn": "10/12 22:20", "wd": "Thứ 5", "fmt": "Reels", "topic": "Nam khoa / SK Tình dục", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Thủ d.âm ở nữ giới cũng là một liệu pháp chăm sóc sức khỏe t.ình dục", "url": "https://www.facebook.com/reel/1885215222525912/", "views": 4895, "org_v": 4685, "ads_v": 0, "nf_pct": 65.55, "v3s": 0, "watch": 20.4, "ret_pct": 40.4, "eng": 68, "er": 1.39, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319619484021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-07 22:03", "dt_vn": "07/12 22:03", "wd": "Thứ 2", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Phụ nữ sau sinh cần chú ý chăm sóc sức khoẻ â.m đạo", "url": "https://www.facebook.com/reel/2037949380227760/", "views": 4511, "org_v": 4485, "ads_v": 0, "nf_pct": 11.86, "v3s": 0, "watch": 1.5, "ret_pct": 2.0, "eng": 16, "er": 0.35, "cmt": 1, "ib": 1, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122320026260021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-10 22:17", "dt_vn": "10/12 22:17", "wd": "Thứ 5", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Phụ nữ có nguy cơ mắc các bệnh lý sàn chậu cao hơn đàn ông", "url": "https://www.facebook.com/reel/1824360402132941/", "views": 3314, "org_v": 3172, "ads_v": 0, "nf_pct": 2.46, "v3s": 0, "watch": 8.2, "ret_pct": 13.4, "eng": 8, "er": 0.24, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1827195009333599", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-05 22:42", "dt_vn": "05/12 22:42", "wd": "Thứ 7", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Polyp tử cung có thể ảnh hưởng khả năng sinh sản", "url": "https://www.facebook.com/reel/1169553082429714/", "views": 3100, "org_v": 3087, "ads_v": 0, "nf_pct": 32.26, "v3s": 252, "watch": 7.2, "ret_pct": 16.36, "eng": 6, "er": 0.19, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1831277105592056", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-08 23:14", "dt_vn": "08/12 23:14", "wd": "Thứ 3", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Soi buồng tử cung cắt polyp, giải pháp can thiệp nhẹ nhàng cho phụ nữ", "url": "https://www.facebook.com/reel/2267810354131176/", "views": 3003, "org_v": 2987, "ads_v": 0, "nf_pct": 13.56, "v3s": 0, "watch": 5.4, "ret_pct": 11.97, "eng": 1, "er": 0.03, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1825945122791921", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-04 22:10", "dt_vn": "04/12 22:10", "wd": "Thứ 6", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Polyp tử cung âm thầm chỉ phát hiện khi khám phụ khoa", "url": "https://www.facebook.com/reel/2589781721501715/", "views": 2829, "org_v": 2814, "ads_v": 0, "nf_pct": 35.11, "v3s": 44, "watch": 4.7, "ret_pct": 13.58, "eng": 7, "er": 0.25, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319890756021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-10 07:15", "dt_vn": "10/12 07:15", "wd": "Thứ 5", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Có trứng nhưng không rụng được gây rối loạn ra m.áu ở niêm mạc tử cung", "url": "https://www.facebook.com/reel/1547764367183465/", "views": 2795, "org_v": 2720, "ads_v": 0, "nf_pct": 27.94, "v3s": 0, "watch": 7.0, "ret_pct": 19.5, "eng": 12, "er": 0.43, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "115642078300742_122319766520021630", "page_id": "115642078300742", "page": "4WomenAcademy", "dt": "2026-12-09 07:15", "dt_vn": "09/12 07:15", "wd": "Thứ 4", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Những năm cuối của độ tuổi sinh sản khả năng kiểm soát buồng trứng kém đi", "url": "https://www.facebook.com/reel/1457041810834343/", "views": 2431, "org_v": 2415, "ads_v": 0, "nf_pct": 30.1, "v3s": 0, "watch": 13.4, "ret_pct": 16.69, "eng": 19, "er": 0.78, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1828403669212733", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-06 22:01", "dt_vn": "06/12 22:01", "wd": "CN", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Polyp tử cung được phát hiện bằng cách nào?", "url": "https://www.facebook.com/reel/1942495129804825/", "views": 2381, "org_v": 2371, "ads_v": 0, "nf_pct": 40.07, "v3s": 212, "watch": 7.5, "ret_pct": 16.56, "eng": 8, "er": 0.34, "cmt": 1, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122138811189074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-05 22:36", "dt_vn": "05/12 22:36", "wd": "Thứ 7", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Trẻ hoá â.m đạo bằng laser", "url": "https://www.facebook.com/reel/1176245811514056/", "views": 2159, "org_v": 2155, "ads_v": 0, "nf_pct": 72.12, "v3s": 191, "watch": 8.3, "ret_pct": 10.72, "eng": 17, "er": 0.79, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1832525018800598", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-09 22:40", "dt_vn": "09/12 22:40", "wd": "Thứ 4", "fmt": "Reels", "topic": "Thai sản / Siêu âm thai", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Mẹ bầu thấy đầu vú sẫm màu, có nên dùng kem làm hồng?", "url": "https://www.facebook.com/reel/1853192199304779/", "views": 1917, "org_v": 1900, "ads_v": 0, "nf_pct": 30.89, "v3s": 0, "watch": 9.0, "ret_pct": 14.24, "eng": 12, "er": 0.63, "cmt": 2, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122138912475074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-06 22:26", "dt_vn": "06/12 22:26", "wd": "CN", "fmt": "Reels", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Trẻ hoá â,m đạo bằng laser sau 2-3 buổi có thể se khít", "url": "https://www.facebook.com/reel/28758339747176921/", "views": 1893, "org_v": 1892, "ads_v": 0, "nf_pct": 72.65, "v3s": 572, "watch": 8.9, "ret_pct": 10.65, "eng": 21, "er": 1.11, "cmt": 7, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122138811501074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-05 23:15", "dt_vn": "05/12 23:15", "wd": "Thứ 7", "fmt": "Ảnh đơn", "topic": "Chủ đề chung / Khác", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Cuối cùng cũng về 48kg. Nỗi niềm chị em mỗi dịp cuối năm phải không ạ?", "url": "https://www.facebook.com/122139465615074053/posts/122138811501074053", "views": 535, "org_v": 535, "ads_v": 0, "nf_pct": 30.84, "v3s": 0, "watch": 0.0, "ret_pct": 0.0, "eng": 1, "er": 0.19, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "1004134092784941_122139125331074053", "page_id": "1004134092784941", "page": "Sexual-Wellness", "dt": "2026-12-09 08:04", "dt_vn": "09/12 08:04", "wd": "Thứ 4", "fmt": "Ảnh đơn", "topic": "Nam khoa / SK Tình dục", "angle": "Kiến thức / Giải đáp BS", "traffic": "Organic", "caption": "Có những nỗi niềm của chị em phụ nữ, đôi khi chỉ dám nói ra trong một tin nhắn riêng… “Bác Thành ơi, dạo này em thấy ch…", "url": "https://www.facebook.com/122139465615074053/posts/122139125331074053", "views": 350, "org_v": 350, "ads_v": 0, "nf_pct": 51.14, "v3s": 0, "watch": 0.0, "ret_pct": 0.0, "eng": 3, "er": 0.86, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}, {"id": "106787724377545_1833791155340651", "page_id": "106787724377545", "page": "4Women Clinic", "dt": "2026-12-10 23:05", "dt_vn": "10/12 23:05", "wd": "Thứ 5", "fmt": "Reels", "topic": "Phụ khoa / Viêm nhiễm", "angle": "Thương hiệu / Đời sống", "traffic": "Organic", "caption": "Polyp tử cung có thể âm thầm cản trở khả năng thụ thai ở phụ nữ", "url": "https://www.facebook.com/reel/1469922978544008/", "views": 343, "org_v": 324, "ads_v": 0, "nf_pct": 31.83, "v3s": 0, "watch": 5.9, "ret_pct": 12.88, "eng": 0, "er": 0.0, "cmt": 0, "ib": 0, "intent": 0, "km": 0, "conf": 0}];
-const CURRENT_SLUG = "0412-1012";
+const PAGE_PALETTE = ['#057079', '#0E9488', '#B5844C', '#4F6D9A'];
+const WEEKDAYS_VN = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
 
-// Diagnostic tabs
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    const panel = document.getElementById(btn.dataset.tab);
-    if (panel) panel.classList.add('active');
-  });
-});
+let DATASET = null;
+let CURRENT_POSTS = [];
 
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 function fmtInt(n) {
   return Math.round(Number(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
-function fmtDec(n) {
-  return Number(n || 0).toFixed(1).replace('.', ',');
+function fmtDec(n, d = 1) {
+  return Number(n || 0).toFixed(d).replace('.', ',');
 }
-function escHtml(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function fmtPct(n, d = 1) {
+  return fmtDec(n, d) + '%';
+}
+function pct(num, den) {
+  return den ? (num / den) * 100 : 0;
+}
+function deltaPct(cur, prev) {
+  if (!prev) return null;
+  return ((cur - prev) / prev) * 100;
+}
+function deltaBadge(d) {
+  if (d === null || d === undefined || Number.isNaN(d)) return '<span class="delta delta-flat">—</span>';
+  if (d > 0.5) return '<span class="delta delta-up">▲ +' + fmtDec(d, 1) + '%</span>';
+  if (d < -0.5) return '<span class="delta delta-down">▼ ' + fmtDec(d, 1) + '%</span>';
+  return '<span class="delta delta-flat">≈ 0%</span>';
 }
 function fmtBadge(fmt) {
   const map = {'Reels':'b-reels','Video thường':'b-video','Ảnh đơn':'b-photo','Album / Carousel':'b-album','Chia sẻ / Link':'b-link'};
-  return '<span class="badge ' + (map[fmt] || 'b-neutral') + '">' + escHtml(fmt) + '</span>';
+  return '<span class="badge ' + (map[fmt] || 'b-neutral') + '">' + esc(fmt) + '</span>';
+}
+function parseIsoDate(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+function toIsoDate(dt) {
+  return dt.toISOString().slice(0, 10);
+}
+function addDays(iso, delta) {
+  const dt = parseIsoDate(iso);
+  dt.setUTCDate(dt.getUTCDate() + delta);
+  return toIsoDate(dt);
+}
+function diffDaysInclusive(fromIso, toIso) {
+  return Math.round((parseIsoDate(toIso) - parseIsoDate(fromIso)) / 86400000) + 1;
+}
+function fmtDateVn(iso) {
+  const [y, m, d] = iso.split('-');
+  return d + '/' + m + '/' + y;
+}
+function fmtShortVn(iso) {
+  const [, m, d] = iso.split('-');
+  return d + '/' + m;
+}
+function weekdayIdxFromIso(iso) {
+  const day = parseIsoDate(iso).getUTCDay(); // 0=Sun..6=Sat
+  return (day + 6) % 7; // 0=Mon..6=Sun
 }
 
-function renderPostsTable() {
+function computeAndRender(fromIso, toIso, presetLabel) {
+  const ds = DATASET;
+  const pages = ds.taxonomy.pages;
+  const topics = ds.taxonomy.topics;
+  const angles = ds.taxonomy.angles;
+  const doctors = ds.taxonomy.doctors;
+  const timeSlots = ds.taxonomy.time_slots;
+
+  const topicNameById = Object.fromEntries(topics.map(t => [t.id, t.name]));
+  const angleNameById = Object.fromEntries(angles.map(a => [a.id, a.name]));
+  const pageShortById = Object.fromEntries(pages.map(p => [p.page_id, p.short_label]));
+  const pageColorById = Object.fromEntries(pages.map((p, i) => [p.page_id, PAGE_PALETTE[i % PAGE_PALETTE.length]]));
+
+  const daysCount = diffDaysInclusive(fromIso, toIso);
+  const prevTo = addDays(fromIso, -1);
+  const prevFrom = addDays(prevTo, -(daysCount - 1));
+  const hasPrevPosts = prevFrom >= ds.meta.start_date;
+
+  // Update header labels
+  const rangeVn = daysCount === 1 ? fmtDateVn(fromIso) : (fmtDateVn(fromIso) + ' – ' + fmtDateVn(toIso));
+  const prevVn = daysCount === 1 ? fmtDateVn(prevFrom) : (fmtDateVn(prevFrom) + ' – ' + fmtDateVn(prevTo));
+  const titleLabel = presetLabel || ('Tùy chọn ' + daysCount + ' ngày');
+  document.getElementById('heroSub').textContent = titleLabel + ' (' + rangeVn + ') • So sánh kỳ liền trước (' + prevVn + ')';
+  document.getElementById('periodBadge').textContent = '📅 ' + rangeVn + ' (' + daysCount + ' ngày)';
+  document.getElementById('recDesc').textContent = 'Tổng hợp tự động từ số liệu thực tế giai đoạn ' + rangeVn;
+
+  // 1. Aggregate daily page insights for [fromIso, toIso] and [prevFrom, prevTo]
+  function sumPageInsights(pid, d1, d2) {
+    const series = ds.daily_page_insights[pid] || {};
+    const out = {views:0, org:0, ads:0, foll:0, nf:0, v3s:0, eng:0, new_fl:0};
+    let cur = d1;
+    while (cur <= d2) {
+      const row = series[cur];
+      if (row) {
+        out.views += row.views || 0;
+        out.org += row.org_views || 0;
+        out.ads += row.ads_views || 0;
+        out.foll += row.foll_views || 0;
+        out.nf += row.nf_views || 0;
+        out.v3s += row.v3s || 0;
+        out.eng += row.eng || 0;
+        out.new_fl += row.new_fl || 0;
+      }
+      cur = addDays(cur, 1);
+    }
+    return out;
+  }
+
+  // 2. Daily comments in range
+  const commentsByPage = {};
+  const commentsByPost = {};
+  for (const p of pages) {
+    let sumC = 0;
+    const mapC = ds.daily_total_comments[p.page_id] || {};
+    let cur = fromIso;
+    while (cur <= toIso) {
+      sumC += mapC[cur] || 0;
+      cur = addDays(cur, 1);
+    }
+    commentsByPage[p.page_id] = sumC;
+  }
+  for (const item of ds.daily_post_comments) {
+    if (item.d >= fromIso && item.d <= toIso) {
+      commentsByPost[item.pi] = (commentsByPost[item.pi] || 0) + (item.c || 0);
+    }
+  }
+
+  // 3. Posts in range (and previous period post count for delta)
+  const inPeriodPosts = [];
+  const prevPostCountByPage = {};
+  const postById = {};
+  const shortIdToPost = {};
+
+  for (const raw of ds.posts) {
+    if (raw.d >= prevFrom && raw.d <= prevTo) {
+      prevPostCountByPage[raw.p] = (prevPostCountByPage[raw.p] || 0) + 1;
+    }
+    if (raw.d >= fromIso && raw.d <= toIso) {
+      const post = {
+        id: raw.id,
+        vid: raw.vid || '',
+        page_id: raw.p,
+        page: pageShortById[raw.p] || raw.p,
+        d: raw.d,
+        dt: raw.d + ' ' + raw.t,
+        dt_vn: fmtShortVn(raw.d) + ' ' + raw.t,
+        wd: raw.wd,
+        wd_vn: WEEKDAYS_VN[raw.wd] || '',
+        sl: raw.sl,
+        fmt: raw.fmt,
+        topic_id: raw.tp,
+        topic: topicNameById[raw.tp] || 'Chủ đề chung / Khác',
+        angle_id: raw.an,
+        angle: angleNameById[raw.an] || 'Thương hiệu / Đời sống',
+        doctors: raw.dr || [],
+        is_paid: !!raw.paid,
+        traffic: raw.paid ? 'Paid Ads' : 'Organic',
+        caption: raw.cap || '',
+        url: raw.url,
+        views: raw.v || 0,
+        org_v: raw.ov || 0,
+        ads_v: raw.av || 0,
+        foll_v: raw.fv || 0,
+        nf_v: raw.nfv || 0,
+        nf_pct: pct(raw.nfv || 0, (raw.fv || 0) + (raw.nfv || 0)),
+        v3s: raw.v3s || 0,
+        watch: raw.w || 0,
+        eng: raw.eng || 0,
+        er: pct(raw.eng || 0, raw.v || 0),
+        cmt: commentsByPost[raw.id] || 0,
+        ib: 0,
+        tw: 0,
+        intent: 0,
+        km: 0,
+        tk: 0,
+        conf: 0,
+      };
+      inPeriodPosts.push(post);
+      postById[post.id] = post;
+      if (post.id.includes('_')) shortIdToPost[post.id.split('_')[1]] = post;
+      if (post.vid) shortIdToPost[post.vid] = post;
+    }
+  }
+
+  // 4. Filter & attribute Inboxes in [fromIso, toIso]
+  const attrBuckets = {
+    in_period_post: {label:'Gắn trực tiếp bài đăng trong kỳ', inbox:0, tw:0, intent:0, km:0, tk:0, conf:0},
+    evergreen_post: {label:'Bài đăng trước kỳ đang chọn (Evergreen)', inbox:0, tw:0, intent:0, km:0, tk:0, conf:0},
+    paid_ad: {label:'Quảng cáo Click-to-Messenger', inbox:0, tw:0, intent:0, km:0, tk:0, conf:0},
+    organic_direct: {label:'Inbox tự nhiên (xem trang/Reels)', inbox:0, tw:0, intent:0, km:0, tk:0, conf:0},
+  };
+  const pageInboxAgg = Object.fromEntries(pages.map(p => [p.page_id, {ib:0, tw:0, intent:0, km:0, tk:0, conf:0, km_conf:0, post_attr_ib:0, post_attr_conf:0}]));
+  const topicDemand = Object.fromEntries(topics.map(t => [t.id, {ib:0, intent:0, km:0, conf:0}]));
+  const docDemand = Object.fromEntries(doctors.map(d => [d.id, {ib:0, intent:0, conf:0}]));
+  const evergreenMap = {};
+
+  for (const inb of ds.inboxes) {
+    if (inb.d < fromIso || inb.d > toIso) continue;
+    const pid = inb.p;
+    const pa = pageInboxAgg[pid];
+    if (!pa) continue;
+    pa.ib += 1;
+    if (inb.tw) pa.tw += 1;
+    if (inb.in) {
+      pa.intent += 1;
+      if (inb.vt === 'tk') pa.tk += 1; else pa.km += 1;
+    }
+    if (inb.cf) {
+      pa.conf += 1;
+      if (inb.vt !== 'tk') pa.km_conf += 1;
+    }
+
+    const td = topicDemand[inb.tp] || topicDemand['khac'];
+    if (td) {
+      td.ib += 1;
+      if (inb.in) { td.intent += 1; if (inb.vt !== 'tk') td.km += 1; }
+      if (inb.cf) td.conf += 1;
+    }
+    for (const did of (inb.dr || [])) {
+      const dd = docDemand[did];
+      if (dd) {
+        dd.ib += 1;
+        if (inb.in) dd.intent += 1;
+        if (inb.cf) dd.conf += 1;
+      }
+    }
+
+    // Match post
+    const api = inb.pi || '';
+    let mp = null;
+    if (api) {
+      if (postById[api]) mp = postById[api];
+      else if (api.includes('_') && shortIdToPost[api.split('_')[1]]) mp = shortIdToPost[api.split('_')[1]];
+      else if (shortIdToPost[api]) mp = shortIdToPost[api];
+    }
+
+    let bkKey = 'organic_direct';
+    if (mp) {
+      bkKey = 'in_period_post';
+      mp.ib += 1;
+      if (inb.tw) mp.tw += 1;
+      if (inb.in) {
+        mp.intent += 1;
+        if (inb.vt === 'tk') mp.tk += 1; else mp.km += 1;
+      }
+      if (inb.cf) mp.conf += 1;
+      pa.post_attr_ib += 1;
+      if (inb.cf) pa.post_attr_conf += 1;
+    } else if (api) {
+      bkKey = 'evergreen_post';
+      if (!evergreenMap[api]) {
+        evergreenMap[api] = {
+          post_id: api, page: pageShortById[pid] || pid,
+          url: 'https://www.facebook.com/' + api,
+          cmt: commentsByPost[api] || 0, ib: 0, intent: 0, conf: 0, topics: {}
+        };
+      }
+      const ev = evergreenMap[api];
+      ev.ib += 1;
+      if (inb.in) ev.intent += 1;
+      if (inb.cf) ev.conf += 1;
+      const tname = topicNameById[inb.tp] || 'Chủ đề chung';
+      ev.topics[tname] = (ev.topics[tname] || 0) + 1;
+      pa.post_attr_ib += 1;
+      if (inb.cf) pa.post_attr_conf += 1;
+    } else if (inb.as === 'paid_ad') {
+      bkKey = 'paid_ad';
+    }
+
+    const bk = attrBuckets[bkKey];
+    bk.inbox += 1;
+    if (inb.tw) bk.tw += 1;
+    if (inb.in) { bk.intent += 1; if (inb.vt === 'tk') bk.tk += 1; else bk.km += 1; }
+    if (inb.cf) bk.conf += 1;
+  }
+
+  // 5. Build Page Summaries & Global KPIs
+  const pageSummaries = [];
+  let totPosts = 0, prevTotPosts = 0, totViews = 0, prevTotViews = 0;
+  let totOrg = 0, totAds = 0, totV3s = 0, totEng = 0, totNewFl = 0, prevTotNewFl = 0, totFlNow = 0;
+  let totCmt = 0, totIb = 0, totTw = 0, totIntent = 0, totKm = 0, totTk = 0, totConf = 0, totKmConf = 0;
+
+  for (const p of pages) {
+    const pid = p.page_id;
+    const curIns = sumPageInsights(pid, fromIso, toIso);
+    const prevIns = sumPageInsights(pid, prevFrom, prevTo);
+    const pPosts = inPeriodPosts.filter(x => x.page_id === pid);
+    const activeDays = new Set(pPosts.map(x => x.d)).size;
+    const pViewsSum = pPosts.reduce((s, x) => s + x.views, 0);
+    const avgViewsPost = pPosts.length ? Math.round(pViewsSum / pPosts.length) : 0;
+    const watchList = pPosts.filter(x => x.watch > 0).map(x => x.watch);
+    const avgWatch = watchList.length ? watchList.reduce((a, b) => a + b, 0) / watchList.length : 0;
+    const pa = pageInboxAgg[pid];
+    const pCmt = commentsByPage[pid] || 0;
+    const prevP = prevPostCountByPage[pid] || 0;
+
+    totPosts += pPosts.length;
+    prevTotPosts += prevP;
+    totViews += curIns.views;
+    prevTotViews += prevIns.views;
+    totOrg += curIns.org;
+    totAds += curIns.ads;
+    totV3s += curIns.v3s;
+    totEng += curIns.eng;
+    totNewFl += curIns.new_fl;
+    prevTotNewFl += prevIns.new_fl;
+    totFlNow += p.followers_count || 0;
+    totCmt += pCmt;
+    totIb += pa.ib;
+    totTw += pa.tw;
+    totIntent += pa.intent;
+    totKm += pa.km;
+    totTk += pa.tk;
+    totConf += pa.conf;
+    totKmConf += pa.km_conf;
+
+    pageSummaries.push({
+      ...p,
+      posts_count: pPosts.length,
+      posts_per_week: (pPosts.length * 7) / daysCount,
+      active_days: activeDays,
+      reels_count: pPosts.filter(x => x.fmt === 'Reels').length,
+      video_count: pPosts.filter(x => x.fmt === 'Video thường').length,
+      views: curIns.views,
+      views_delta: deltaPct(curIns.views, prevIns.views),
+      org_pct: pct(curIns.org, curIns.org + curIns.ads),
+      nf_pct: pct(curIns.nf, curIns.foll + curIns.nf),
+      avg_views_post: avgViewsPost,
+      avg_watch: avgWatch,
+      eng: curIns.eng,
+      new_fl: curIns.new_fl,
+      cmt: pCmt,
+      ib: pa.ib,
+      post_attr_ib: pa.post_attr_ib,
+      intent: pa.intent,
+      km: pa.km,
+      tk: pa.tk,
+      conf: pa.conf,
+      close_rate: pct(pa.conf, pa.intent),
+      bookings_per_post: pPosts.length ? pa.conf / pPosts.length : 0,
+    });
+  }
+
+  const allPostViews = inPeriodPosts.reduce((s, x) => s + x.views, 0);
+  const avgViewsPerPost = inPeriodPosts.length ? Math.round(allPostViews / inPeriodPosts.length) : 0;
+  const allFollV = inPeriodPosts.reduce((s, x) => s + x.foll_v, 0);
+  const allNfV = inPeriodPosts.reduce((s, x) => s + x.nf_v, 0);
+  const nfSharePct = pct(allNfV, allFollV + allNfV);
+  const orgSharePct = pct(totOrg, totOrg + totAds);
+  const allWatches = inPeriodPosts.filter(x => x.watch > 0).map(x => x.watch);
+  const overallAvgWatch = allWatches.length ? allWatches.reduce((a, b) => a + b, 0) / allWatches.length : 0;
+
+  // Render KPI Strip
+  const postsDelta = hasPrevPosts ? deltaPct(totPosts, prevTotPosts) : null;
+  const viewsDelta = deltaPct(totViews, prevTotViews);
+  const flDelta = deltaPct(totNewFl, prevTotNewFl);
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label"><span>📝 Tổng bài đăng (4 trang)</span>${deltaBadge(postsDelta)}</div>
+      <div class="kpi-val">${fmtInt(totPosts)} <span style="font-size:14px;font-weight:600;color:var(--muted)">bài</span></div>
+      <div class="kpi-sub">Tần suất: <strong>${fmtDec((totPosts * 7) / daysCount)} bài/tuần</strong> (${fmtDec(totPosts / daysCount)}/ngày)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label"><span>👁 Tổng Views toàn trang</span>${deltaBadge(viewsDelta)}</div>
+      <div class="kpi-val">${fmtInt(totViews)}</div>
+      <div class="kpi-sub">Organic: <strong>${fmtPct(orgSharePct)}</strong> • Ads: ${fmtPct(100 - orgSharePct)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label"><span>🚀 Views TB / bài & Khám phá mới</span></div>
+      <div class="kpi-val">${fmtInt(avgViewsPerPost)}</div>
+      <div class="kpi-sub">Từ <strong>Ngoài Follower: ${fmtPct(nfSharePct)}</strong></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label"><span>🎬 Video ≥ 3s & Giữ chân TB</span></div>
+      <div class="kpi-val">${fmtInt(totV3s)}</div>
+      <div class="kpi-sub">Thời gian xem TB: <strong>${fmtDec(overallAvgWatch)} giây/video</strong></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label"><span>➕ Followers mới</span>${deltaBadge(flDelta)}</div>
+      <div class="kpi-val">+${fmtInt(totNewFl)}</div>
+      <div class="kpi-sub">Tổng hiện tại: <strong>${fmtInt(totFlNow)}</strong> followers</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label"><span>💬 Tương tác & Inbox Fanpage</span></div>
+      <div class="kpi-val">${fmtInt(totIb)} <span style="font-size:14px;font-weight:600;color:var(--muted)">inbox</span></div>
+      <div class="kpi-sub">Meta Eng: <strong>${fmtInt(totEng)}</strong> • Cmt Pancake: ${fmtInt(totCmt)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label"><span>🩺 Nhu cầu đặt lịch (Khách mới)</span></div>
+      <div class="kpi-val">${fmtInt(totIntent)} <span style="font-size:14px;font-weight:600;color:var(--muted)">ca</span></div>
+      <div class="kpi-sub">Khám mới: <strong>${fmtInt(totKm)} (${fmtPct(pct(totKm, totIntent))})</strong> • Tái khám: ${fmtInt(totTk)}</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-label"><span>✅ Lịch chốt thành công (STT)</span></div>
+      <div class="kpi-val">${fmtInt(totConf)} <span style="font-size:15px;font-weight:700">lịch</span></div>
+      <div class="kpi-sub">Chốt/Nhu cầu: <strong>${fmtPct(pct(totConf, totIntent))}</strong> • <strong>${fmtDec(totPosts ? totConf / totPosts : 0, 2)} lịch/bài</strong></div>
+    </div>
+  `;
+
+  // Render Section 1: Pages Table
+  document.getElementById('pagesBody').innerHTML = pageSummaries.map(p => {
+    const cadPct = Math.min(100, (p.posts_per_week / Math.max(1, p.target_posts_per_week)) * 100);
+    const cadCls = cadPct >= 85 ? 'ok' : (cadPct >= 65 ? 'warn' : 'danger');
+    return `<tr>
+      <td><div class="page-cell"><span class="page-dot" style="background:${pageColorById[p.page_id]}"></span>
+        <div><div class="fw-600">${esc(p.short_label)}</div><div class="sub-text">${fmtInt(p.followers_count)} followers • +${fmtInt(p.new_fl)} mới</div></div>
+      </div></td>
+      <td class="num"><div class="fw-600">${fmtInt(p.posts_count)} bài</div>
+        <div class="sub-text">${fmtDec(p.posts_per_week)}/tuần • ${p.active_days}/${daysCount} ngày</div>
+        <div class="mini-bar"><span class="fill-${cadCls}" style="width:${cadPct.toFixed(0)}%"></span></div>
+      </td>
+      <td class="num"><div class="fw-600">${fmtInt(p.views)}</div><div class="sub-text">${deltaBadge(p.views_delta)}</div></td>
+      <td class="num"><div class="fw-600">${fmtInt(p.avg_views_post)}</div><div class="sub-text">Ngoài FL: ${fmtPct(p.nf_pct)}</div></td>
+      <td class="num"><div class="fw-600">${fmtDec(p.avg_watch)}s</div><div class="sub-text">${p.reels_count} Reels / ${p.video_count} Vid</div></td>
+      <td class="num"><div class="fw-600">${fmtInt(p.eng)}</div><div class="sub-text">Organic: ${fmtPct(p.org_pct)}</div></td>
+      <td class="num"><div class="fw-600">${fmtInt(p.ib)}</div><div class="sub-text">${fmtInt(p.cmt)} cmt • ${fmtInt(p.post_attr_ib)} gắn bài</div></td>
+      <td class="num"><div class="fw-600">${fmtInt(p.intent)}</div><div class="sub-text">Mới: ${p.km} • Tái: ${p.tk}</div></td>
+      <td class="num"><div class="fw-700 text-primary">${fmtInt(p.conf)}</div><div class="sub-text">Chốt: ${fmtPct(p.close_rate)} • ${fmtDec(p.bookings_per_post, 2)}/bài</div></td>
+    </tr>`;
+  }).join('');
+
+  // Render Section 2: Funnel & Attribution
+  document.getElementById('funnelGrid').innerHTML = `
+    <div class="funnel-step"><div class="f-stage">1. Phân phối (Views)</div><div class="f-num">${fmtInt(totViews)}</div><div class="f-sub">Organic ${fmtPct(orgSharePct)}</div></div>
+    <div class="funnel-step"><div class="f-stage">2. Tương tác bài viết</div><div class="f-num">${fmtInt(totEng)}</div><div class="f-sub">${fmtInt(totCmt)} luồng bình luận</div></div>
+    <div class="funnel-step"><div class="f-stage">3. Kết nối Inbox</div><div class="f-num">${fmtInt(totIb)}</div><div class="f-sub">${fmtInt(totTw)} hội thoại 2 chiều</div></div>
+    <div class="funnel-step"><div class="f-stage">4. Nhu cầu đặt lịch</div><div class="f-num">${fmtInt(totIntent)}</div><div class="f-sub">${fmtPct(pct(totIntent, totIb))} trên Inbox • ${totKm} mới</div></div>
+    <div class="funnel-step final"><div class="f-stage">5. Chốt lịch (STT)</div><div class="f-num">${fmtInt(totConf)}</div><div class="f-sub">${fmtPct(pct(totConf, totIntent))} chốt/nhu cầu • ${totKmConf} mới</div></div>
+  `;
+
+  document.getElementById('attrBody').innerHTML = ['in_period_post', 'evergreen_post', 'paid_ad', 'organic_direct'].map(k => {
+    const bk = attrBuckets[k];
+    return `<tr>
+      <td class="fw-600">${esc(bk.label)}</td>
+      <td class="num">${fmtInt(bk.inbox)} <span class="sub-inline">(${fmtPct(pct(bk.inbox, totIb))})</span></td>
+      <td class="num">${fmtInt(bk.tw)}</td>
+      <td class="num">${fmtInt(bk.intent)} <span class="sub-inline">(Mới: ${bk.km})</span></td>
+      <td class="num fw-700 text-primary">${fmtInt(bk.conf)}</td>
+      <td class="num">${fmtPct(pct(bk.conf, bk.intent))}</td>
+    </tr>`;
+  }).join('');
+
+  const evList = Object.values(evergreenMap).sort((a, b) => (b.conf - a.conf) || (b.intent - a.intent) || (b.ib - a.ib)).slice(0, 6);
+  document.getElementById('evergreenWrap').innerHTML = evList.length ? `
+    <div class="sub-card" style="margin-top:16px">
+      <div class="sub-card-head">
+        <h4>🌱 Bài đăng trước kỳ đang chọn (Evergreen) tiếp tục sinh chuyển đổi</h4>
+        <span class="sub-text">Các bài đăng trước ${fmtDateVn(fromIso)} vẫn nhận comment/inbox và tạo lịch hẹn</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fanpage</th><th>Chủ đề hỏi</th><th class="num">Cmt kỳ này</th><th class="num">Inbox</th><th class="num">Nhu cầu</th><th class="num">Chốt lịch</th><th class="num">Link</th></tr></thead>
+          <tbody>${evList.map(ev => {
+            const topT = Object.entries(ev.topics).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Chủ đề chung';
+            return `<tr><td class="fw-600">${esc(ev.page)}</td><td>${esc(topT)}</td><td class="num">${ev.cmt}</td><td class="num">${ev.ib}</td><td class="num">${ev.intent}</td><td class="num fw-700 text-primary">${ev.conf}</td><td class="num"><a href="${esc(ev.url)}" target="_blank" rel="noopener" class="ext-link">Mở bài ↗</a></td></tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  // Render Section 3: Daily Cadence & Golden Hours
+  const dailyMap = {};
+  let dCur = fromIso;
+  const dateList = [];
+  while (dCur <= toIso) {
+    dateList.push(dCur);
+    dailyMap[dCur] = Object.fromEntries(pages.map(p => [p.page_id, 0]));
+    dCur = addDays(dCur, 1);
+  }
+  for (const post of inPeriodPosts) {
+    if (dailyMap[post.d]) dailyMap[post.d][post.page_id] = (dailyMap[post.d][post.page_id] || 0) + 1;
+  }
+  const maxDaily = Math.max(1, ...dateList.map(d => Object.values(dailyMap[d]).reduce((a, b) => a + b, 0)));
+  const tickStep = daysCount > 35 ? 5 : (daysCount > 15 ? 3 : 1);
+  document.getElementById('cadenceMeta').textContent = 'Tổng: ' + totPosts + ' bài / ' + daysCount + ' ngày';
+  document.getElementById('cadenceChart').innerHTML = dateList.map((d, idx) => {
+    const counts = dailyMap[d];
+    const totalD = Object.values(counts).reduce((a, b) => a + b, 0);
+    const segs = pages.map(p => {
+      const c = counts[p.page_id] || 0;
+      if (!c) return '';
+      return `<div class="bar-seg" style="height:${((c / maxDaily) * 100).toFixed(1)}%;background:${pageColorById[p.page_id]}" title="${esc(fmtDateVn(d) + ' • ' + p.short_label + ': ' + c + ' bài')}"></div>`;
+    }).join('');
+    const showLbl = (idx % tickStep === 0) || (idx === dateList.length - 1);
+    const wdTxt = daysCount <= 10 ? '<br/><span>' + WEEKDAYS_VN[weekdayIdxFromIso(d)] + '</span>' : '';
+    return `<div class="day-col">
+      <div class="day-val">${daysCount <= 16 ? totalD : (totalD && showLbl ? totalD : '')}</div>
+      <div class="day-stack">${segs}</div>
+      <div class="day-lbl">${showLbl ? fmtShortVn(d) + wdTxt : '&nbsp;'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cadenceLegend').innerHTML = pages.map(p => `<span class="legend-item"><i style="background:${pageColorById[p.page_id]}"></i>${esc(p.short_label)}</span>`).join('');
+
+  // Time slots & Heatmap
+  const slotSummaries = timeSlots.map(sl => {
+    const sPosts = inPeriodPosts.filter(x => x.sl === sl.id);
+    const vSum = sPosts.reduce((s, x) => s + x.views, 0);
+    const eSum = sPosts.reduce((s, x) => s + x.eng, 0);
+    return {
+      ...sl,
+      posts: sPosts.length,
+      share: pct(sPosts.length, totPosts),
+      avg_views: sPosts.length ? Math.round(vSum / sPosts.length) : 0,
+      avg_eng: sPosts.length ? eSum / sPosts.length : 0,
+      ib: sPosts.reduce((s, x) => s + x.ib, 0),
+      conf: sPosts.reduce((s, x) => s + x.conf, 0),
+    };
+  });
+  document.getElementById('slotBody').innerHTML = slotSummaries.map(s => `<tr>
+    <td class="fw-600">${esc(s.label)}</td>
+    <td class="num">${s.posts} <span class="sub-inline">(${fmtPct(s.share)})</span></td>
+    <td class="num fw-600">${fmtInt(s.avg_views)}</td>
+    <td class="num">${fmtDec(s.avg_eng)}</td>
+    <td class="num">${s.ib}</td>
+    <td class="num fw-700 text-primary">${s.conf}</td>
+  </tr>`).join('');
+
+  const hmMap = {};
+  for (let w = 0; w < 7; w++) for (const sl of timeSlots) hmMap[w + ':' + sl.id] = {posts:0, views:0, ib:0, conf:0};
+  for (const p of inPeriodPosts) {
+    const cell = hmMap[p.wd + ':' + p.sl];
+    if (cell) { cell.posts += 1; cell.views += p.views; cell.ib += p.ib; cell.conf += p.conf; }
+  }
+  const maxHm = Math.max(1, ...Object.values(hmMap).map(c => c.posts ? c.views / c.posts : 0));
+  document.getElementById('hmHeader').innerHTML = '<th>Thứ</th>' + timeSlots.map(sl => '<th>' + esc(sl.label) + '</th>').join('');
+  document.getElementById('hmBody').innerHTML = WEEKDAYS_VN.map((wn, wi) => {
+    const tds = timeSlots.map(sl => {
+      const c = hmMap[wi + ':' + sl.id];
+      if (!c.posts) return '<td class="hm-cell hm-empty">—</td>';
+      const avgV = Math.round(c.views / c.posts);
+      const ratio = Math.min(1, avgV / maxHm);
+      const alpha = (0.12 + 0.58 * ratio).toFixed(2);
+      const dark = ratio >= 0.65 ? 'hm-dark' : '';
+      const extra = c.conf > 0 ? ' • ' + c.conf + ' lịch' : (c.ib > 0 ? ' • ' + c.ib + ' ib' : '');
+      return `<td class="hm-cell ${dark}" style="background:rgba(5,112,121,${alpha})"><div class="hm-v">${fmtInt(avgV)}</div><div class="hm-sub">${c.posts} bài${extra}</div></td>`;
+    }).join('');
+    return `<tr><td class="fw-600">${wn}</td>${tds}</tr>`;
+  }).join('');
+
+  // Render Section 4: Topics, Formats, Angles, Doctors
+  const topicRows = topics.map(t => {
+    const tPosts = inPeriodPosts.filter(x => x.topic_id === t.id);
+    const td = topicDemand[t.id] || {ib:0, intent:0, km:0, conf:0};
+    const vSum = tPosts.reduce((s, x) => s + x.views, 0);
+    return {
+      id: t.id, name: t.name, posts: tPosts.length, post_share: pct(tPosts.length, totPosts),
+      avg_views: tPosts.length ? Math.round(vSum / tPosts.length) : 0,
+      ib: td.ib, demand_share: pct(td.ib, totIb), intent: td.intent, km: td.km, conf: td.conf,
+      close_rate: pct(td.conf, td.intent)
+    };
+  }).sort((a, b) => (b.conf - a.conf) || (b.intent - a.intent) || (b.avg_views - a.avg_views));
+
+  document.getElementById('topicBody').innerHTML = topicRows.map(t => {
+    const gap = t.demand_share - t.post_share;
+    let badge = '<span class="badge b-ok">Cân bằng</span>';
+    if (t.id === 'khac') badge = '<span class="badge b-neutral">Chung</span>';
+    else if (gap >= 5) badge = '<span class="badge b-warn">Thiếu bài (+' + fmtDec(gap) + '%)</span>';
+    else if (gap <= -8) badge = '<span class="badge b-info">Đăng nhiều (' + fmtDec(gap) + '%)</span>';
+    return `<tr>
+      <td class="fw-600">${esc(t.name)}</td>
+      <td class="num">${t.posts} <span class="sub-inline">(${fmtPct(t.post_share)})</span></td>
+      <td class="num">${fmtInt(t.avg_views)}</td>
+      <td class="num">${fmtInt(t.ib)} <span class="sub-inline">(${fmtPct(t.demand_share)})</span></td>
+      <td class="num">${fmtInt(t.intent)} <span class="sub-inline">(Mới: ${t.km})</span></td>
+      <td class="num fw-700 text-primary">${fmtInt(t.conf)}</td>
+      <td class="num">${fmtPct(t.close_rate)}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+
+  // Formats
+  const fmtMap = {};
+  for (const p of inPeriodPosts) (fmtMap[p.fmt] = fmtMap[p.fmt] || []).push(p);
+  const fmtRows = Object.entries(fmtMap).map(([fmt, list]) => {
+    const vSum = list.reduce((s, x) => s + x.views, 0);
+    const eSum = list.reduce((s, x) => s + x.eng, 0);
+    const wList = list.filter(x => x.watch > 0).map(x => x.watch);
+    const nfN = list.reduce((s, x) => s + x.nf_v, 0);
+    const nfD = list.reduce((s, x) => s + x.nf_v + x.foll_v, 0);
+    return {
+      fmt, posts: list.length, share: pct(list.length, totPosts),
+      avg_views: Math.round(vSum / list.length), nf: pct(nfN, nfD),
+      watch: wList.length ? wList.reduce((a, b) => a + b, 0) / wList.length : 0,
+      er: pct(eSum, vSum), cmt: list.reduce((s, x) => s + x.cmt, 0),
+      ib: list.reduce((s, x) => s + x.ib, 0), conf: list.reduce((s, x) => s + x.conf, 0),
+    };
+  }).sort((a, b) => b.posts - a.posts);
+  document.getElementById('fmtBody').innerHTML = fmtRows.length ? fmtRows.map(f => `<tr>
+    <td>${fmtBadge(f.fmt)}</td>
+    <td class="num">${f.posts} <span class="sub-inline">(${fmtPct(f.share)})</span></td>
+    <td class="num fw-600">${fmtInt(f.avg_views)}</td>
+    <td class="num">${fmtPct(f.nf)}</td>
+    <td class="num">${fmtDec(f.watch)}s</td>
+    <td class="num">${fmtPct(f.er, 2)}</td>
+    <td class="num">${fmtInt(f.cmt)}</td>
+    <td class="num">${f.ib} / <strong class="text-primary">${f.conf}</strong></td>
+  </tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted)">Không có bài đăng trong khoảng ngày này.</td></tr>';
+
+  // Angles
+  const angRows = angles.map(a => {
+    const list = inPeriodPosts.filter(x => x.angle_id === a.id);
+    const vSum = list.reduce((s, x) => s + x.views, 0);
+    const eSum = list.reduce((s, x) => s + x.eng, 0);
+    return {
+      name: a.name, posts: list.length, share: pct(list.length, totPosts),
+      avg_views: list.length ? Math.round(vSum / list.length) : 0,
+      er: pct(eSum, vSum), cmt: list.reduce((s, x) => s + x.cmt, 0),
+      ib: list.reduce((s, x) => s + x.ib, 0), conf: list.reduce((s, x) => s + x.conf, 0),
+    };
+  }).sort((a, b) => b.posts - a.posts);
+  document.getElementById('angleBody').innerHTML = angRows.map(a => `<tr>
+    <td class="fw-600">${esc(a.name)}</td>
+    <td class="num">${a.posts} <span class="sub-inline">(${fmtPct(a.share)})</span></td>
+    <td class="num fw-600">${fmtInt(a.avg_views)}</td>
+    <td class="num">${fmtPct(a.er, 2)}</td>
+    <td class="num">${fmtInt(a.cmt)}</td>
+    <td class="num">${a.ib} / <strong class="text-primary">${a.conf}</strong></td>
+  </tr>`).join('');
+
+  // Doctors
+  const docRows = doctors.map(d => {
+    const list = inPeriodPosts.filter(x => x.doctors.includes(d.id));
+    const dd = docDemand[d.id] || {ib:0, intent:0, conf:0};
+    const vSum = list.reduce((s, x) => s + x.views, 0);
+    return {
+      name: d.name, posts: list.length,
+      avg_views: list.length ? Math.round(vSum / list.length) : 0,
+      ib: dd.ib, intent: dd.intent, conf: dd.conf, close_rate: pct(dd.conf, dd.intent)
+    };
+  }).sort((a, b) => (b.conf - a.conf) || (b.intent - a.intent) || (b.avg_views - a.avg_views));
+  document.getElementById('docBody').innerHTML = docRows.map(d => `<tr>
+    <td class="fw-600">${esc(d.name)}</td>
+    <td class="num">${d.posts}</td>
+    <td class="num">${fmtInt(d.avg_views)}</td>
+    <td class="num">${fmtInt(d.ib)}</td>
+    <td class="num">${fmtInt(d.intent)}</td>
+    <td class="num fw-700 text-primary">${fmtInt(d.conf)}</td>
+    <td class="num">${fmtPct(d.close_rate)}</td>
+  </tr>`).join('');
+
+  // Render Section 5: Diagnostic Buckets
+  const topConv = inPeriodPosts.filter(p => p.conf > 0 || p.intent > 0 || p.ib > 0)
+    .sort((a, b) => (b.conf - a.conf) || (b.intent - a.intent) || (b.ib - a.ib) || (b.views - a.views)).slice(0, 8);
+  const topViral = [...inPeriodPosts].sort((a, b) => (b.views - a.views) || (b.eng - a.eng)).slice(0, 8);
+  const leakThresh = Math.max(1500, avgViewsPerPost);
+  const leaky = inPeriodPosts.filter(p => p.conf === 0 && (p.views >= leakThresh || p.cmt >= 3))
+    .sort((a, b) => (b.cmt - a.cmt) || (b.views - a.views)).slice(0, 8);
+
+  document.getElementById('btnTabConv').textContent = '🏆 Top Chuyển đổi (' + topConv.length + ')';
+  document.getElementById('btnTabViral').textContent = '🔥 Top Lan tỏa / Views (' + topViral.length + ')';
+  document.getElementById('btnTabLeak').textContent = '⚠️ Nhiều View/Cmt chưa ra lịch (' + leaky.length + ')';
+
+  function renderDiag(list, mode, emptyMsg) {
+    if (!list.length) return '<div class="empty-box">' + esc(emptyMsg) + '</div>';
+    return list.map((p, i) => {
+      const pill = mode === 'conv'
+        ? `<span class="pill pill-primary">${p.conf} lịch • ${p.intent} nhu cầu • ${p.ib} ib</span>`
+        : (mode === 'viral'
+          ? `<span class="pill pill-gold">${fmtInt(p.views)} views • ${fmtPct(p.nf_pct)} mới</span>`
+          : `<span class="pill pill-warn">${fmtInt(p.views)} views • ${p.cmt} cmt • 0 lịch</span>`);
+      const wStr = p.watch > 0 ? ' • Xem TB ' + fmtDec(p.watch) + 's' : '';
+      return `<div class="diag-card">
+        <div class="diag-top">
+          <div class="diag-rank">#${i + 1}</div>
+          <div class="diag-meta">
+            <span class="fw-600">${esc(p.page)}</span>
+            <span>• ${esc(p.dt_vn)}</span>
+            ${fmtBadge(p.fmt)}
+            <span class="badge b-neutral">${esc(p.topic)}</span>
+          </div>
+          ${pill}
+        </div>
+        <div class="diag-caption">${esc(p.caption)}</div>
+        <div class="diag-foot">
+          <span>Views: <strong>${fmtInt(p.views)}</strong> (${esc(p.traffic)}) • Tương tác: <strong>${fmtInt(p.eng)}</strong> • Cmt: <strong>${p.cmt}</strong>${wStr}</span>
+          <a href="${esc(p.url)}" target="_blank" rel="noopener" class="ext-link">Xem bài ↗</a>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('diagConv').innerHTML = renderDiag(topConv, 'conv', 'Chưa có bài đăng trong khoảng ngày này gắn trực tiếp Inbox/Lịch qua Comment hoặc Post ID.');
+  document.getElementById('diagViral').innerHTML = renderDiag(topViral, 'viral', 'Chưa có bài đăng trong khoảng ngày đã chọn.');
+  document.getElementById('diagLeak').innerHTML = renderDiag(leaky, 'leak', 'Không có bài nào rơi vào nhóm nhiều view/comment mà 0 lịch chốt.');
+
+  // Render Section 6: Dynamic Recommendations
+  const recs = [];
+  const bestSlot = slotSummaries.filter(s => s.posts >= 1).sort((a, b) => b.avg_views - a.avg_views)[0];
+  if (bestSlot) {
+    recs.push({
+      tag: 'Khung giờ vàng',
+      title: 'Ưu tiên đẩy bài chủ lực vào khung ' + bestSlot.label,
+      detail: 'Khung ' + bestSlot.label + ' đạt TB ' + fmtInt(bestSlot.avg_views) + ' lượt xem/bài (' + bestSlot.posts + ' bài, ' + fmtDec(bestSlot.avg_eng) + ' tương tác TB). Nên thử nghiệm thêm khung Tối vàng (18h–21h) nếu đang bỏ trống.'
+    });
+  }
+  const gapTopic = topicRows.find(t => t.id !== 'khac' && t.intent >= 3 && t.demand_share > t.post_share + 4);
+  if (gapTopic) {
+    recs.push({
+      tag: 'Thiếu nguồn cung nội dung',
+      title: 'Tăng tỷ trọng bài viết nhóm ' + gapTopic.name,
+      detail: 'Nhóm ' + gapTopic.name + ' chiếm ' + fmtPct(gapTopic.demand_share) + ' nhu cầu Inbox (' + gapTopic.intent + ' nhu cầu, ' + gapTopic.conf + ' lịch chốt) nhưng chỉ chiếm ' + fmtPct(gapTopic.post_share) + ' lượng bài đăng (' + gapTopic.posts + ' bài).'
+    });
+  }
+  if (leaky.length) {
+    const l0 = leaky[0];
+    recs.push({
+      tag: 'Tối ưu CTA chuyển đổi',
+      title: 'Gắn CTA rõ ràng & bình luận ghim cho ' + leaky.length + ' bài nhiều View/Cmt chưa chốt lịch',
+      detail: 'Tiêu biểu bài trên ' + l0.page + ' đạt ' + fmtInt(l0.views) + ' views (' + l0.cmt + ' bình luận) nhưng chưa ghi nhận lịch hẹn trực tiếp. Nên ghim bình luận kèm link m.me/<page>?ref=post_... và từ khóa nhận lịch khám.'
+    });
+  }
+  const directAttrShare = pct(attrBuckets.in_period_post.inbox + attrBuckets.evergreen_post.inbox, totIb);
+  if (totIb > 0) {
+    recs.push({
+      tag: 'Đo lường Attribution',
+      title: 'Chuẩn hóa link m.me?ref= và từ khóa CTA cho tệp Inbox tự nhiên',
+      detail: 'Giai đoạn này ' + fmtPct(directAttrShare) + ' Inbox được gắn trực tiếp về bài viết qua Comment/Post ID; phần lớn còn lại là khách xem Reels rồi tự bấm Nhắn tin. Gắn link m.me?ref=post_<mã> sẽ giúp đo chính xác bài nào mang khách mới về phòng khám.'
+    });
+  }
+  document.getElementById('recGrid').innerHTML = recs.map(r => `<div class="rec-card"><div class="rec-tag">${esc(r.tag)}</div><div class="rec-title">${esc(r.title)}</div><div class="rec-detail">${esc(r.detail)}</div></div>`).join('');
+
+  // Render Section 7: Populate Filter dropdowns & All Posts Table
+  CURRENT_POSTS = inPeriodPosts;
+  document.getElementById('allPostsTitle').textContent = '7. Chi tiết toàn bộ bài đăng (' + inPeriodPosts.length + ' bài)';
+  const prevPageVal = document.getElementById('fPage').value;
+  const prevFmtVal = document.getElementById('fFmt').value;
+  const prevTopicVal = document.getElementById('fTopic').value;
+
+  document.getElementById('fPage').innerHTML = '<option value="">Tất cả 4 Fanpage</option>' + pages.map(p => `<option value="${esc(p.page_id)}">${esc(p.short_label)}</option>`).join('');
+  document.getElementById('fFmt').innerHTML = '<option value="">Tất cả Định dạng</option>' + fmtRows.map(f => `<option value="${esc(f.fmt)}">${esc(f.fmt)}</option>`).join('');
+  document.getElementById('fTopic').innerHTML = '<option value="">Tất cả Chủ đề</option>' + topicRows.filter(t => t.posts > 0).map(t => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
+
+  if ([...document.getElementById('fPage').options].some(o => o.value === prevPageVal)) document.getElementById('fPage').value = prevPageVal;
+  if ([...document.getElementById('fFmt').options].some(o => o.value === prevFmtVal)) document.getElementById('fFmt').value = prevFmtVal;
+  if ([...document.getElementById('fTopic').options].some(o => o.value === prevTopicVal)) document.getElementById('fTopic').value = prevTopicVal;
+
+  renderAllPostsTable();
+}
+
+function renderAllPostsTable() {
   const pVal = document.getElementById('fPage').value;
   const fVal = document.getElementById('fFmt').value;
   const tVal = document.getElementById('fTopic').value;
@@ -1684,7 +1348,7 @@ function renderPostsTable() {
   const sVal = document.getElementById('fSort').value;
   const qVal = (document.getElementById('fSearch').value || '').trim().toLowerCase();
 
-  let rows = POSTS.filter(p => {
+  let rows = CURRENT_POSTS.filter(p => {
     if (pVal && p.page_id !== pVal) return false;
     if (fVal && p.fmt !== fVal) return false;
     if (tVal && p.topic !== tVal) return false;
@@ -1711,48 +1375,141 @@ function renderPostsTable() {
   }
 
   tbody.innerHTML = rows.map(p => {
-    const trafficBadge = p.traffic === 'Paid Ads' ? '<span class="badge b-warn">Paid Ads</span>' : '<span class="badge b-ok">Organic</span>';
+    const trafficBadge = p.is_paid ? '<span class="badge b-warn">Paid Ads</span>' : '<span class="badge b-ok">Organic</span>';
     const watchStr = p.watch > 0 ? fmtDec(p.watch) + 's' : '—';
     const v3sStr = p.v3s > 0 ? fmtInt(p.v3s) : '—';
     const convHtml = p.conf > 0
       ? '<strong class="text-primary">' + p.conf + ' chốt</strong> / ' + p.intent + ' nc'
       : (p.intent > 0 ? p.intent + ' nhu cầu' : '—');
-    return '<tr>' +
-      '<td><div class="fw-600">' + escHtml(p.page) + '</div><div class="sub-text">' + escHtml(p.wd) + ', ' + escHtml(p.dt_vn) + '</div></td>' +
-      '<td style="max-width:360px"><div style="margin-bottom:4px">' + fmtBadge(p.fmt) + ' ' + trafficBadge + ' <span class="badge b-neutral">' + escHtml(p.topic) + '</span></div>' +
-      '<div>' + escHtml(p.caption) + ' <a href="' + escHtml(p.url) + '" target="_blank" rel="noopener" class="ext-link">↗</a></div></td>' +
-      '<td class="num fw-600">' + fmtInt(p.views) + '</td>' +
-      '<td class="num">' + fmtDec(p.nf_pct) + '%</td>' +
-      '<td class="num"><div>' + v3sStr + '</div><div class="sub-text">TB: ' + watchStr + '</div></td>' +
-      '<td class="num"><div>' + fmtInt(p.eng) + '</div><div class="sub-text">ER ' + fmtDec(p.er) + '%</div></td>' +
-      '<td class="num">' + fmtInt(p.cmt) + '</td>' +
-      '<td class="num">' + fmtInt(p.ib) + '</td>' +
-      '<td class="num">' + convHtml + '</td>' +
-    '</tr>';
+    return `<tr>
+      <td><div class="fw-600">${esc(p.page)}</div><div class="sub-text">${esc(p.wd_vn)}, ${esc(p.dt_vn)}</div></td>
+      <td style="max-width:360px"><div style="margin-bottom:4px">${fmtBadge(p.fmt)} ${trafficBadge} <span class="badge b-neutral">${esc(p.topic)}</span></div>
+      <div>${esc(p.caption)} <a href="${esc(p.url)}" target="_blank" rel="noopener" class="ext-link">↗</a></div></td>
+      <td class="num fw-600">${fmtInt(p.views)}</td>
+      <td class="num">${fmtDec(p.nf_pct)}%</td>
+      <td class="num"><div>${v3sStr}</div><div class="sub-text">TB: ${watchStr}</div></td>
+      <td class="num"><div>${fmtInt(p.eng)}</div><div class="sub-text">ER ${fmtDec(p.er)}%</div></td>
+      <td class="num">${fmtInt(p.cmt)}</td>
+      <td class="num">${fmtInt(p.ib)}</td>
+      <td class="num">${convHtml}</td>
+    </tr>`;
   }).join('');
 }
 
-['fPage','fFmt','fTopic','fTraffic','fSort'].forEach(id => document.getElementById(id).addEventListener('change', renderPostsTable));
-document.getElementById('fSearch').addEventListener('input', renderPostsTable);
-renderPostsTable();
+function selectPreset(presetKey, pushUrl = true) {
+  const endIso = DATASET.meta.end_date;
+  const startMin = DATASET.meta.start_date;
+  const daysMap = {'1d': 1, '7d': 7, '30d': 30, '60d': 60};
+  const labelMap = {'1d': 'Báo cáo Ngày hôm qua', '7d': 'Báo cáo 7 ngày qua', '30d': 'Báo cáo 30 ngày qua', '60d': 'Báo cáo 60 ngày qua'};
+  const n = daysMap[presetKey] || 7;
+  let fromIso = addDays(endIso, -(n - 1));
+  if (fromIso < startMin) fromIso = startMin;
 
-// Load archive.json for period switcher (works both on root /index.html and /<slug>/index.html)
-(async function loadArchive() {
-  const sel = document.getElementById('archiveSelect');
-  for (const path of ['./archive.json', '../archive.json']) {
-    try {
-      const resp = await fetch(path, {cache: 'no-store'});
-      if (!resp.ok) continue;
-      const items = await resp.json();
-      if (!Array.isArray(items) || !items.length) continue;
-      const prefix = path.startsWith('../') ? '../' : './';
-      sel.innerHTML = items.map(it => {
-        const selected = it.slug === CURRENT_SLUG ? ' selected' : '';
-        return '<option value="' + escHtml(prefix + it.slug + '/') + '"' + selected + '>' + escHtml(it.title) + '</option>';
-      }).join('');
-      sel.addEventListener('change', () => { if (sel.value) window.location.href = sel.value; });
-      break;
-    } catch (_) {}
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === presetKey));
+  document.getElementById('dateFrom').value = fromIso;
+  document.getElementById('dateTo').value = endIso;
+  document.getElementById('rangeError').style.display = 'none';
+
+  if (pushUrl) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('preset', presetKey);
+    url.searchParams.delete('from');
+    url.searchParams.delete('to');
+    history.replaceState(null, '', url.toString());
+  }
+  computeAndRender(fromIso, endIso, labelMap[presetKey]);
+}
+
+function applyCustomRange(pushUrl = true) {
+  const startMin = DATASET.meta.start_date;
+  const endMax = DATASET.meta.end_date;
+  const fromIso = document.getElementById('dateFrom').value;
+  const toIso = document.getElementById('dateTo').value;
+  const errEl = document.getElementById('rangeError');
+
+  if (!fromIso || !toIso) {
+    errEl.textContent = 'Vui lòng chọn đủ Từ ngày và Đến ngày.';
+    errEl.style.display = 'inline';
+    return;
+  }
+  if (fromIso > toIso) {
+    errEl.textContent = 'Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc.';
+    errEl.style.display = 'inline';
+    return;
+  }
+  if (fromIso < startMin || toIso > endMax) {
+    errEl.textContent = 'Chỉ hỗ trợ chọn trong 60 ngày gần nhất (' + fmtDateVn(startMin) + ' – ' + fmtDateVn(endMax) + ').';
+    errEl.style.display = 'inline';
+    return;
+  }
+  errEl.style.display = 'none';
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  if (pushUrl) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('preset');
+    url.searchParams.set('from', fromIso);
+    url.searchParams.set('to', toIso);
+    history.replaceState(null, '', url.toString());
+  }
+  const n = diffDaysInclusive(fromIso, toIso);
+  computeAndRender(fromIso, toIso, 'Tùy chọn (' + n + ' ngày)');
+}
+
+// Diagnostic tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById(btn.dataset.tab);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+// Filter events
+['fPage','fFmt','fTopic','fTraffic','fSort'].forEach(id => document.getElementById(id).addEventListener('change', renderAllPostsTable));
+document.getElementById('fSearch').addEventListener('input', renderAllPostsTable);
+document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => selectPreset(btn.dataset.preset, true)));
+document.getElementById('applyRangeBtn').addEventListener('click', () => applyCustomRange(true));
+
+// Bootstrap dataset
+(async function init() {
+  try {
+    const resp = await fetch('./data/dataset_60d.json?v=2026-12-10', {cache: 'no-store'});
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    DATASET = await resp.json();
+
+    const startMin = DATASET.meta.start_date;
+    const endMax = DATASET.meta.end_date;
+    const df = document.getElementById('dateFrom');
+    const dt = document.getElementById('dateTo');
+    df.min = startMin; df.max = endMax;
+    dt.min = startMin; dt.max = endMax;
+
+    document.getElementById('updateMeta').textContent =
+      'Cập nhật: ' + DATASET.meta.generated_at_vn + ' (GMT+7) • Dữ liệu 60 ngày (' + fmtShortVn(startMin) + ' – ' + fmtDateVn(endMax) + ')';
+    document.getElementById('footerMeta').textContent =
+      'Nguồn dữ liệu: Meta Graph API v21.0 + Pancake API • Cập nhật tự động lúc ' + DATASET.meta.generated_at_vn + ' (GMT+7) • Không chứa PII.';
+
+    document.getElementById('loadingPanel').style.display = 'none';
+    document.getElementById('dashboardRoot').style.display = 'block';
+
+    // Check URL params
+    const params = new URLSearchParams(window.location.search);
+    const qFrom = params.get('from');
+    const qTo = params.get('to');
+    const qPreset = params.get('preset');
+    if (qFrom && qTo && qFrom >= startMin && qTo <= endMax && qFrom <= qTo) {
+      df.value = qFrom; dt.value = qTo;
+      applyCustomRange(false);
+    } else if (qPreset && ['1d','7d','30d','60d'].includes(qPreset)) {
+      selectPreset(qPreset, false);
+    } else {
+      selectPreset('7d', false);
+    }
+  } catch (err) {
+    document.getElementById('loadingPanel').innerHTML =
+      '<div style="color:#DC2626;font-weight:700">Không thể tải dữ liệu 60 ngày (./data/dataset_60d.json): ' + esc(err.message) + '</div>';
   }
 })();
 </script>
