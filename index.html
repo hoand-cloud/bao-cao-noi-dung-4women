@@ -1475,7 +1475,7 @@ document.getElementById('applyRangeBtn').addEventListener('click', () => applyCu
 // Bootstrap dataset
 (async function init() {
   try {
-    const resp = await fetch('./data/dataset_60d.json?v=2026-12-10', {cache: 'no-store'});
+    const resp = await fetch('./data/dataset_60d.json?v=2026-12-11', {cache: 'no-store'});
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     DATASET = await resp.json();
 
