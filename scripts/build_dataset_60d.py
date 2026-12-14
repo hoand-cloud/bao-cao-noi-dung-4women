@@ -209,10 +209,11 @@ def _fetch_pancake_60d_page(
         page_id, lookback_ts, since_ts, conv_type="COMMENT", max_pages=40
     )
 
-    # Index all comments: build customer -> [(dt, post_id)] AND daily comment counts per post
+    # Index all comments: build customer -> [(dt, post_id)], daily post comments, AND hourly activity (00h-23h GMT+7)
     comments_seen: Dict[str, Dict[str, Any]] = {}
     daily_post_comments: Dict[Tuple[str, str], int] = defaultdict(int)
     daily_total_comments: Dict[str, int] = defaultdict(int)
+    hourly_act: Dict[Tuple[str, int], Dict[str, int]] = defaultdict(lambda: {"c": 0, "i": 0, "in": 0, "cf": 0})
     customer_to_comment_posts: Dict[str, List[Tuple[datetime, str]]] = defaultdict(list)
 
     for cv in list(convs_by_id.values()) + list(lookback_comments):
@@ -225,8 +226,10 @@ def _fetch_pancake_60d_page(
         pid_post = str(cv.get("post_id") or "")
         cdt = parse_utc_iso(cv.get("inserted_at")) or parse_utc_iso(cv.get("updated_at"))
         if cdt and start_60_utc <= cdt <= end_utc:
-            d_iso = cdt.astimezone(tz).date().isoformat()
+            cdt_local = cdt.astimezone(tz)
+            d_iso = cdt_local.date().isoformat()
             daily_total_comments[d_iso] += 1
+            hourly_act[(d_iso, cdt_local.hour)]["c"] += 1
             if pid_post:
                 daily_post_comments[(d_iso, pid_post)] += 1
         if pid_post and cdt:
@@ -237,7 +240,7 @@ def _fetch_pancake_60d_page(
     inbox_convs = [cv for cv in convs_by_id.values() if cv.get("type") == "INBOX"]
 
     to_fetch: List[Dict[str, Any]] = []
-    reused_records: List[Dict[str, Any]] = []
+    reused_records: List[Tuple[Dict[str, Any], Dict[str, Any]]] = []
     quick_records: List[Dict[str, Any]] = []
 
     for cv in inbox_convs:
@@ -251,7 +254,7 @@ def _fetch_pancake_60d_page(
         # Reuse cache if updated_at matches AND (either fully verified OR older than 14d cutoff)
         if cached and cached.get("u") == upd_str:
             if cached.get("fv") or not (upd_dt and upd_dt >= full_verify_cutoff_utc):
-                reused_records.append(cached)
+                reused_records.append((cv, cached))
                 continue
 
         if _needs_full_transcript_fetch(cv, upd_dt, full_verify_cutoff_utc, tags_by_id, config):
@@ -266,6 +269,27 @@ def _fetch_pancake_60d_page(
         flush=True,
     )
 
+    def _resolve_inbox_local_dt(cv: Dict[str, Any]) -> datetime:
+        upd_dt = parse_utc_iso(cv.get("updated_at")) or parse_utc_iso(cv.get("inserted_at")) or end_utc
+        ins_dt = parse_utc_iso(cv.get("inserted_at")) or upd_dt
+        # Prefer inserted_at for true viewer arrival hour when inside window, else updated_at
+        if start_60_utc <= ins_dt <= end_utc:
+            return ins_dt.astimezone(tz)
+        if start_60_utc <= upd_dt <= end_utc:
+            return upd_dt.astimezone(tz)
+        return upd_dt.astimezone(tz)
+
+    def _record_inbox_hourly(cv: Dict[str, Any], rec: Dict[str, Any]) -> None:
+        loc_dt = _resolve_inbox_local_dt(cv)
+        d_iso = loc_dt.date().isoformat()
+        if start_60_utc.astimezone(tz).date().isoformat() <= d_iso <= end_utc.astimezone(tz).date().isoformat():
+            bucket = hourly_act[(d_iso, loc_dt.hour)]
+            bucket["i"] += 1
+            if rec.get("in"):
+                bucket["in"] += 1
+            if rec.get("cf"):
+                bucket["cf"] += 1
+
     def _finalize_record(
         cv: Dict[str, Any],
         analyzed: Dict[str, Any],
@@ -278,7 +302,8 @@ def _fetch_pancake_60d_page(
         ins_dt = parse_utc_iso(cv.get("inserted_at")) or upd_dt
         # Attribute inbox activity date to local date inside [start_60, end] (prefer updated_at if inside window)
         act_dt = upd_dt if (start_60_utc <= upd_dt <= end_utc) else ins_dt
-        date_iso = act_dt.astimezone(tz).date().isoformat()
+        act_local = act_dt.astimezone(tz)
+        date_iso = act_local.date().isoformat()
 
         attr_pid = analyzed.get("direct_post_id") or ""
         attr_src = "direct_post" if attr_pid else ""
@@ -318,7 +343,11 @@ def _fetch_pancake_60d_page(
         return f"{page_id}:{cid}", rec
 
     updated_cache_entries: Dict[str, Dict[str, Any]] = {}
-    final_inboxes: List[Dict[str, Any]] = list(reused_records)
+    final_inboxes: List[Dict[str, Any]] = []
+
+    for cv, cached in reused_records:
+        final_inboxes.append(cached)
+        _record_inbox_hourly(cv, cached)
 
     # Quick-summary threads (instant, zero HTTP calls)
     for cv in quick_records:
@@ -327,9 +356,10 @@ def _fetch_pancake_60d_page(
         ckey, rec = _finalize_record(cv, qres, ckeys, full_verified=False)
         updated_cache_entries[ckey] = rec
         final_inboxes.append(rec)
+        _record_inbox_hourly(cv, rec)
 
     # Full transcript verification threads (6 concurrent workers per page)
-    def _fetch_one(cv: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
+    def _fetch_one(cv: Dict[str, Any]) -> Tuple[Dict[str, Any], str, Dict[str, Any]]:
         cid = str(cv.get("id") or "")
         try:
             msgs, extra_meta = pancake.get_messages(
@@ -339,15 +369,17 @@ def _fetch_pancake_60d_page(
             msgs, extra_meta = [], {}
         res = _analyze_inbox_conversion(cv, msgs, extra_meta, page_id, tags_by_id, config)
         ckeys = res.pop("customer_keys", set())
-        return _finalize_record(cv, res, ckeys, full_verified=True)
+        ckey, rec = _finalize_record(cv, res, ckeys, full_verified=True)
+        return cv, ckey, rec
 
     if to_fetch:
         with ThreadPoolExecutor(max_workers=6) as pool:
             futs = [pool.submit(_fetch_one, cv) for cv in to_fetch]
             for fut in as_completed(futs):
-                ckey, rec = fut.result()
+                cv, ckey, rec = fut.result()
                 updated_cache_entries[ckey] = rec
                 final_inboxes.append(rec)
+                _record_inbox_hourly(cv, rec)
 
     print(f"[Pancake 60d] Page {page_id}: done ({len(final_inboxes)} inboxes ready)", flush=True)
 
@@ -359,6 +391,10 @@ def _fetch_pancake_60d_page(
         "daily_post_comments": [
             {"d": d_iso, "p": str(page_id), "pi": post_id, "c": cnt}
             for (d_iso, post_id), cnt in daily_post_comments.items()
+        ],
+        "hourly_activity": [
+            {"d": d_iso, "p": str(page_id), "h": hr, **vals}
+            for (d_iso, hr), vals in sorted(hourly_act.items())
         ],
     }
 
@@ -389,7 +425,7 @@ def _fetch_meta_60d_page(
         post_id = str(rp.get("id") or "")
         cdt = parse_fb_iso(rp.get("created_time"))
         cached = cached_posts.get(post_id)
-        if cached and cdt and cdt < refresh_cutoff_utc:
+        if cached and ("watch_time_sec" in cached) and cdt and cdt < refresh_cutoff_utc:
             reused_posts.append(cached)
         else:
             to_enrich.append(rp)
@@ -402,7 +438,7 @@ def _fetch_meta_60d_page(
 
     enriched: List[Dict[str, Any]] = list(reused_posts)
     if to_enrich:
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=10) as pool:
             futs = [pool.submit(meta.enrich_post_insights, pid, rp, reels_by_id) for rp in to_enrich]
             for fut in as_completed(futs):
                 enriched.append(fut.result())
@@ -430,12 +466,19 @@ def _fetch_meta_60d_page(
         is_paid = (int(rp.get("ads_views") or 0) > 0) or (int(rp.get("video_views_paid") or 0) > 0)
         eng = int(rp.get("reactions") or 0) + int(rp.get("comments_meta") or 0) + int(rp.get("shares") or 0)
 
+        avg_w = float(rp.get("avg_watch_sec") or 0.0)
+        v3s = int(rp.get("video_views_3s") or 0)
+        wt_sec = int(rp.get("watch_time_sec") or 0)
+        if wt_sec == 0 and avg_w > 0 and v3s > 0:
+            wt_sec = int(round(avg_w * v3s))
+
         compact_posts.append({
             "id": post_id,
             "vid": str(rp.get("video_id") or ""),
             "p": str(pid),
             "d": date_iso,
             "t": cdt_local.strftime("%H:%M"),
+            "hr": cdt_local.hour,
             "wd": cdt_local.weekday(),
             "sl": slot_id,
             "fmt": rp.get("content_format") or "Bài viết Text",
@@ -450,9 +493,10 @@ def _fetch_meta_60d_page(
             "av": int(rp.get("ads_views") or 0),
             "fv": int(rp.get("follower_views") or 0),
             "nfv": int(rp.get("non_follower_views") or 0),
-            "v3s": int(rp.get("video_views_3s") or 0),
+            "v3s": v3s,
             "v30s": int(rp.get("video_views_30s") or 0),
-            "w": float(rp.get("avg_watch_sec") or 0.0),
+            "w": avg_w,
+            "wt": wt_sec,
             "len": float(rp.get("video_length_sec") or 0.0),
             "eng": eng,
             "cm": int(rp.get("comments_meta") or 0),
@@ -562,6 +606,7 @@ def build_dataset_60d(
     all_inboxes_out: List[Dict[str, Any]] = []
     daily_total_comments_out: Dict[str, Dict[str, int]] = {}
     daily_post_comments_out: List[Dict[str, Any]] = []
+    hourly_activity_out: List[Dict[str, Any]] = []
 
     for pcfg in pages_cfg:
         pid = pcfg["page_id"]
@@ -584,6 +629,7 @@ def build_dataset_60d(
         ])
         daily_total_comments_out[pid] = pres["daily_total_comments"]
         daily_post_comments_out.extend(pres["daily_post_comments"])
+        hourly_activity_out.extend(pres["hourly_activity"])
 
     dataset = {
         "meta": {
@@ -606,6 +652,7 @@ def build_dataset_60d(
         "daily_page_insights": daily_page_insights_out,
         "daily_total_comments": daily_total_comments_out,
         "daily_post_comments": daily_post_comments_out,
+        "hourly_activity": hourly_activity_out,
         "posts": all_posts_out,
         "inboxes": all_inboxes_out,
     }

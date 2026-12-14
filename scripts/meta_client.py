@@ -266,6 +266,8 @@ class MetaGraphClient:
                     "foll_views": 0,
                     "nf_views": 0,
                     "v3s": 0,
+                    "v30s": 0,
+                    "wt_sec": 0,
                     "eng": 0,
                     "new_fl": 0,
                 }
@@ -311,6 +313,8 @@ class MetaGraphClient:
             for metric, field_key in [
                 ("page_media_view", "views"),
                 ("page_video_views", "v3s"),
+                ("page_video_complete_views_30s", "v30s"),
+                ("page_video_view_time", "wt_sec"),
                 ("page_post_engagements", "eng"),
                 ("page_daily_follows_unique", "new_fl"),
             ]:
@@ -321,7 +325,8 @@ class MetaGraphClient:
                     seen_day_metric.add((d_iso, field_key))
                     val = v.get("value")
                     if isinstance(val, (int, float)):
-                        _ensure_day(d_iso)[field_key] = int(val)
+                        # page_video_view_time is returned in milliseconds -> convert to integer seconds
+                        _ensure_day(d_iso)[field_key] = int(round(val / 1000.0)) if field_key == "wt_sec" else int(val)
 
             for v in _fetch_chunk("page_media_view", c_start, c_end, "is_from_ads"):
                 d_iso = _bucket_date_iso(v.get("end_time"))
@@ -500,6 +505,7 @@ class MetaGraphClient:
                 "post_video_views_paid",
                 "post_video_complete_views_30s",
                 "post_video_avg_time_watched",
+                "post_video_view_time",
             ])
 
         ins_map: Dict[str, Any] = {}
@@ -516,7 +522,7 @@ class MetaGraphClient:
                     ins_map[item.get("name")] = vals[0].get("value")
         else:
             # Fallback individually if any single metric isn't supported for this post type
-            for m in ["post_media_view", "post_clicks", "post_reactions_by_type_total"]:
+            for m in ["post_media_view", "post_clicks", "post_reactions_by_type_total", "post_video_view_time", "post_video_avg_time_watched"]:
                 r1 = self._get(f"{post_id}/insights", params={"metric": m}, page_token=ptok, allow_error=True)
                 if "_error" not in r1 and r1.get("data"):
                     vals = r1["data"][0].get("values") or []
@@ -561,7 +567,7 @@ class MetaGraphClient:
                     elif flag == "0":
                         non_follower_views += val
 
-        # Reel-specific insights (plays, replays, length, new followers gained)
+        # Reel-specific insights (plays, replays, length, watch time, new followers gained)
         reel_plays = 0
         reel_replays = 0
         reel_new_followers = 0
@@ -571,7 +577,7 @@ class MetaGraphClient:
             reel_id = str(reel_obj.get("id") or target_id)
             r_ins = self._get(
                 f"{reel_id}/video_insights",
-                params={"metric": "blue_reels_play_count,fb_reels_total_plays,fb_reels_replay_count,post_video_avg_time_watched,post_video_followers"},
+                params={"metric": "blue_reels_play_count,fb_reels_total_plays,fb_reels_replay_count,post_video_avg_time_watched,post_video_view_time,post_video_followers"},
                 page_token=ptok,
                 allow_error=True,
             )
@@ -590,6 +596,8 @@ class MetaGraphClient:
                         reel_new_followers = int(val)
                     elif nm == "post_video_avg_time_watched" and isinstance(val, (int, float)) and not ins_map.get("post_video_avg_time_watched"):
                         ins_map["post_video_avg_time_watched"] = int(val)
+                    elif nm == "post_video_view_time" and isinstance(val, (int, float)) and not ins_map.get("post_video_view_time"):
+                        ins_map["post_video_view_time"] = int(val)
 
         media_views = int(ins_map.get("post_media_view") or 0)
         if media_views == 0 and reel_obj:
@@ -616,6 +624,8 @@ class MetaGraphClient:
         video_views_30s = int(ins_map.get("post_video_complete_views_30s") or 0)
         avg_watch_ms = int(ins_map.get("post_video_avg_time_watched") or 0)
         avg_watch_sec = round(avg_watch_ms / 1000.0, 1) if avg_watch_ms > 0 else 0.0
+        total_watch_ms = int(ins_map.get("post_video_view_time") or 0)
+        watch_time_sec = int(round(total_watch_ms / 1000.0)) if total_watch_ms > 0 else 0
 
         # Determine clean content format
         if is_reel:
@@ -669,6 +679,7 @@ class MetaGraphClient:
             "video_views_paid": video_views_paid,
             "video_views_30s": video_views_30s,
             "avg_watch_sec": avg_watch_sec,
+            "watch_time_sec": watch_time_sec,
             "reel_plays": reel_plays,
             "reel_replays": reel_replays,
             "reel_new_followers": reel_new_followers,

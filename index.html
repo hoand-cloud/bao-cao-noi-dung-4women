@@ -242,6 +242,49 @@
     .hm-sub { font-size: 10.5px; opacity: 0.85; }
     .hm-dark { color: #fff; }
 
+    /* Watch Time & 24h Optimizer */
+    .sec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .sec-select {
+      padding: 6px 11px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 12.5px; font-weight: 600; background: #fff; color: var(--text); cursor: pointer;
+    }
+    .seg-toggle { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted); padding: 4px 10px;
+      border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--primary); color: #fff; }
+    .wt-kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 980px) { .wt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .wt-kpi-grid { grid-template-columns: 1fr; } }
+    .wt-kpi {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFA 100%);
+      border: 1px solid #D3E8EA; border-radius: 12px; padding: 12px 14px;
+    }
+    .wt-kpi.gold { background: linear-gradient(180deg, #FFFFFF 0%, #FBF7F0 100%); border-color: #E5D5BE; }
+    .wt-kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .wt-kpi-val { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin: 4px 0 2px; }
+    .wt-kpi.gold .wt-kpi-val { color: #8A5E29; }
+    .wt-kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .hour24-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .hour24-chart {
+      display: grid; grid-template-columns: repeat(24, minmax(28px, 1fr)); gap: 5px;
+      align-items: end; height: 205px; padding: 20px 4px 6px; border-bottom: 1px solid var(--border);
+    }
+    .h24-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; }
+    .h24-top { font-size: 10px; font-weight: 700; color: #8A5E29; min-height: 14px; margin-bottom: 3px; white-space: nowrap; }
+    .h24-bars {
+      width: 100%; height: 128px; display: flex; align-items: flex-end; justify-content: center; gap: 2px;
+      background: #F4F9F9; border-radius: 6px 6px 0 0; padding: 0 2px;
+    }
+    .h24-bar-act { width: 46%; background: linear-gradient(180deg, #0E9488 0%, #057079 100%); border-radius: 4px 4px 0 0; min-height: 0; transition: height 0.2s; }
+    .h24-bar-wt { width: 46%; background: linear-gradient(180deg, #D4A166 0%, #B5844C 100%); border-radius: 4px 4px 0 0; min-height: 0; transition: height 0.2s; }
+    .h24-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 5px; }
+    .h24-lbl.peak { color: var(--primary-dark); font-weight: 800; }
+    .h24-col.gap-col .h24-bars { background: #FEF3C7; }
+
     /* Diagnostic Tabs */
     .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
@@ -409,15 +452,46 @@
 
     <section class="section">
       <div class="sec-head">
-        <h2>3. Nhịp đăng bài hằng ngày & Khung giờ vàng</h2>
-        <span class="sec-desc">Tối ưu lịch lên bài theo ngày và khung giờ có Views TB & Chuyển đổi cao nhất</span>
+        <div>
+          <h2>3. Thời gian xem thực &amp; Nhịp xem theo Khung giờ hằng ngày (Tối ưu giờ đăng)</h2>
+          <span class="sec-desc">Kết hợp <strong>Thời gian xem thực (Meta)</strong> theo giờ đăng bài với <strong>Nhịp khán giả tương tác &amp; nhắn tin 24h (Pancake)</strong> để chọn đúng khung giờ vàng</span>
+        </div>
+        <div class="sec-controls no-print">
+          <select id="wtPageFilter" class="sec-select" aria-label="Lọc Fanpage phân tích giờ đăng">
+            <option value="">Tất cả 4 Fanpage</option>
+          </select>
+        </div>
       </div>
+
+      <div class="wt-kpi-grid" id="wtKpiGrid"></div>
+
+      <div class="sub-card" style="margin-bottom:16px">
+        <div class="sub-card-head">
+          <div>
+            <h4>⏱ Biểu đồ 24 giờ trong ngày (00h – 23h GMT+7): Khán giả hoạt động thực tế vs Thời gian xem thực theo giờ đăng</h4>
+            <span class="sub-text">Cột xanh = Lượt khán giả Comment + Inbox tại giờ đó • Cột vàng = Giờ xem thực TB/video của bài đăng tại giờ đó • Nền vàng nhạt = Khung giờ đông khách nhưng đang trống bài</span>
+          </div>
+        </div>
+        <div class="hour24-scroll">
+          <div class="hour24-chart" id="hour24Chart"></div>
+        </div>
+        <div class="legend-bar">
+          <span class="legend-item"><i style="background:#057079"></i>Nhịp khán giả hoạt động thực tế (Cmt + Inbox)</span>
+          <span class="legend-item"><i style="background:#B5844C"></i>Giờ xem thực TB / video theo giờ đăng (Meta)</span>
+          <span class="legend-item"><i style="background:#FEF3C7;border:1px solid #D97706"></i>Cơ hội bỏ trống (khách hoạt động mạnh, chưa có bài đăng)</span>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="sub-card">
           <div class="sub-card-head">
-            <h4>Số bài đăng theo ngày (tách 4 Fanpage)</h4>
-            <span class="sub-text" id="cadenceMeta"></span>
+            <h4 id="dailyTrendTitle">Xu hướng Thời gian xem thực hằng ngày (Meta)</h4>
+            <div class="seg-toggle no-print" id="dailyTrendToggle">
+              <button class="seg-btn active" data-mode="wt">⏱ Giờ xem thực</button>
+              <button class="seg-btn" data-mode="posts">📝 Số bài đăng</button>
+            </div>
           </div>
+          <div class="sub-text" id="cadenceMeta" style="margin-bottom:6px"></div>
           <div class="cadence-scroll">
             <div class="cadence-chart" id="cadenceChart"></div>
           </div>
@@ -425,23 +499,39 @@
         </div>
         <div class="sub-card">
           <div class="sub-card-head">
-            <h4>Hiệu quả theo khung giờ đăng</h4>
+            <h4>Hiệu quả Thời gian xem thực theo 5 Khung giờ trong ngày</h4>
             <span class="sub-text">Giờ Việt Nam (GMT+7)</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Khung giờ</th><th class="num">Số bài</th><th class="num">Views TB/bài</th><th class="num">Tương tác TB</th><th class="num">Inbox gắn bài</th><th class="num">Chốt lịch</th></tr>
+                <tr>
+                  <th>Khung giờ</th>
+                  <th class="num">Bài đăng</th>
+                  <th class="num">Giờ xem thực TB/vid</th>
+                  <th class="num">Xem TB/lượt</th>
+                  <th class="num">KH tương tác (Cmt+Ib)</th>
+                  <th class="num">Chốt lịch</th>
+                  <th>Đánh giá</th>
+                </tr>
               </thead>
               <tbody id="slotBody"></tbody>
             </table>
           </div>
         </div>
       </div>
+
       <div class="sub-card" style="margin-top:16px">
         <div class="sub-card-head">
-          <h4>Heatmap Thứ × Khung giờ đăng (Views TB/bài & Số bài)</h4>
-          <span class="sub-text">Ô càng đậm = Views trung bình mỗi bài càng cao</span>
+          <div>
+            <h4 id="hmTitle">Heatmap Thứ × Khung giờ đăng (Thời gian xem thực TB/video)</h4>
+            <span class="sub-text" id="hmSub">Ô càng đậm = Thời gian xem thực trung bình mỗi video càng cao</span>
+          </div>
+          <div class="seg-toggle no-print" id="hmModeToggle">
+            <button class="seg-btn active" data-hm="wt">⏱ Thời gian xem thực</button>
+            <button class="seg-btn" data-hm="views">👁 Views TB/bài</button>
+            <button class="seg-btn" data-hm="act">💬 Nhịp KH tương tác</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="hm-table">
@@ -450,12 +540,34 @@
           </table>
         </div>
       </div>
+
+      <div class="sub-card" style="margin-top:16px">
+        <div class="sub-card-head">
+          <h4>🎯 Đề xuất Lịch đăng tối ưu theo từng Fanpage (dựa trên Thời gian xem thực &amp; Giờ đông khách)</h4>
+          <span class="sub-text">Nguyên tắc thuật toán Meta: Đăng trước giờ khán giả hoạt động đỉnh điểm 30–60 phút để video kịp phân phối</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fanpage</th>
+                <th class="num">Tổng giờ xem thực</th>
+                <th>Giờ đăng hiện tại tốt nhất</th>
+                <th>Đỉnh khán giả hoạt động (Cmt + Ib)</th>
+                <th>Khung giờ trống nên test</th>
+                <th>Lịch đăng khuyến nghị</th>
+              </tr>
+            </thead>
+            <tbody id="pageTimingBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section class="section">
       <div class="sec-head">
-        <h2>4. Phân tích theo Chủ đề Dịch vụ, Định dạng, Góc tiếp cận & Bác sĩ</h2>
-        <span class="sec-desc">Đối chiếu "Nguồn cung nội dung" (số bài đăng) với "Nhu cầu thực tế" (khách inbox & chốt lịch)</span>
+        <h2>4. Phân tích theo Chủ đề Dịch vụ, Định dạng, Góc tiếp cận &amp; Bác sĩ</h2>
+        <span class="sec-desc">Đối chiếu "Nguồn cung nội dung" (số bài đăng) với "Nhu cầu thực tế" (khách inbox &amp; chốt lịch)</span>
       </div>
       <div class="sub-card" style="margin-bottom:16px">
         <div class="sub-card-head">
@@ -508,8 +620,8 @@
 
       <div class="sub-card" style="margin-top:16px">
         <div class="sub-card-head">
-          <h4>👨‍⚕️ Độ phủ nội dung & Nhu cầu đặt lịch theo Bác sĩ</h4>
-          <span class="sub-text">Số bài nhắc tên bác sĩ so với lượng khách chủ động hỏi & chốt lịch khám bác sĩ đó</span>
+          <h4>👨‍⚕️ Độ phủ nội dung &amp; Nhu cầu đặt lịch theo Bác sĩ</h4>
+          <span class="sub-text">Số bài nhắc tên bác sĩ so với lượng khách chủ động hỏi &amp; chốt lịch khám bác sĩ đó</span>
         </div>
         <div class="table-wrap">
           <table>
@@ -524,7 +636,7 @@
 
     <section class="section">
       <div class="sec-head">
-        <h2>5. Nhóm bài viết nổi bật & Cơ hội tối ưu chuyển đổi</h2>
+        <h2>5. Nhóm bài viết nổi bật &amp; Cơ hội tối ưu chuyển đổi</h2>
         <span class="sec-desc">Tách riêng bài thắng chuyển đổi, bài viral mở rộng tệp mới, và bài nhiều view/comment cần tối ưu CTA</span>
       </div>
       <div class="tab-bar no-print">
@@ -548,7 +660,7 @@
     <section class="section">
       <div class="sec-head">
         <h2 id="allPostsTitle">7. Chi tiết toàn bộ bài đăng</h2>
-        <span class="sec-desc">Lọc nhanh theo Fanpage, Định dạng, Chủ đề hoặc sắp xếp theo Views, Thời gian xem TB, Chuyển đổi</span>
+        <span class="sec-desc">Lọc nhanh theo Fanpage, Định dạng, Chủ đề hoặc sắp xếp theo Views, Thời gian xem thực, Chuyển đổi</span>
       </div>
       <div class="filter-bar no-print">
         <select id="fPage"></select>
@@ -561,10 +673,11 @@
         </select>
         <select id="fSort">
           <option value="views">Sắp xếp: Views cao nhất</option>
+          <option value="wt">Sắp xếp: Tổng giờ xem thực cao nhất</option>
+          <option value="watch">Sắp xếp: Thời gian xem TB/lượt</option>
           <option value="conf">Sắp xếp: Chốt lịch nhiều nhất</option>
           <option value="intent">Sắp xếp: Nhu cầu đặt lịch</option>
           <option value="cmt">Sắp xếp: Bình luận Pancake</option>
-          <option value="watch">Sắp xếp: Thời gian xem TB</option>
           <option value="nf">Sắp xếp: % Ngoài Follower</option>
           <option value="dt">Sắp xếp: Mới đăng nhất</option>
         </select>
@@ -575,11 +688,11 @@
         <table>
           <thead>
             <tr>
-              <th>Ngày đăng & Trang</th>
-              <th>Nội dung & Phân loại</th>
+              <th>Ngày đăng &amp; Trang</th>
+              <th>Nội dung &amp; Phân loại</th>
               <th class="num">Views</th>
               <th class="num">Ngoài FL</th>
-              <th class="num">Video 3s / Xem TB</th>
+              <th class="num">Giờ xem thực / Xem TB</th>
               <th class="num">Tương tác</th>
               <th class="num">Cmt</th>
               <th class="num">Inbox</th>
@@ -604,6 +717,9 @@ const WEEKDAYS_VN = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Th�
 
 let DATASET = null;
 let CURRENT_POSTS = [];
+let TIMING_CTX = null;
+let DAILY_TREND_MODE = 'wt';
+let HM_MODE = 'wt';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -616,6 +732,15 @@ function fmtDec(n, d = 1) {
 }
 function fmtPct(n, d = 1) {
   return fmtDec(n, d) + '%';
+}
+function fmtWatchHours(sec, compact = false) {
+  const s = Number(sec || 0);
+  if (s <= 0) return '0g';
+  const hrs = s / 3600;
+  if (hrs >= 100) return fmtInt(hrs) + (compact ? 'g' : ' giờ');
+  if (hrs >= 1) return fmtDec(hrs, 1) + (compact ? 'g' : ' giờ');
+  const mins = s / 60;
+  return fmtDec(mins, 0) + (compact ? 'p' : ' phút');
 }
 function pct(num, den) {
   return den ? (num / den) * 100 : 0;
@@ -661,6 +786,15 @@ function weekdayIdxFromIso(iso) {
   const day = parseIsoDate(iso).getUTCDay(); // 0=Sun..6=Sat
   return (day + 6) % 7; // 0=Mon..6=Sun
 }
+function slotIdForHour(h, timeSlots) {
+  for (const sl of timeSlots) {
+    const sh = Number(sl.start_hour);
+    const eh = Number(sl.end_hour);
+    const hadj = (eh > 24 && h < 6) ? (h + 24) : h;
+    if (hadj >= sh && hadj < eh) return sl.id;
+  }
+  return 'khuya';
+}
 
 function computeAndRender(fromIso, toIso, presetLabel) {
   const ds = DATASET;
@@ -691,7 +825,7 @@ function computeAndRender(fromIso, toIso, presetLabel) {
   // 1. Aggregate daily page insights for [fromIso, toIso] and [prevFrom, prevTo]
   function sumPageInsights(pid, d1, d2) {
     const series = ds.daily_page_insights[pid] || {};
-    const out = {views:0, org:0, ads:0, foll:0, nf:0, v3s:0, eng:0, new_fl:0};
+    const out = {views:0, org:0, ads:0, foll:0, nf:0, v3s:0, v30s:0, wt_sec:0, eng:0, new_fl:0};
     let cur = d1;
     while (cur <= d2) {
       const row = series[cur];
@@ -702,6 +836,8 @@ function computeAndRender(fromIso, toIso, presetLabel) {
         out.foll += row.foll_views || 0;
         out.nf += row.nf_views || 0;
         out.v3s += row.v3s || 0;
+        out.v30s += row.v30s || 0;
+        out.wt_sec += row.wt_sec || 0;
         out.eng += row.eng || 0;
         out.new_fl += row.new_fl || 0;
       }
@@ -740,12 +876,15 @@ function computeAndRender(fromIso, toIso, presetLabel) {
       prevPostCountByPage[raw.p] = (prevPostCountByPage[raw.p] || 0) + 1;
     }
     if (raw.d >= fromIso && raw.d <= toIso) {
+      const hr = (raw.hr !== undefined && raw.hr !== null) ? Number(raw.hr) : Number(String(raw.t || '00:00').split(':')[0] || 0);
+      const wtSec = Number(raw.wt || 0) || Math.round(Number(raw.w || 0) * Number(raw.v3s || 0));
       const post = {
         id: raw.id,
         vid: raw.vid || '',
         page_id: raw.p,
         page: pageShortById[raw.p] || raw.p,
         d: raw.d,
+        hr: hr,
         dt: raw.d + ' ' + raw.t,
         dt_vn: fmtShortVn(raw.d) + ' ' + raw.t,
         wd: raw.wd,
@@ -768,7 +907,10 @@ function computeAndRender(fromIso, toIso, presetLabel) {
         nf_v: raw.nfv || 0,
         nf_pct: pct(raw.nfv || 0, (raw.fv || 0) + (raw.nfv || 0)),
         v3s: raw.v3s || 0,
+        v30s: raw.v30s || 0,
         watch: raw.w || 0,
+        wt: wtSec,
+        len: raw.len || 0,
         eng: raw.eng || 0,
         er: pct(raw.eng || 0, raw.v || 0),
         cmt: commentsByPost[raw.id] || 0,
@@ -881,7 +1023,8 @@ function computeAndRender(fromIso, toIso, presetLabel) {
   // 5. Build Page Summaries & Global KPIs
   const pageSummaries = [];
   let totPosts = 0, prevTotPosts = 0, totViews = 0, prevTotViews = 0;
-  let totOrg = 0, totAds = 0, totV3s = 0, totEng = 0, totNewFl = 0, prevTotNewFl = 0, totFlNow = 0;
+  let totOrg = 0, totAds = 0, totV3s = 0, totV30s = 0, totWtSec = 0, prevTotWtSec = 0;
+  let totEng = 0, totNewFl = 0, prevTotNewFl = 0, totFlNow = 0;
   let totCmt = 0, totIb = 0, totTw = 0, totIntent = 0, totKm = 0, totTk = 0, totConf = 0, totKmConf = 0;
 
   for (const p of pages) {
@@ -905,6 +1048,9 @@ function computeAndRender(fromIso, toIso, presetLabel) {
     totOrg += curIns.org;
     totAds += curIns.ads;
     totV3s += curIns.v3s;
+    totV30s += curIns.v30s;
+    totWtSec += curIns.wt_sec;
+    prevTotWtSec += prevIns.wt_sec;
     totEng += curIns.eng;
     totNewFl += curIns.new_fl;
     prevTotNewFl += prevIns.new_fl;
@@ -927,6 +1073,10 @@ function computeAndRender(fromIso, toIso, presetLabel) {
       video_count: pPosts.filter(x => x.fmt === 'Video thường').length,
       views: curIns.views,
       views_delta: deltaPct(curIns.views, prevIns.views),
+      wt_sec: curIns.wt_sec,
+      prev_wt_sec: prevIns.wt_sec,
+      v3s: curIns.v3s,
+      v30s: curIns.v30s,
       org_pct: pct(curIns.org, curIns.org + curIns.ads),
       nf_pct: pct(curIns.nf, curIns.foll + curIns.nf),
       avg_views_post: avgViewsPost,
@@ -957,6 +1107,7 @@ function computeAndRender(fromIso, toIso, presetLabel) {
   // Render KPI Strip
   const postsDelta = hasPrevPosts ? deltaPct(totPosts, prevTotPosts) : null;
   const viewsDelta = deltaPct(totViews, prevTotViews);
+  const wtDelta = deltaPct(totWtSec, prevTotWtSec);
   const flDelta = deltaPct(totNewFl, prevTotNewFl);
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi-card">
@@ -970,14 +1121,14 @@ function computeAndRender(fromIso, toIso, presetLabel) {
       <div class="kpi-sub">Organic: <strong>${fmtPct(orgSharePct)}</strong> • Ads: ${fmtPct(100 - orgSharePct)}</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>🚀 Views TB / bài & Khám phá mới</span></div>
+      <div class="kpi-label"><span>🚀 Views TB / bài &amp; Khám phá mới</span></div>
       <div class="kpi-val">${fmtInt(avgViewsPerPost)}</div>
       <div class="kpi-sub">Từ <strong>Ngoài Follower: ${fmtPct(nfSharePct)}</strong></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>🎬 Video ≥ 3s & Giữ chân TB</span></div>
-      <div class="kpi-val">${fmtInt(totV3s)}</div>
-      <div class="kpi-sub">Thời gian xem TB: <strong>${fmtDec(overallAvgWatch)} giây/video</strong></div>
+      <div class="kpi-label"><span>⏱ Tổng giờ xem thực (Meta)</span>${deltaBadge(wtDelta)}</div>
+      <div class="kpi-val">${fmtWatchHours(totWtSec)}</div>
+      <div class="kpi-sub">Xem TB: <strong>${fmtDec(overallAvgWatch)}s/lượt</strong> • Video ≥3s: ${fmtInt(totV3s)}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label"><span>➕ Followers mới</span>${deltaBadge(flDelta)}</div>
@@ -985,7 +1136,7 @@ function computeAndRender(fromIso, toIso, presetLabel) {
       <div class="kpi-sub">Tổng hiện tại: <strong>${fmtInt(totFlNow)}</strong> followers</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>💬 Tương tác & Inbox Fanpage</span></div>
+      <div class="kpi-label"><span>💬 Tương tác &amp; Inbox Fanpage</span></div>
       <div class="kpi-val">${fmtInt(totIb)} <span style="font-size:14px;font-weight:600;color:var(--muted)">inbox</span></div>
       <div class="kpi-sub">Meta Eng: <strong>${fmtInt(totEng)}</strong> • Cmt Pancake: ${fmtInt(totCmt)}</div>
     </div>
@@ -1015,7 +1166,7 @@ function computeAndRender(fromIso, toIso, presetLabel) {
       </td>
       <td class="num"><div class="fw-600">${fmtInt(p.views)}</div><div class="sub-text">${deltaBadge(p.views_delta)}</div></td>
       <td class="num"><div class="fw-600">${fmtInt(p.avg_views_post)}</div><div class="sub-text">Ngoài FL: ${fmtPct(p.nf_pct)}</div></td>
-      <td class="num"><div class="fw-600">${fmtDec(p.avg_watch)}s</div><div class="sub-text">${p.reels_count} Reels / ${p.video_count} Vid</div></td>
+      <td class="num"><div class="fw-600">${fmtWatchHours(p.wt_sec, true)} • ${fmtDec(p.avg_watch)}s</div><div class="sub-text">${p.reels_count} Reels / ${p.video_count} Vid</div></td>
       <td class="num"><div class="fw-600">${fmtInt(p.eng)}</div><div class="sub-text">Organic: ${fmtPct(p.org_pct)}</div></td>
       <td class="num"><div class="fw-600">${fmtInt(p.ib)}</div><div class="sub-text">${fmtInt(p.cmt)} cmt • ${fmtInt(p.post_attr_ib)} gắn bài</div></td>
       <td class="num"><div class="fw-600">${fmtInt(p.intent)}</div><div class="sub-text">Mới: ${p.km} • Tái: ${p.tk}</div></td>
@@ -1062,84 +1213,25 @@ function computeAndRender(fromIso, toIso, presetLabel) {
       </div>
     </div>` : '';
 
-  // Render Section 3: Daily Cadence & Golden Hours
-  const dailyMap = {};
-  let dCur = fromIso;
+  // Render Section 3: Real Watch Time & 24h Posting-Time Optimizer
   const dateList = [];
+  let dCur = fromIso;
   while (dCur <= toIso) {
     dateList.push(dCur);
-    dailyMap[dCur] = Object.fromEntries(pages.map(p => [p.page_id, 0]));
     dCur = addDays(dCur, 1);
   }
-  for (const post of inPeriodPosts) {
-    if (dailyMap[post.d]) dailyMap[post.d][post.page_id] = (dailyMap[post.d][post.page_id] || 0) + 1;
-  }
-  const maxDaily = Math.max(1, ...dateList.map(d => Object.values(dailyMap[d]).reduce((a, b) => a + b, 0)));
-  const tickStep = daysCount > 35 ? 5 : (daysCount > 15 ? 3 : 1);
-  document.getElementById('cadenceMeta').textContent = 'Tổng: ' + totPosts + ' bài / ' + daysCount + ' ngày';
-  document.getElementById('cadenceChart').innerHTML = dateList.map((d, idx) => {
-    const counts = dailyMap[d];
-    const totalD = Object.values(counts).reduce((a, b) => a + b, 0);
-    const segs = pages.map(p => {
-      const c = counts[p.page_id] || 0;
-      if (!c) return '';
-      return `<div class="bar-seg" style="height:${((c / maxDaily) * 100).toFixed(1)}%;background:${pageColorById[p.page_id]}" title="${esc(fmtDateVn(d) + ' • ' + p.short_label + ': ' + c + ' bài')}"></div>`;
-    }).join('');
-    const showLbl = (idx % tickStep === 0) || (idx === dateList.length - 1);
-    const wdTxt = daysCount <= 10 ? '<br/><span>' + WEEKDAYS_VN[weekdayIdxFromIso(d)] + '</span>' : '';
-    return `<div class="day-col">
-      <div class="day-val">${daysCount <= 16 ? totalD : (totalD && showLbl ? totalD : '')}</div>
-      <div class="day-stack">${segs}</div>
-      <div class="day-lbl">${showLbl ? fmtShortVn(d) + wdTxt : '&nbsp;'}</div>
-    </div>`;
-  }).join('');
-  document.getElementById('cadenceLegend').innerHTML = pages.map(p => `<span class="legend-item"><i style="background:${pageColorById[p.page_id]}"></i>${esc(p.short_label)}</span>`).join('');
+  const wtSel = document.getElementById('wtPageFilter');
+  const prevWtPage = wtSel.value;
+  wtSel.innerHTML = '<option value="">Tất cả 4 Fanpage</option>' + pages.map(p => `<option value="${esc(p.page_id)}">${esc(p.short_label)}</option>`).join('');
+  if ([...wtSel.options].some(o => o.value === prevWtPage)) wtSel.value = prevWtPage;
 
-  // Time slots & Heatmap
-  const slotSummaries = timeSlots.map(sl => {
-    const sPosts = inPeriodPosts.filter(x => x.sl === sl.id);
-    const vSum = sPosts.reduce((s, x) => s + x.views, 0);
-    const eSum = sPosts.reduce((s, x) => s + x.eng, 0);
-    return {
-      ...sl,
-      posts: sPosts.length,
-      share: pct(sPosts.length, totPosts),
-      avg_views: sPosts.length ? Math.round(vSum / sPosts.length) : 0,
-      avg_eng: sPosts.length ? eSum / sPosts.length : 0,
-      ib: sPosts.reduce((s, x) => s + x.ib, 0),
-      conf: sPosts.reduce((s, x) => s + x.conf, 0),
-    };
-  });
-  document.getElementById('slotBody').innerHTML = slotSummaries.map(s => `<tr>
-    <td class="fw-600">${esc(s.label)}</td>
-    <td class="num">${s.posts} <span class="sub-inline">(${fmtPct(s.share)})</span></td>
-    <td class="num fw-600">${fmtInt(s.avg_views)}</td>
-    <td class="num">${fmtDec(s.avg_eng)}</td>
-    <td class="num">${s.ib}</td>
-    <td class="num fw-700 text-primary">${s.conf}</td>
-  </tr>`).join('');
-
-  const hmMap = {};
-  for (let w = 0; w < 7; w++) for (const sl of timeSlots) hmMap[w + ':' + sl.id] = {posts:0, views:0, ib:0, conf:0};
-  for (const p of inPeriodPosts) {
-    const cell = hmMap[p.wd + ':' + p.sl];
-    if (cell) { cell.posts += 1; cell.views += p.views; cell.ib += p.ib; cell.conf += p.conf; }
-  }
-  const maxHm = Math.max(1, ...Object.values(hmMap).map(c => c.posts ? c.views / c.posts : 0));
-  document.getElementById('hmHeader').innerHTML = '<th>Thứ</th>' + timeSlots.map(sl => '<th>' + esc(sl.label) + '</th>').join('');
-  document.getElementById('hmBody').innerHTML = WEEKDAYS_VN.map((wn, wi) => {
-    const tds = timeSlots.map(sl => {
-      const c = hmMap[wi + ':' + sl.id];
-      if (!c.posts) return '<td class="hm-cell hm-empty">—</td>';
-      const avgV = Math.round(c.views / c.posts);
-      const ratio = Math.min(1, avgV / maxHm);
-      const alpha = (0.12 + 0.58 * ratio).toFixed(2);
-      const dark = ratio >= 0.65 ? 'hm-dark' : '';
-      const extra = c.conf > 0 ? ' • ' + c.conf + ' lịch' : (c.ib > 0 ? ' • ' + c.ib + ' ib' : '');
-      return `<td class="hm-cell ${dark}" style="background:rgba(5,112,121,${alpha})"><div class="hm-v">${fmtInt(avgV)}</div><div class="hm-sub">${c.posts} bài${extra}</div></td>`;
-    }).join('');
-    return `<tr><td class="fw-600">${wn}</td>${tds}</tr>`;
-  }).join('');
+  const hourlyInPeriod = (ds.hourly_activity || []).filter(r => r.d >= fromIso && r.d <= toIso);
+  TIMING_CTX = {
+    fromIso, toIso, prevFrom, prevTo, daysCount, dateList,
+    pages, timeSlots, pageColorById, pageSummaries,
+    inPeriodPosts, hourlyInPeriod,
+  };
+  const slotSummaries = renderTimingSection();
 
   // Render Section 4: Topics, Formats, Angles, Doctors
   const topicRows = topics.map(t => {
@@ -1340,6 +1432,359 @@ function computeAndRender(fromIso, toIso, presetLabel) {
   renderAllPostsTable();
 }
 
+function renderTimingSection() {
+  if (!TIMING_CTX) return [];
+  const ctx = TIMING_CTX;
+  const ds = DATASET;
+  const selPid = document.getElementById('wtPageFilter').value || '';
+  const activePages = selPid ? ctx.pages.filter(p => p.page_id === selPid) : ctx.pages;
+  const posts = selPid ? ctx.inPeriodPosts.filter(p => p.page_id === selPid) : ctx.inPeriodPosts;
+  const hourlyRows = selPid ? ctx.hourlyInPeriod.filter(r => r.p === selPid) : ctx.hourlyInPeriod;
+  const timeSlots = ctx.timeSlots;
+
+  // 1. Aggregate real watch time from daily_page_insights for activePages
+  let curWt = 0, prevWt = 0, curV3s = 0, curV30s = 0;
+  const dailyWtByPage = {};
+  const dailyPostsByPage = {};
+  for (const d of ctx.dateList) {
+    dailyWtByPage[d] = Object.fromEntries(activePages.map(p => [p.page_id, 0]));
+    dailyPostsByPage[d] = Object.fromEntries(activePages.map(p => [p.page_id, 0]));
+  }
+  for (const p of activePages) {
+    const series = ds.daily_page_insights[p.page_id] || {};
+    for (const d of ctx.dateList) {
+      const row = series[d];
+      if (row) {
+        const w = row.wt_sec || 0;
+        curWt += w;
+        curV3s += row.v3s || 0;
+        curV30s += row.v30s || 0;
+        dailyWtByPage[d][p.page_id] = w;
+      }
+    }
+    let cur = ctx.prevFrom;
+    while (cur <= ctx.prevTo) {
+      const row = series[cur];
+      if (row) prevWt += row.wt_sec || 0;
+      cur = addDays(cur, 1);
+    }
+  }
+  for (const post of posts) {
+    if (dailyPostsByPage[post.d] && dailyPostsByPage[post.d][post.page_id] !== undefined) {
+      dailyPostsByPage[post.d][post.page_id] += 1;
+    }
+  }
+
+  // 2. Build 24-hour (00h..23h GMT+7) buckets: viewer activity (Pancake) + post watch time (Meta)
+  const hours24 = Array.from({length: 24}, (_, h) => ({
+    h, label: String(h).padStart(2, '0') + 'h',
+    cmt: 0, ib: 0, intent: 0, conf: 0, act: 0,
+    posts: 0, videoPosts: 0, wtSec: 0, views: 0, watchSum: 0, watchCnt: 0,
+  }));
+
+  for (const r of hourlyRows) {
+    const hb = hours24[Number(r.h)];
+    if (!hb) continue;
+    hb.cmt += r.c || 0;
+    hb.ib += r.i || 0;
+    hb.intent += r.in || 0;
+    hb.conf += r.cf || 0;
+    hb.act += (r.c || 0) + (r.i || 0);
+  }
+  for (const post of posts) {
+    const hb = hours24[Number(post.hr)];
+    if (!hb) continue;
+    hb.posts += 1;
+    hb.views += post.views || 0;
+    if (post.wt > 0 || post.watch > 0) {
+      hb.videoPosts += 1;
+      hb.wtSec += post.wt || 0;
+      if (post.watch > 0) { hb.watchSum += post.watch; hb.watchCnt += 1; }
+    }
+  }
+  for (const hb of hours24) {
+    hb.avgWtPerVid = hb.videoPosts ? (hb.wtSec / hb.videoPosts) : 0;
+    hb.avgWatchSec = hb.watchCnt ? (hb.watchSum / hb.watchCnt) : 0;
+  }
+
+  const maxAct24 = Math.max(1, ...hours24.map(x => x.act));
+  const maxAvgWt24 = Math.max(1, ...hours24.map(x => x.avgWtPerVid));
+  const topActHours = [...hours24].sort((a, b) => b.act - a.act);
+  const topPeakSet = new Set(topActHours.slice(0, 4).filter(x => x.act > 0).map(x => x.h));
+  const gapHours = topActHours.filter(x => x.act >= maxAct24 * 0.55 && x.posts === 0);
+  const gapSet = new Set(gapHours.map(x => x.h));
+
+  // Best posting hour by real watch time
+  const postedHours = hours24.filter(x => x.videoPosts > 0);
+  const bestWatchHour = [...postedHours].sort((a, b) => (b.avgWtPerVid - a.avgWtPerVid) || (b.avgWatchSec - a.avgWatchSec))[0];
+  const peakActHour = topActHours[0];
+  const bestGapHour = gapHours[0];
+  const watchList = posts.filter(x => x.watch > 0).map(x => x.watch);
+  const avgWatchSecAll = watchList.length ? watchList.reduce((a, b) => a + b, 0) / watchList.length : 0;
+  const v30sRatio = pct(curV30s, curV3s);
+
+  // Render 4 Watch-Time KPI Cards
+  const wtDelta = deltaPct(curWt, prevWt);
+  const suggestHour = bestGapHour ? ((bestGapHour.h + 23) % 24) : (peakActHour ? ((peakActHour.h + 23) % 24) : 18);
+  const suggestLabel = String(suggestHour).padStart(2, '0') + 'h30';
+  document.getElementById('wtKpiGrid').innerHTML = `
+    <div class="wt-kpi">
+      <div class="wt-kpi-lbl"><span>⏱ Tổng thời gian xem thực</span>${deltaBadge(wtDelta)}</div>
+      <div class="wt-kpi-val">${fmtWatchHours(curWt)}</div>
+      <div class="wt-kpi-sub">TB <strong>${fmtWatchHours(curWt / ctx.daysCount)}/ngày</strong> • Xem ≥30s: <strong>${fmtPct(v30sRatio)}</strong></div>
+    </div>
+    <div class="wt-kpi gold">
+      <div class="wt-kpi-lbl"><span>🏆 Giờ đăng có giờ xem thực cao nhất</span></div>
+      <div class="wt-kpi-val">${bestWatchHour ? bestWatchHour.label + ' (' + fmtWatchHours(bestWatchHour.avgWtPerVid, true) + '/vid)' : 'Chưa có bài'}</div>
+      <div class="wt-kpi-sub">${bestWatchHour ? bestWatchHour.videoPosts + ' video • Xem TB ' + fmtDec(bestWatchHour.avgWatchSec) + 's/lượt • Tổng ' + fmtWatchHours(bestWatchHour.wtSec) : 'Không có video đăng trong kỳ'}</div>
+    </div>
+    <div class="wt-kpi">
+      <div class="wt-kpi-lbl"><span>🔥 Đỉnh khán giả tương tác (Cmt+Ib)</span></div>
+      <div class="wt-kpi-val">${peakActHour && peakActHour.act > 0 ? peakActHour.label + ' – ' + String((peakActHour.h + 1) % 24).padStart(2, '0') + 'h' : '—'}</div>
+      <div class="wt-kpi-sub">${peakActHour && peakActHour.act > 0 ? fmtInt(peakActHour.act) + ' lượt (' + peakActHour.cmt + ' cmt, ' + peakActHour.ib + ' ib, ' + peakActHour.intent + ' nhu cầu)' : 'Chưa có tương tác'}</div>
+    </div>
+    <div class="wt-kpi gold">
+      <div class="wt-kpi-lbl"><span>🎯 Khung giờ nên thử nghiệm đăng</span></div>
+      <div class="wt-kpi-val">${bestGapHour ? suggestLabel + ' (trước đỉnh ' + bestGapHour.label + ')' : suggestLabel}</div>
+      <div class="wt-kpi-sub">${bestGapHour ? 'Khung ' + bestGapHour.label + ' có ' + fmtInt(bestGapHour.act) + ' lượt KH nhưng 0 bài đăng' : 'Đăng trước đỉnh tương tác 30–60 phút để tối ưu phân phối'}</div>
+    </div>
+  `;
+
+  // Render 24-hour Dual-Bar Chart
+  document.getElementById('hour24Chart').innerHTML = hours24.map(hb => {
+    const hAct = hb.act > 0 ? Math.max(4, Math.round((hb.act / maxAct24) * 100)) : 0;
+    const hWt = hb.avgWtPerVid > 0 ? Math.max(4, Math.round((hb.avgWtPerVid / maxAvgWt24) * 100)) : 0;
+    const isGap = gapSet.has(hb.h);
+    const isPeak = topPeakSet.has(hb.h);
+    const topTxt = hb.posts > 0 ? (hb.posts + 'b') : (isGap ? '⚡' : '');
+    const tipAct = hb.label + ' (Khán giả): ' + hb.act + ' lượt (' + hb.cmt + ' cmt + ' + hb.ib + ' inbox, ' + hb.intent + ' nhu cầu, ' + hb.conf + ' lịch)';
+    const tipWt = hb.label + ' (Bài đăng): ' + hb.posts + ' bài, TB ' + fmtWatchHours(hb.avgWtPerVid) + '/video, xem TB ' + fmtDec(hb.avgWatchSec) + 's/lượt';
+    return `<div class="h24-col ${isGap ? 'gap-col' : ''}">
+      <div class="h24-top" title="${esc(tipWt)}">${topTxt}</div>
+      <div class="h24-bars">
+        <div class="h24-bar-act" style="height:${hAct}%" title="${esc(tipAct)}"></div>
+        <div class="h24-bar-wt" style="height:${hWt}%" title="${esc(tipWt)}"></div>
+      </div>
+      <div class="h24-lbl ${isPeak ? 'peak' : ''}">${hb.label}</div>
+    </div>`;
+  }).join('');
+
+  // Render Daily Trend Chart (toggle between Real Watch Hours and Posts Count)
+  const tickStep = ctx.daysCount > 35 ? 5 : (ctx.daysCount > 15 ? 3 : 1);
+  if (DAILY_TREND_MODE === 'wt') {
+    document.getElementById('dailyTrendTitle').textContent = 'Xu hướng Thời gian xem thực hằng ngày (Meta)';
+    document.getElementById('cadenceMeta').textContent = 'Tổng: ' + fmtWatchHours(curWt) + ' / ' + ctx.daysCount + ' ngày (TB ' + fmtWatchHours(curWt / ctx.daysCount) + '/ngày)';
+    const maxDayWt = Math.max(1, ...ctx.dateList.map(d => Object.values(dailyWtByPage[d]).reduce((a, b) => a + b, 0)));
+    document.getElementById('cadenceChart').innerHTML = ctx.dateList.map((d, idx) => {
+      const vals = dailyWtByPage[d];
+      const totD = Object.values(vals).reduce((a, b) => a + b, 0);
+      const segs = activePages.map(p => {
+        const w = vals[p.page_id] || 0;
+        if (!w) return '';
+        return `<div class="bar-seg" style="height:${((w / maxDayWt) * 100).toFixed(1)}%;background:${ctx.pageColorById[p.page_id]}" title="${esc(fmtDateVn(d) + ' • ' + p.short_label + ': ' + fmtWatchHours(w))}"></div>`;
+      }).join('');
+      const showLbl = (idx % tickStep === 0) || (idx === ctx.dateList.length - 1);
+      const wdTxt = ctx.daysCount <= 10 ? '<br/><span>' + WEEKDAYS_VN[weekdayIdxFromIso(d)] + '</span>' : '';
+      const valTxt = ctx.daysCount <= 14 ? fmtWatchHours(totD, true) : (totD && showLbl ? fmtWatchHours(totD, true) : '');
+      return `<div class="day-col"><div class="day-val">${valTxt}</div><div class="day-stack">${segs}</div><div class="day-lbl">${showLbl ? fmtShortVn(d) + wdTxt : '&nbsp;'}</div></div>`;
+    }).join('');
+  } else {
+    document.getElementById('dailyTrendTitle').textContent = 'Số bài đăng theo ngày (tách 4 Fanpage)';
+    document.getElementById('cadenceMeta').textContent = 'Tổng: ' + posts.length + ' bài / ' + ctx.daysCount + ' ngày';
+    const maxDayP = Math.max(1, ...ctx.dateList.map(d => Object.values(dailyPostsByPage[d]).reduce((a, b) => a + b, 0)));
+    document.getElementById('cadenceChart').innerHTML = ctx.dateList.map((d, idx) => {
+      const counts = dailyPostsByPage[d];
+      const totalD = Object.values(counts).reduce((a, b) => a + b, 0);
+      const segs = activePages.map(p => {
+        const c = counts[p.page_id] || 0;
+        if (!c) return '';
+        return `<div class="bar-seg" style="height:${((c / maxDayP) * 100).toFixed(1)}%;background:${ctx.pageColorById[p.page_id]}" title="${esc(fmtDateVn(d) + ' • ' + p.short_label + ': ' + c + ' bài')}"></div>`;
+      }).join('');
+      const showLbl = (idx % tickStep === 0) || (idx === ctx.dateList.length - 1);
+      const wdTxt = ctx.daysCount <= 10 ? '<br/><span>' + WEEKDAYS_VN[weekdayIdxFromIso(d)] + '</span>' : '';
+      return `<div class="day-col"><div class="day-val">${ctx.daysCount <= 16 ? totalD : (totalD && showLbl ? totalD : '')}</div><div class="day-stack">${segs}</div><div class="day-lbl">${showLbl ? fmtShortVn(d) + wdTxt : '&nbsp;'}</div></div>`;
+    }).join('');
+  }
+  document.getElementById('cadenceLegend').innerHTML = activePages.map(p => `<span class="legend-item"><i style="background:${ctx.pageColorById[p.page_id]}"></i>${esc(p.short_label)}</span>`).join('');
+
+  // 3. 5-Slot Watch-Time & Audience Activity Table
+  const slotActMap = Object.fromEntries(timeSlots.map(sl => [sl.id, {cmt:0, ib:0, intent:0, conf:0, act:0}]));
+  for (const hb of hours24) {
+    const sid = slotIdForHour(hb.h, timeSlots);
+    const sa = slotActMap[sid];
+    if (sa) {
+      sa.cmt += hb.cmt; sa.ib += hb.ib; sa.intent += hb.intent; sa.conf += hb.conf; sa.act += hb.act;
+    }
+  }
+  const totalActAll = Object.values(slotActMap).reduce((s, x) => s + x.act, 0);
+
+  const slotSummaries = timeSlots.map(sl => {
+    const sPosts = posts.filter(x => x.sl === sl.id);
+    const vPosts = sPosts.filter(x => x.wt > 0 || x.watch > 0);
+    const vSum = sPosts.reduce((s, x) => s + x.views, 0);
+    const eSum = sPosts.reduce((s, x) => s + x.eng, 0);
+    const wtSum = vPosts.reduce((s, x) => s + x.wt, 0);
+    const wList = sPosts.filter(x => x.watch > 0).map(x => x.watch);
+    const sa = slotActMap[sl.id] || {cmt:0, ib:0, intent:0, conf:0, act:0};
+    return {
+      ...sl,
+      posts: sPosts.length,
+      video_posts: vPosts.length,
+      share: pct(sPosts.length, posts.length),
+      avg_views: sPosts.length ? Math.round(vSum / sPosts.length) : 0,
+      avg_eng: sPosts.length ? eSum / sPosts.length : 0,
+      wt_sum: wtSum,
+      avg_wt_per_vid: vPosts.length ? (wtSum / vPosts.length) : 0,
+      avg_watch_sec: wList.length ? wList.reduce((a, b) => a + b, 0) / wList.length : 0,
+      act: sa.act,
+      act_share: pct(sa.act, totalActAll),
+      act_intent: sa.intent,
+      act_conf: sa.conf,
+      ib: sPosts.reduce((s, x) => s + x.ib, 0),
+      conf: sPosts.reduce((s, x) => s + x.conf, 0),
+    };
+  });
+
+  const maxSlotAvgWt = Math.max(1, ...slotSummaries.map(s => s.avg_wt_per_vid));
+  document.getElementById('slotBody').innerHTML = slotSummaries.map(s => {
+    let evalBadge = '<span class="badge b-neutral">Ít dữ liệu</span>';
+    if (s.posts === 0 && s.act_share >= 15) evalBadge = '<span class="badge b-warn">⚡ Trống giờ đông KH</span>';
+    else if (s.posts > 0 && s.avg_wt_per_vid >= maxSlotAvgWt * 0.85) evalBadge = '<span class="badge b-ok">🔥 Giờ vàng</span>';
+    else if (s.posts > 0 && s.avg_wt_per_vid >= maxSlotAvgWt * 0.5) evalBadge = '<span class="badge b-info">✅ Ổn định</span>';
+    else if (s.posts > 0) evalBadge = '<span class="badge b-neutral">📉 Thấp hơn TB</span>';
+    return `<tr>
+      <td class="fw-600">${esc(s.label)}</td>
+      <td class="num">${s.posts} <span class="sub-inline">(${fmtPct(s.share)})</span></td>
+      <td class="num fw-600">${s.video_posts ? fmtWatchHours(s.avg_wt_per_vid, true) : '—'}<div class="sub-text">${s.wt_sum ? 'Tổng ' + fmtWatchHours(s.wt_sum, true) : ''}</div></td>
+      <td class="num">${s.avg_watch_sec > 0 ? fmtDec(s.avg_watch_sec) + 's' : '—'}</td>
+      <td class="num">${fmtInt(s.act)} <span class="sub-inline">(${fmtPct(s.act_share)})</span><div class="sub-text">${s.act_intent} nhu cầu</div></td>
+      <td class="num fw-700 text-primary">${s.act_conf}</td>
+      <td>${evalBadge}</td>
+    </tr>`;
+  }).join('');
+
+  // 4. 3-Mode Heatmap (Weekday x TimeSlot)
+  const hmMap = {};
+  for (let w = 0; w < 7; w++) for (const sl of timeSlots) {
+    hmMap[w + ':' + sl.id] = {posts:0, vPosts:0, wtSec:0, watchSum:0, watchCnt:0, views:0, act:0, intent:0, conf:0, ib:0};
+  }
+  for (const p of posts) {
+    const cell = hmMap[p.wd + ':' + p.sl];
+    if (cell) {
+      cell.posts += 1; cell.views += p.views; cell.ib += p.ib; cell.conf += p.conf;
+      if (p.wt > 0 || p.watch > 0) { cell.vPosts += 1; cell.wtSec += p.wt; }
+      if (p.watch > 0) { cell.watchSum += p.watch; cell.watchCnt += 1; }
+    }
+  }
+  for (const r of hourlyRows) {
+    const wi = weekdayIdxFromIso(r.d);
+    const sid = slotIdForHour(Number(r.h), timeSlots);
+    const cell = hmMap[wi + ':' + sid];
+    if (cell) { cell.act += (r.c || 0) + (r.i || 0); cell.intent += (r.in || 0); }
+  }
+
+  if (HM_MODE === 'wt') {
+    document.getElementById('hmTitle').textContent = 'Heatmap Thứ × Khung giờ đăng (Thời gian xem thực TB / video)';
+    document.getElementById('hmSub').textContent = 'Ô càng đậm = Thời gian xem thực trung bình mỗi video đăng ở khung đó càng cao';
+  } else if (HM_MODE === 'views') {
+    document.getElementById('hmTitle').textContent = 'Heatmap Thứ × Khung giờ đăng (Views TB / bài)';
+    document.getElementById('hmSub').textContent = 'Ô càng đậm = Views trung bình mỗi bài càng cao';
+  } else {
+    document.getElementById('hmTitle').textContent = 'Heatmap Thứ × Khung giờ (Nhịp khán giả Comment + Inbox thực tế)';
+    document.getElementById('hmSub').textContent = 'Ô càng đậm = Khán giả tương tác & hỏi đặt lịch càng đông (hiển thị cả những khung chưa đăng bài)';
+  }
+
+  const maxHm = Math.max(1, ...Object.values(hmMap).map(c => {
+    if (HM_MODE === 'wt') return c.vPosts ? (c.wtSec / c.vPosts) : 0;
+    if (HM_MODE === 'views') return c.posts ? (c.views / c.posts) : 0;
+    return c.act;
+  }));
+  document.getElementById('hmHeader').innerHTML = '<th>Thứ</th>' + timeSlots.map(sl => '<th>' + esc(sl.label) + '</th>').join('');
+  document.getElementById('hmBody').innerHTML = WEEKDAYS_VN.map((wn, wi) => {
+    const tds = timeSlots.map(sl => {
+      const c = hmMap[wi + ':' + sl.id];
+      if (HM_MODE === 'act') {
+        if (!c.act) return '<td class="hm-cell hm-empty">—</td>';
+        const ratio = Math.min(1, c.act / maxHm);
+        const alpha = (0.12 + 0.58 * ratio).toFixed(2);
+        const dark = ratio >= 0.65 ? 'hm-dark' : '';
+        return `<td class="hm-cell ${dark}" style="background:rgba(5,112,121,${alpha})"><div class="hm-v">${fmtInt(c.act)} lượt</div><div class="hm-sub">${c.intent} nhu cầu • ${c.posts} bài</div></td>`;
+      }
+      if (HM_MODE === 'wt') {
+        if (!c.vPosts) return '<td class="hm-cell hm-empty">—</td>';
+        const avgWt = c.wtSec / c.vPosts;
+        const avgS = c.watchCnt ? (c.watchSum / c.watchCnt) : 0;
+        const ratio = Math.min(1, avgWt / maxHm);
+        const alpha = (0.14 + 0.58 * ratio).toFixed(2);
+        const dark = ratio >= 0.62 ? 'hm-dark' : '';
+        return `<td class="hm-cell ${dark}" style="background:rgba(181,132,76,${alpha})"><div class="hm-v">${fmtWatchHours(avgWt, true)}/vid</div><div class="hm-sub">${c.vPosts} vid • ${fmtDec(avgS)}s/lượt</div></td>`;
+      }
+      if (!c.posts) return '<td class="hm-cell hm-empty">—</td>';
+      const avgV = Math.round(c.views / c.posts);
+      const ratio = Math.min(1, avgV / maxHm);
+      const alpha = (0.12 + 0.58 * ratio).toFixed(2);
+      const dark = ratio >= 0.65 ? 'hm-dark' : '';
+      const extra = c.conf > 0 ? ' • ' + c.conf + ' lịch' : (c.ib > 0 ? ' • ' + c.ib + ' ib' : '');
+      return `<td class="hm-cell ${dark}" style="background:rgba(5,112,121,${alpha})"><div class="hm-v">${fmtInt(avgV)}</div><div class="hm-sub">${c.posts} bài${extra}</div></td>`;
+    }).join('');
+    return `<tr><td class="fw-600">${wn}</td>${tds}</tr>`;
+  }).join('');
+
+  // 5. Per-Fanpage Optimal Posting Schedule Table (always shows all 4 pages for comparison)
+  document.getElementById('pageTimingBody').innerHTML = ctx.pageSummaries.map(ps => {
+    const pid = ps.page_id;
+    const pPosts = ctx.inPeriodPosts.filter(x => x.page_id === pid);
+    const pHourly = ctx.hourlyInPeriod.filter(r => r.p === pid);
+    const pH24 = Array.from({length: 24}, (_, h) => ({h, act:0, intent:0, posts:0, vPosts:0, wtSec:0}));
+    for (const r of pHourly) {
+      const b = pH24[Number(r.h)];
+      if (b) { b.act += (r.c || 0) + (r.i || 0); b.intent += (r.in || 0); }
+    }
+    for (const post of pPosts) {
+      const b = pH24[Number(post.hr)];
+      if (b) { b.posts += 1; if (post.wt > 0 || post.watch > 0) { b.vPosts += 1; b.wtSec += post.wt; } }
+    }
+    const bestPosted = [...pH24].filter(x => x.vPosts > 0).sort((a, b) => (b.wtSec / b.vPosts) - (a.wtSec / a.vPosts))[0];
+    const sortedAct = [...pH24].sort((a, b) => b.act - a.act);
+    const top2Act = sortedAct.slice(0, 2).filter(x => x.act > 0);
+    const pMaxAct = Math.max(1, sortedAct[0]?.act || 1);
+    const bestGap = sortedAct.find(x => x.act >= pMaxAct * 0.55 && x.posts === 0);
+
+    const bestPostedTxt = bestPosted
+      ? `<strong>${String(bestPosted.h).padStart(2,'0')}h</strong> (${fmtWatchHours(bestPosted.wtSec / bestPosted.vPosts, true)}/vid • ${bestPosted.vPosts} vid)`
+      : '—';
+    const peakActTxt = top2Act.length
+      ? top2Act.map(x => `<strong>${String(x.h).padStart(2,'0')}h</strong> (${x.act})`).join(', ')
+      : '—';
+    const gapTxt = bestGap
+      ? `<span class="badge b-warn">${String(bestGap.h).padStart(2,'0')}h (${bestGap.act} lượt, 0 bài)</span>`
+      : '<span class="badge b-ok">Đã phủ giờ cao điểm</span>';
+
+    // Recommended posting slots = keep best posted hour + add 30-60m before peak gap/activity
+    const recSlots = [];
+    if (bestPosted) recSlots.push(String(bestPosted.h).padStart(2, '0') + 'h15');
+    if (bestGap) {
+      const rh = (bestGap.h + 23) % 24;
+      const rs = String(rh).padStart(2, '0') + 'h30';
+      if (!recSlots.includes(rs)) recSlots.push(rs);
+    } else if (top2Act[0]) {
+      const rh = (top2Act[0].h + 23) % 24;
+      const rs = String(rh).padStart(2, '0') + 'h30';
+      if (!recSlots.includes(rs)) recSlots.push(rs);
+    }
+    return `<tr>
+      <td><div class="page-cell"><span class="page-dot" style="background:${ctx.pageColorById[pid]}"></span><span class="fw-600">${esc(ps.short_label)}</span></div></td>
+      <td class="num fw-600">${fmtWatchHours(ps.wt_sec)}</td>
+      <td>${bestPostedTxt}</td>
+      <td>${peakActTxt}</td>
+      <td>${gapTxt}</td>
+      <td class="fw-700 text-primary">${recSlots.join(' & ') || '07h15 & 19h30'}</td>
+    </tr>`;
+  }).join('');
+
+  return slotSummaries;
+}
+
 function renderAllPostsTable() {
   const pVal = document.getElementById('fPage').value;
   const fVal = document.getElementById('fFmt').value;
@@ -1358,6 +1803,7 @@ function renderAllPostsTable() {
   });
 
   rows.sort((a, b) => {
+    if (sVal === 'wt') return (b.wt - a.wt) || (b.views - a.views);
     if (sVal === 'conf') return (b.conf - a.conf) || (b.intent - a.intent) || (b.views - a.views);
     if (sVal === 'intent') return (b.intent - a.intent) || (b.ib - a.ib) || (b.views - a.views);
     if (sVal === 'cmt') return (b.cmt - a.cmt) || (b.views - a.views);
@@ -1377,7 +1823,7 @@ function renderAllPostsTable() {
   tbody.innerHTML = rows.map(p => {
     const trafficBadge = p.is_paid ? '<span class="badge b-warn">Paid Ads</span>' : '<span class="badge b-ok">Organic</span>';
     const watchStr = p.watch > 0 ? fmtDec(p.watch) + 's' : '—';
-    const v3sStr = p.v3s > 0 ? fmtInt(p.v3s) : '—';
+    const wtStr = p.wt > 0 ? fmtWatchHours(p.wt, true) : (p.v3s > 0 ? fmtInt(p.v3s) + ' v3s' : '—');
     const convHtml = p.conf > 0
       ? '<strong class="text-primary">' + p.conf + ' chốt</strong> / ' + p.intent + ' nc'
       : (p.intent > 0 ? p.intent + ' nhu cầu' : '—');
@@ -1387,7 +1833,7 @@ function renderAllPostsTable() {
       <div>${esc(p.caption)} <a href="${esc(p.url)}" target="_blank" rel="noopener" class="ext-link">↗</a></div></td>
       <td class="num fw-600">${fmtInt(p.views)}</td>
       <td class="num">${fmtDec(p.nf_pct)}%</td>
-      <td class="num"><div>${v3sStr}</div><div class="sub-text">TB: ${watchStr}</div></td>
+      <td class="num"><div class="fw-600">${wtStr}</div><div class="sub-text">TB: ${watchStr}</div></td>
       <td class="num"><div>${fmtInt(p.eng)}</div><div class="sub-text">ER ${fmtDec(p.er)}%</div></td>
       <td class="num">${fmtInt(p.cmt)}</td>
       <td class="num">${fmtInt(p.ib)}</td>
@@ -1466,6 +1912,23 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
+// Section 3 interactive controls (Fanpage filter, Daily Trend toggle, Heatmap 3-mode toggle)
+document.getElementById('wtPageFilter').addEventListener('change', () => renderTimingSection());
+document.querySelectorAll('#dailyTrendToggle .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    DAILY_TREND_MODE = btn.dataset.mode;
+    document.querySelectorAll('#dailyTrendToggle .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderTimingSection();
+  });
+});
+document.querySelectorAll('#hmModeToggle .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    HM_MODE = btn.dataset.hm;
+    document.querySelectorAll('#hmModeToggle .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderTimingSection();
+  });
+});
+
 // Filter events
 ['fPage','fFmt','fTopic','fTraffic','fSort'].forEach(id => document.getElementById(id).addEventListener('change', renderAllPostsTable));
 document.getElementById('fSearch').addEventListener('input', renderAllPostsTable);
@@ -1475,7 +1938,7 @@ document.getElementById('applyRangeBtn').addEventListener('click', () => applyCu
 // Bootstrap dataset
 (async function init() {
   try {
-    const resp = await fetch('./data/dataset_60d.json?v=2026-12-12', {cache: 'no-store'});
+    const resp = await fetch('./data/dataset_60d.json?v=2026-12-13', {cache: 'no-store'});
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     DATASET = await resp.json();
 
