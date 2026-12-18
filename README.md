@@ -3,8 +3,8 @@
 > **Dành riêng cho Team Nội dung & Marketing** (tách biệt hoàn toàn với báo cáo CSKH, tự động cập nhật dữ liệu hằng ngày lúc 08:00 sáng).
 
 - **Truy cập Dashboard trực tuyến:** https://hoand-cloud.github.io/bao-cao-noi-dung-4women/
-- **Cửa sổ dữ liệu hiện có:** `2026-10-18` → `2026-12-16` (**60 ngày gần nhất**)
-- **Lần cập nhật gần nhất:** 08:59 17/12/2026 (GMT+7)
+- **Cửa sổ dữ liệu hiện có:** `2026-10-19` → `2026-12-17` (**60 ngày gần nhất**)
+- **Lần cập nhật gần nhất:** 09:01 18/12/2026 (GMT+7)
 
 ## Các chế độ xem hỗ trợ trực tiếp trên Dashboard
 - **Hôm qua** (1 ngày gần nhất)
